@@ -292,7 +292,7 @@ body.com-demo main { padding-bottom: calc(var(--abas-h) + var(--seguro-b) + 112p
 .tela-mapa { position: relative; }
 .mapa-wrap { position: relative; height: calc(100dvh - var(--topo-h) - var(--abas-h) - var(--seguro-b) - 112px); min-height: 380px; border-bottom: 3px solid var(--tinta); background: var(--mar); }
 body.com-demo .mapa-wrap { height: calc(100dvh - var(--topo-h) - var(--abas-h) - var(--seguro-b) - 186px); min-height: 340px; }
-.mapa-placa { position: absolute; left: 12px; top: 12px; z-index: 550; pointer-events: none; display: grid; justify-items: start; }
+.mapa-placa { position: absolute; left: 12px; top: 12px; z-index: 550; pointer-events: none; display: grid; justify-items: start; max-width: calc(100% - 84px); }
 .mapa-placa .placa-titulo { padding: 6px 14px 7px; }
 .mapa-placa .titulo-tela { font-size: 24px; }
 .mapa-onde { margin-top: 6px; display: inline-block; padding: 3px 9px; border-radius: 3px; background: rgba(255,254,251,.92); font-size: 12.5px; font-weight: 600; color: var(--tinta-2); box-shadow: var(--sombra); }
@@ -495,6 +495,9 @@ body.demo-pausada .demo-passos i.atual::after { animation-play-state: paused; }
 @media (min-width: 720px) {
     .contrato { grid-template-columns: 1.2fr 1fr; align-items: start; }
   .demo-barra { left: 50%; right: auto; width: 640px; transform: translateX(-50%); }
+}
+@media (min-width: 720px) and (max-width: 959px) {
+  .pesc { grid-template-columns: minmax(340px, 400px) 1fr; align-items: start; gap: 20px; }
 }
 @media (min-width: 960px) {
   :root { --abas-h: 0px; }
