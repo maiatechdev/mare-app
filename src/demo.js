@@ -130,7 +130,6 @@ export async function iniciarDemo() {
     }
     for (const v of demo.vizinhos) {
       await w(1300);
-      pesc.sistema(`${v.quando} · ${v.texto}`);
       rel.vizinhos += 1;
       fat.vizinhos = pontuar({ ...rel, recuoSobe: true, temHistorico: true }).vizinhos;
       pesc.atualizarNota(fat, rel);
@@ -138,6 +137,7 @@ export async function iniciarDemo() {
     rel.fatores = { ...fat };
     rel.nota = Object.values(fat).reduce((a, b) => a + b, 0);
     await w(1400);
+    pesc.liberarRolagem();
     pesc.marcarPasso(3);
     pesc.agente(`Relato registrado no mapa, sem o seu nome. Nota ${rel.nota} de 100. Obrigado, Seu Jorge.`, '06:42');
     await w(1300);
@@ -171,7 +171,9 @@ export async function iniciarDemo() {
     passo(4);
     irPara('empresa', { daDemo: true });
     topo();
-    await w(DURACAO[4]);
+    await w(3200);
+    document.getElementById('eRede')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    await w(DURACAO[4] - 3200);
 
     fim();
   } catch (e) {

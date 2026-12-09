@@ -38,16 +38,12 @@ export function montarPescador(el, { aoIniciarDemo }) {
         <aside class="pesc-lado bloco" aria-label="Os 5 passos">
           <h2 class="titulo-bloco">Do relato ao alerta em 5 passos</h2>
           <ol class="passos" id="passos">${PASSOS.map(([t, d]) => `<li><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ol>
-          <div class="chamada-demo">
-            <p>Veja o relato do Seu Jorge, personagem fictício, atravessar as quatro telas em cerca de 40 segundos.</p>
-            <button type="button" class="bt" id="btDemoPesc">${ic.play} Ver o relato do Seu Jorge</button>
-          </div>
+          <p class="chamada-demo">Toque em <b>Iniciar demo</b> para ver o relato do Seu Jorge, personagem fictício, atravessar as quatro telas em cerca de 40 segundos.</p>
         </aside>
       </div>
     </div>`;
   conversa = raiz.querySelector('#conversa');
   passosEl = raiz.querySelector('#passos');
-  raiz.querySelector('#btDemoPesc').addEventListener('click', aoIniciarDemo);
   conversa.addEventListener('click', (e) => { if (e.target.closest('[data-iniciar]')) aoIniciarDemo(); });
   conversaInicial();
 }
@@ -61,7 +57,7 @@ export function conversaInicial() {
   dele('Valeu, vou ficar de olho', '07:12');
   dia('Hoje, 9 de dezembro');
   por(`<div class="chat-cta"><p><b>Maré grande desta madrugada.</b> Veja o Seu Jorge, pescador fictício, relatar a erosão na rampa e acompanhe o relato chegar ao mapa, ao gestor e à empresa.</p>
-    <button type="button" class="bt" data-iniciar>${ic.play} Ver o relato do Seu Jorge</button><small>Cerca de 40 segundos, sem precisar tocar em nada.</small></div>`);
+    <button type="button" class="bt" data-iniciar>${ic.play} Iniciar demo</button><small>Cerca de 40 segundos, sem precisar tocar em nada.</small></div>`);
 }
 
 export function limparConversa() {
@@ -77,12 +73,17 @@ export function marcarPasso(i) {
   });
 }
 
+// Durante a nota, a rolagem trava com o cartão no topo para a bandeira ficar à vista.
+let travado = false;
+export function liberarRolagem() { travado = false; }
+const suave = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 function rolar() {
+  if (travado) return;
   const ultimo = conversa.lastElementChild;
   if (!ultimo) return;
   const r = ultimo.getBoundingClientRect();
   const limite = window.innerHeight - 190;
-  if (r.bottom > limite) window.scrollBy({ top: r.bottom - limite, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (r.bottom > limite) window.scrollBy({ top: r.bottom - limite, behavior: suave() });
 }
 function por(html) { conversa.insertAdjacentHTML('beforeend', html); rolar(); return conversa.lastElementChild; }
 const hora = (h, lido = true) => `<span class="hora">${h}${lido ? ic.okDuplo : ''}</span>`;
@@ -128,6 +129,9 @@ export function mostrarNota() {
     </div>
     <p class="nota-legenda">Acima de 75 o relato entra no indicador do território. Abaixo de 50 fica em revisão.</p>
   </div>`);
+  const topo = document.querySelector('.placa').getBoundingClientRect().bottom + (document.querySelector('.abas').getBoundingClientRect().top < 120 ? 52 : 0);
+  window.scrollBy({ top: notaEl.getBoundingClientRect().top - topo - 8, behavior: suave() });
+  travado = true;
   return notaEl;
 }
 

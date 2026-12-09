@@ -119,7 +119,7 @@ Faixas: 75 ou mais, confiança alta (entra no indicador); de 50 a 74, média; ab
 
 ## Roteiro da demo (cerca de 40 segundos)
 
-A banca abre pelo QR code e toca em **Iniciar demo**, no topo da tela, ou em **Ver o relato do Seu Jorge**, dentro da conversa. Não é preciso digitar nada. Uma legenda no rodapé explica cada passo, com botões para pausar e encerrar.
+A banca abre pelo QR code e toca em **Iniciar demo**, no topo da tela ou dentro da conversa. Não é preciso digitar nada. Uma legenda no rodapé explica cada passo, com botões para pausar e encerrar.
 
 | Tempo | Passo | O que aparece |
 |---|---|---|
@@ -127,7 +127,7 @@ A banca abre pelo QR code e toca em **Iniciar demo**, no topo da tela, ou em **V
 | 11 a 22 s | 2. Nota de confiança | O cartão da nota surge e a bandeira sobe no mastro fator por fator: localização, maré, onda, histórico e dois vizinhos confirmando. Chega a 88/100. O agente registra o relato e manda o alerta do trecho. |
 | 22 a 28 s | 3. Mapa público | O mapa voa até São Miguel e a bandeira nova é cravada na rampa, sem o nome do relator. |
 | 28 a 34 s | 4. Gestor | Faixa de alerta: Trecho Norte 1 crítico, recuo de 7,8 m, aviso enviado a 23 pessoas. |
-| 34 a 40 s | 5. Empresa | O índice do território cai de 69 para 67 e a Rede Segura propõe apoio à colônia. |
+| 34 a 40 s | 5. Empresa | A bandeira do índice do território desce de 69 para 67 no mastro e a tela rola até a Rede Segura, que propõe apoio à colônia. |
 
 No fim aparecem **Repetir** e **Explorar as telas**. Tocar numa aba durante a demo encerra a demo.
 

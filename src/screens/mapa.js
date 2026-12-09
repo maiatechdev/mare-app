@@ -3,7 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { store } from '../lib/store.js';
 import { costaOsm, territorios } from '../data/index.js';
-import { statusPonto, recuoAtual, NOMES_STATUS, metros, dataCurta, faixaNota, PROXIMA, esc } from '../lib/modelo.js';
+import { statusPonto, recuoAtual, NOMES_STATUS, metros, dataCurta, PROXIMA, esc } from '../lib/modelo.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 
 let raiz, mapa, camadaPontos, tiles, camadaProximos;
@@ -84,6 +84,9 @@ function iniciar() {
   });
 
   camadaPontos = L.layerGroup().addTo(mapa);
+  const wrap = raiz.querySelector('.mapa-wrap');
+  mapa.on('popupopen', () => wrap.classList.add('com-popup'));
+  mapa.on('popupclose', () => wrap.classList.remove('com-popup'));
   desenharPontos();
   if (!navigator.onLine) avisarOffline(true);
 }
@@ -127,7 +130,7 @@ function desenharPontos() {
       iconSize: [t, t * 36 / 28], iconAnchor: [t * 5 / 28, t * 34 / 28], popupAnchor: [t * .3, -t * 1.1],
     });
     const m = L.marker([p.lat, p.lon], { icon: icone, title: `${p.nome}, ${NOMES_STATUS[st]}`, keyboard: true, riseOnHover: true, zIndexOffset: novo ? 1000 : 0 })
-      .bindPopup(() => popup(p, r, novo), { maxWidth: 250, autoPanPaddingTopLeft: [60, 70], autoPanPaddingBottomRight: [20, 20] });
+      .bindPopup(() => popup(p, r, novo), { maxWidth: 230, autoPanPaddingTopLeft: [60, 70], autoPanPaddingBottomRight: [20, 20] });
     m.addTo(camadaPontos);
     marcadores.set(p.id, m);
   });
@@ -135,16 +138,12 @@ function desenharPontos() {
 
 function popup(p, r, novo) {
   const st = statusPonto(p);
-  const faixa = r ? faixaNota(r.nota) : null;
   return `<div class="pop">
-    ${novo ? '<span class="novo-tag">Relato novo</span>' : ''}
     <h3>${esc(p.nome)}</h3>
-    <span class="selo ${st}">${NOMES_STATUS[st]}</span>
-    <div class="linha-pop"><span>Praia</span><b>${esc(p.praia)}</b></div>
-    <div class="linha-pop"><span>Recuo acumulado desde 15/06</span><b>${metros(recuoAtual(p))}</b></div>
-    ${r ? `<div class="linha-pop"><span>Último relato (${dataCurta(r.data)})</span><b>Nota ${r.nota}</b></div>
-    <p>“${esc(r.texto)}”</p><p>${faixa.nome}. Relator não identificado.</p>` : '<p>Sem relatos ainda.</p>'}
-    <p>Dados de exemplo.</p>
+    <p class="pop-meta">${esc(p.praia)} · relator não identificado</p>
+    <div class="pop-chips"><span class="selo ${st}">${NOMES_STATUS[st]}</span>${novo ? '<span class="novo-tag">Relato novo</span>' : ''}</div>
+    <div class="linha-pop"><span>Recuo desde 15/06</span><b>${metros(recuoAtual(p))}</b></div>
+    ${r ? `<div class="linha-pop"><span>Relato de ${dataCurta(r.data)}</span><b>Nota ${r.nota}</b></div>` : '<p>Sem relatos ainda.</p>'}
     <a href="#gestor" data-ponto="${p.id}">Ver no painel do gestor</a>
   </div>`;
 }
@@ -192,8 +191,15 @@ export function focarPonto(id, { abrir = true, zoom = 15, duracao = 1.6 } = {}) 
   if (!p) return;
   mapa.invalidateSize();
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduzido) mapa.setView([p.lat, p.lon], zoom); else mapa.flyTo([p.lat, p.lon], zoom, { duration: duracao });
-  if (abrir) setTimeout(() => marcadores.get(id)?.openPopup(), reduzido ? 50 : duracao * 1000 + 900);
+  // A bandeira fica no terço de baixo para o balão abrir acima dela sem cobri-la.
+  const alvo = mapa.unproject(mapa.project([p.lat, p.lon], zoom).subtract([0, mapa.getSize().y * 0.2]), zoom);
+  if (reduzido) mapa.setView(alvo, zoom); else mapa.flyTo(alvo, zoom, { duration: duracao });
+  const espera = reduzido ? 50 : duracao * 1000 + 100;
+  setTimeout(() => {
+    const el = marcadores.get(id)?.getElement();
+    if (el && el.classList.contains('novo')) { el.classList.remove('novo'); void el.offsetWidth; el.classList.add('novo'); }
+  }, espera);
+  if (abrir) setTimeout(() => marcadores.get(id)?.openPopup(), espera + (reduzido ? 0 : 1100));
 }
 
 export function visaoGeral() {

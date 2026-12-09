@@ -25,10 +25,11 @@ export function montarGestor(el, opcoes) {
         <span class="rotulo-ex">Números de exemplo</span>
       </div>
       <div id="gAlerta"></div>
-      <div class="kpis" id="gKpis"></div>
+      <p class="resumo-gestor" id="gResumo"></p>
       <div class="gestor-grade">
         <section class="bloco" aria-labelledby="gListaTit">
           <h2 class="titulo-bloco" id="gListaTit">Pontos fixos</h2>
+          <p class="contagem" id="gContagem"></p>
           <div class="filtros">
             <label>Status<select id="fStatus"><option value="todos">Todos</option><option value="crit">Crítico</option><option value="aten">Atenção</option><option value="est">Estável</option></select></label>
             <label>Praia<select id="fPraia"></select></label>
@@ -100,11 +101,9 @@ function render() {
   const validos = doMes.filter((r) => r.nota >= 75).length;
   const ultimaMare = relatos.reduce((m, r) => (r.mare > m ? r.mare : m), 'm0');
   const cobertos = new Set(relatos.filter((r) => r.mare === ultimaMare).map((r) => r.ponto)).size;
-  raiz.querySelector('#gKpis').innerHTML = `
-    <div class="kpi crit"><b>${crit.length}</b><span>pontos críticos (4 m ou mais)</span></div>
-    <div class="kpi"><b>${doMes.length}</b><span>relatos desde a maré de 09/11</span></div>
-    <div class="kpi"><b>${doMes.length ? Math.round(validos / doMes.length * 100) : 0}%</b><span>com confiança alta (nota 75+)</span></div>
-    <div class="kpi"><b>${cobertos} de ${pontos.length}</b><span>pontos com relato na maré de ${dataCurta(MARES[+ultimaMare.slice(1)].data)}</span></div>`;
+  const nAten = pontos.filter((p) => statusPonto(p) === 'aten').length;
+  raiz.querySelector('#gContagem').innerHTML = `<span>${bandeiraSVG('crit', 14)}<b>${crit.length}</b> críticos</span><span>${bandeiraSVG('aten', 14)}<b>${nAten}</b> em atenção</span><span>${bandeiraSVG('est', 14)}<b>${pontos.length - crit.length - nAten}</b> estáveis</span>`;
+  raiz.querySelector('#gResumo').innerHTML = `<b>${doMes.length} relatos</b> desde a maré de 09/11, <b>${doMes.length ? Math.round(validos / doMes.length * 100) : 0}%</b> com confiança alta. <b>${cobertos} de ${pontos.length}</b> pontos já têm relato na maré de ${dataCurta(MARES[+ultimaMare.slice(1)].data)}.`;
 
   // Lista
   const lista = pontos
@@ -137,8 +136,8 @@ function detalhe() {
   const novoId = store.estado.novoRelatoId;
   el.innerHTML = `
     <div class="det-cab">
-      <div><p class="praia">${esc(p.praia)} · ${p.trecho ? `Trecho ${p.trecho.replace('T', 'Norte ')}` : 'fora dos trechos contratados'}</p>
-        <h2>${esc(p.nome)}</h2>
+      <div><h2>${esc(p.nome)}</h2>
+        <p class="praia">${esc(p.praia)} · ${p.trecho ? `Trecho ${p.trecho.replace('T', 'Norte ')}` : 'fora dos trechos contratados'}</p>
         <span class="selo ${st}">${NOMES_STATUS[st]}</span> <span class="rotulo-ex">Recuo acumulado ${metros(recuoAtual(p))}</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="bt sec" type="button" data-acao="mapa">${ic.mapa} Ver no mapa</button>

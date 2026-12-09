@@ -3,7 +3,7 @@
 import { store } from '../lib/store.js';
 import { territorios, redeSegura } from '../data/index.js';
 import { MARES, T1, indiceTerritorio, statusPonto, metros, reais, dataLonga, dataCurta, faixaNota, esc } from '../lib/modelo.js';
-import { graficoIndice } from '../lib/graficos.js';
+import { graficoIndice, mastro } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 import { imprimirRelatorioAuditavel, baixarCSV } from '../lib/relatorio.js';
 
@@ -88,8 +88,12 @@ function render(motivo) {
         <section class="bloco indicador" aria-labelledby="eInd">
           <h2 class="titulo-bloco" id="eInd" style="margin-bottom:0">Índice de estabilidade do território</h2>
           <div class="indicador-topo">
-            <div class="indicador-num" aria-label="Índice ${atual} de 100">${atual}<small>/100</small></div>
-            ${mudou ? `<span class="delta${animarDelta ? ' nova' : ''}">${atual - anterior} após o relato validado de 09/12</span>` : `<span class="rotulo-ex">Atualizado na maré de ${dataCurta(MARES[serie.length - 1].data)}</span>`}
+            ${mastro(atual, atual >= 75 ? 'var(--bandeira-est)' : atual >= 50 ? 'var(--bandeira-aten)' : 'var(--bandeira-crit)', 'Índice de estabilidade')}
+            <div>
+              <p class="indicador-num">${atual}<small> de 100</small></p>
+              <p class="indicador-faixa">${atual >= 75 ? 'Estável' : atual >= 50 ? 'Em atenção' : 'Crítico'}</p>
+              ${mudou ? `<p class="delta${animarDelta ? ' nova' : ''}">Caiu ${anterior - atual} pontos após o relato validado de 09/12</p>` : `<p class="rotulo-ex">Atualizado na maré de ${dataCurta(MARES[serie.length - 1].data)}</p>`}
+            </div>
           </div>
           <div class="grafico">${graficoIndice(serie, rotulos, mudou)}</div>
           <p class="indicador-def">100 significa costa sem recuo. Cada metro médio de recuo nos pontos fixos tira 10 pontos. Só entram relatos com nota 75 ou mais.</p>

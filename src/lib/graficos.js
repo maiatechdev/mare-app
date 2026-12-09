@@ -63,3 +63,13 @@ export function graficoIndice(valores, rotulos, destaque) {
   });
   return s + '</svg>';
 }
+
+// Mastro de 0 a 100: a mesma assinatura da nota de confiança, em versão estática.
+export function mastro(valor, cor, rotulo) {
+  return `<div class="mastro mastro-fixo" role="img" aria-label="${rotulo}: ${valor} de 100">
+    <span class="mastro-pau"></span><span class="mastro-base"></span>
+    <span class="mastro-limite" style="bottom:calc(6px + (100% - 12px) * .75)"></span>
+    <div class="mastro-escala"><span style="top:6px">100</span><span style="top:calc(6px + (100% - 12px) * .25)">75</span><span style="top:50%">50</span><span style="bottom:0;transform:none">0</span></div>
+    <span class="mastro-bandeira" style="bottom:calc(6px + (100% - 12px) * ${valor / 100});--cor:${cor}"></span>
+  </div>`;
+}

@@ -42,7 +42,7 @@ export function explicaFator(id, r) {
     case 'localizacao': return `Enviado a ${r.distancia_m} m do ponto fixo`;
     case 'mare': return `Maré de ${v(r.mare_altura_m)} m no horário (tábua da Marinha)`;
     case 'onda': return `Onda de ${v(r.onda_m)} m (Copernicus Marine)`;
-    case 'vizinhos': return r.vizinhos ? `${r.vizinhos} ${r.vizinhos === 1 ? 'vizinho confirmou' : 'vizinhos confirmaram'}` : 'Aguardando vizinhos';
+    case 'vizinhos': return r.vizinhos ? `${r.vizinhos} ${r.vizinhos === 1 ? 'vizinho confirmou' : 'vizinhos confirmaram'} a menos de 300 m` : 'Aguardando vizinhos';
     case 'historico': return 'Coerente com o recuo já registrado';
     default: return '';
   }
