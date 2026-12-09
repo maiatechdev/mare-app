@@ -1,0 +1,32 @@
+{
+  "_exemplo": "Roteiro da demo. Seu Jorge é um personagem fictício.",
+  "relator": {
+    "nome": "Seu Jorge",
+    "apelido": "Jorge",
+    "colonia": "Z-34"
+  },
+  "ponto": 1,
+  "data": "2026-12-09",
+  "hora": "05:52",
+  "distancia_m": 40,
+  "mare_altura_m": 2.4,
+  "onda_m": 1.7,
+  "audio_s": 14,
+  "transcricao": "Ô, a maré de hoje passou da rampa de novo. Levou mais um pedaço do aterro, quase um metro. As canoas eu já puxei pra cima.",
+  "confirmacao": "Entendi assim: a maré desta madrugada passou da rampa do rancho e levou mais cerca de 1 metro do aterro. As canoas já estão em local seguro. Está certo?",
+  "resposta": "Isso mesmo",
+  "vizinhos": [
+    {
+      "quando": "06:20",
+      "texto": "Vizinho a 120 m confirmou: água passou da rampa"
+    },
+    {
+      "quando": "06:41",
+      "texto": "Vizinha a 260 m confirmou com foto"
+    }
+  ],
+  "recuo_novo": 7.8,
+  "texto_relato": "A maré passou da rampa de novo e levou mais cerca de 1 metro do aterro.",
+  "alerta": "Aviso M.A.R.E: o trecho de São Miguel está crítico. Próxima maré grande em 24/12, preamar às 05h10 (2,5 m, exemplo). Deixe as canoas longe da rampa.",
+  "aviso_enviado_para": 23
+}

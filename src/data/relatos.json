@@ -1,0 +1,1204 @@
+{
+  "_exemplo": "Relatos de exemplo, inspirados no protótipo v1. Nenhum relato real; nenhum relator identificado.",
+  "relatos": [
+    {
+      "id": "R-C72FF680",
+      "ponto": 1,
+      "mare": "m0",
+      "data": "2026-06-15",
+      "hora": "05:45",
+      "texto": "Areia firme na rampa, nada fora do normal.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 90,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.8,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 20,
+        "historico": 8
+      },
+      "nota": 93
+    },
+    {
+      "id": "R-E375405B",
+      "ponto": 1,
+      "mare": "m1",
+      "data": "2026-07-14",
+      "hora": "06:10",
+      "texto": "Já aparece um pequeno degrau de areia perto da rampa.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 180,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.2,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 73
+    },
+    {
+      "id": "R-9320EC73",
+      "ponto": 1,
+      "mare": "m2",
+      "data": "2026-08-12",
+      "hora": "04:55",
+      "texto": "O degrau de areia chegou na rampa do rancho.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 320,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.5,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 12,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 86
+    },
+    {
+      "id": "R-66130CE6",
+      "ponto": 1,
+      "mare": "m3",
+      "data": "2026-09-11",
+      "hora": "06:30",
+      "texto": "A maré passou por baixo da rampa e levou parte do aterro.",
+      "gravidade": 1,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 60,
+      "mare_altura_m": 2.5,
+      "onda_m": 1.8,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 87
+    },
+    {
+      "id": "R-C8706649",
+      "ponto": 1,
+      "mare": "m4",
+      "data": "2026-10-10",
+      "hora": "05:05",
+      "texto": "A água bateu no rancho. A rampa já não dá para usar.",
+      "gravidade": 2,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 150,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.2,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 86
+    },
+    {
+      "id": "R-53E36E55",
+      "ponto": 1,
+      "mare": "m5",
+      "data": "2026-11-09",
+      "hora": "05:20",
+      "texto": "A cerca do rancho caiu na maré da noite.",
+      "gravidade": 2,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 40,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.5,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 81
+    },
+    {
+      "id": "R-846CDD75",
+      "ponto": 2,
+      "mare": "m0",
+      "data": "2026-06-15",
+      "hora": "06:10",
+      "texto": "Barracas no lugar de sempre, praia larga.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 180,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.6,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 14,
+        "historico": 8
+      },
+      "nota": 81
+    },
+    {
+      "id": "R-B4F8C2D4",
+      "ponto": 2,
+      "mare": "m1",
+      "data": "2026-07-14",
+      "hora": "04:55",
+      "texto": "Praia igual, só um pouco de areia levada na ponta.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 320,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.9,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 12,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 72
+    },
+    {
+      "id": "R-CBE37279",
+      "ponto": 2,
+      "mare": "m2",
+      "data": "2026-08-12",
+      "hora": "06:30",
+      "texto": "Sem mudança nas barracas.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 60,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.3,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 88
+    },
+    {
+      "id": "R-86DA0999",
+      "ponto": 2,
+      "mare": "m3",
+      "data": "2026-09-11",
+      "hora": "05:05",
+      "texto": "Areia um pouco mais baixa, nada preocupante.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 150,
+      "mare_altura_m": 2.5,
+      "onda_m": 1.6,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 74
+    },
+    {
+      "id": "R-24B7EA45",
+      "ponto": 2,
+      "mare": "m4",
+      "data": "2026-10-10",
+      "hora": "05:20",
+      "texto": "Barracas firmes, praia estável.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 40,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.9,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 94
+    },
+    {
+      "id": "R-39AC9207",
+      "ponto": 2,
+      "mare": "m5",
+      "data": "2026-11-09",
+      "hora": "05:45",
+      "texto": "Praia larga, sem mudança nas barracas.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 90,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.3,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 74
+    },
+    {
+      "id": "R-2233413C",
+      "ponto": 3,
+      "mare": "m0",
+      "data": "2026-06-15",
+      "hora": "04:55",
+      "texto": "Calçada da frente intacta.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 320,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.4,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 12,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 7,
+        "historico": 8
+      },
+      "nota": 66
+    },
+    {
+      "id": "R-1EC99948",
+      "ponto": 3,
+      "mare": "m1",
+      "data": "2026-07-14",
+      "hora": "06:30",
+      "texto": "Pequena erosão no canto do muro.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 60,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.7,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 94
+    },
+    {
+      "id": "R-EE711E61",
+      "ponto": 3,
+      "mare": "m2",
+      "data": "2026-08-12",
+      "hora": "05:05",
+      "texto": "O muro da primeira casa ficou com a base exposta.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 150,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.1,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 73
+    },
+    {
+      "id": "R-B0211A99",
+      "ponto": 3,
+      "mare": "m3",
+      "data": "2026-09-11",
+      "hora": "05:20",
+      "texto": "A água entrou até o muro na maré grande.",
+      "gravidade": 1,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 40,
+      "mare_altura_m": 2.5,
+      "onda_m": 1.4,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 94
+    },
+    {
+      "id": "R-806EE76F",
+      "ponto": 3,
+      "mare": "m4",
+      "data": "2026-10-10",
+      "hora": "05:45",
+      "texto": "Parte do muro caiu. Moradores puseram sacos de areia.",
+      "gravidade": 1,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 90,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.7,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 81
+    },
+    {
+      "id": "R-EC7D8006",
+      "ponto": 3,
+      "mare": "m5",
+      "data": "2026-11-09",
+      "hora": "06:10",
+      "texto": "Os sacos de areia não seguraram. A água chegou no quintal.",
+      "gravidade": 2,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 180,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.1,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 86
+    },
+    {
+      "id": "R-7DD5895C",
+      "ponto": 4,
+      "mare": "m0",
+      "data": "2026-06-15",
+      "hora": "06:30",
+      "texto": "Coqueiral firme, sem mudança.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 60,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.2,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 0,
+        "historico": 8
+      },
+      "nota": 59
+    },
+    {
+      "id": "R-8FBF79A5",
+      "ponto": 4,
+      "mare": "m1",
+      "data": "2026-07-14",
+      "hora": "05:05",
+      "texto": "Tudo normal.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 150,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.5,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 88
+    },
+    {
+      "id": "R-5E007E0A",
+      "ponto": 4,
+      "mare": "m2",
+      "data": "2026-08-12",
+      "hora": "05:20",
+      "texto": "Raízes cobertas de areia, sem dano.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 40,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.8,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 80
+    },
+    {
+      "id": "R-488F3125",
+      "ponto": 4,
+      "mare": "m3",
+      "data": "2026-09-11",
+      "hora": "05:45",
+      "texto": "Sem mudança relevante.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 90,
+      "mare_altura_m": 2.5,
+      "onda_m": 1.2,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 80
+    },
+    {
+      "id": "R-7AB90149",
+      "ponto": 4,
+      "mare": "m4",
+      "data": "2026-10-10",
+      "hora": "06:10",
+      "texto": "Coqueiral estável.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 180,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.5,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 74
+    },
+    {
+      "id": "R-3963050B",
+      "ponto": 4,
+      "mare": "m5",
+      "data": "2026-11-09",
+      "hora": "04:55",
+      "texto": "Um coqueiro da beira com raiz exposta.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 320,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.8,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 12,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 86
+    },
+    {
+      "id": "R-E83AE5BB",
+      "ponto": 5,
+      "mare": "m0",
+      "data": "2026-06-15",
+      "hora": "05:05",
+      "texto": "Tudo normal na frente do quiosque.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 150,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.9,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 20,
+        "historico": 8
+      },
+      "nota": 93
+    },
+    {
+      "id": "R-A3558BC6",
+      "ponto": 5,
+      "mare": "m1",
+      "data": "2026-07-14",
+      "hora": "05:20",
+      "texto": "A maré grande chegou mais perto do quiosque.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 40,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.3,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 81
+    },
+    {
+      "id": "R-9487FCAA",
+      "ponto": 5,
+      "mare": "m2",
+      "data": "2026-08-12",
+      "hora": "05:45",
+      "texto": "Degrau de areia de meio metro na frente da praia.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 90,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.6,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 94
+    },
+    {
+      "id": "R-556325E5",
+      "ponto": 5,
+      "mare": "m3",
+      "data": "2026-09-11",
+      "hora": "06:10",
+      "texto": "A água chegou na cerca do quiosque.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 180,
+      "mare_altura_m": 2.5,
+      "onda_m": 1.9,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 87
+    },
+    {
+      "id": "R-335313EE",
+      "ponto": 5,
+      "mare": "m4",
+      "data": "2026-10-10",
+      "hora": "04:55",
+      "texto": "Parte do deque do quiosque caiu na maré grande.",
+      "gravidade": 1,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 320,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.3,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 12,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 86
+    },
+    {
+      "id": "R-EBF5DD94",
+      "ponto": 5,
+      "mare": "m5",
+      "data": "2026-11-09",
+      "hora": "06:30",
+      "texto": "O deque que sobrou ficou pendurado.",
+      "gravidade": 1,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 60,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.6,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 81
+    },
+    {
+      "id": "R-3FA9DE10",
+      "ponto": 6,
+      "mare": "m0",
+      "data": "2026-06-15",
+      "hora": "05:20",
+      "texto": "Ponta estável, pedras cobertas de areia.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 40,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.7,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 14,
+        "historico": 8
+      },
+      "nota": 81
+    },
+    {
+      "id": "R-40836586",
+      "ponto": 6,
+      "mare": "m1",
+      "data": "2026-07-14",
+      "hora": "05:45",
+      "texto": "A areia baixou e as pedras apareceram mais.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 90,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.1,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 66
+    },
+    {
+      "id": "R-16C37005",
+      "ponto": 6,
+      "mare": "m2",
+      "data": "2026-08-12",
+      "hora": "06:10",
+      "texto": "Pequeno barranco formado na ponta.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 180,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.4,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 88
+    },
+    {
+      "id": "R-87B0D329",
+      "ponto": 6,
+      "mare": "m3",
+      "data": "2026-09-11",
+      "hora": "04:55",
+      "texto": "O barranco avançou alguns passos para dentro.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 320,
+      "mare_altura_m": 2.5,
+      "onda_m": 1.7,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 12,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 66
+    },
+    {
+      "id": "R-36047579",
+      "ponto": 6,
+      "mare": "m4",
+      "data": "2026-10-10",
+      "hora": "06:30",
+      "texto": "A trilha de acesso à ponta ficou cortada pelo barranco.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 60,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.1,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 80
+    },
+    {
+      "id": "R-C003985B",
+      "ponto": 6,
+      "mare": "m5",
+      "data": "2026-11-09",
+      "hora": "05:05",
+      "texto": "O barranco continua avançando sobre a trilha.",
+      "gravidade": 1,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 150,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.4,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 74
+    },
+    {
+      "id": "R-D4A4BF8A",
+      "ponto": 7,
+      "mare": "m0",
+      "data": "2026-06-15",
+      "hora": "05:45",
+      "texto": "Praia larga e firme.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 90,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.5,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 7,
+        "historico": 8
+      },
+      "nota": 74
+    },
+    {
+      "id": "R-2452C35E",
+      "ponto": 7,
+      "mare": "m1",
+      "data": "2026-07-14",
+      "hora": "06:10",
+      "texto": "Sem mudança.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 180,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.8,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 100
+    },
+    {
+      "id": "R-8E3310F4",
+      "ponto": 7,
+      "mare": "m2",
+      "data": "2026-08-12",
+      "hora": "04:55",
+      "texto": "Margem do canal normal.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 320,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.2,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 12,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 65
+    },
+    {
+      "id": "R-EA5CBDA3",
+      "ponto": 7,
+      "mare": "m3",
+      "data": "2026-09-11",
+      "hora": "06:30",
+      "texto": "Tudo normal.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 60,
+      "mare_altura_m": 2.5,
+      "onda_m": 1.5,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 94
+    },
+    {
+      "id": "R-5E582E91",
+      "ponto": 7,
+      "mare": "m4",
+      "data": "2026-10-10",
+      "hora": "05:05",
+      "texto": "Praia estável, sem danos.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 150,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.8,
+      "vizinhos": 1,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 7,
+        "historico": 15
+      },
+      "nota": 87
+    },
+    {
+      "id": "R-839C76A7",
+      "ponto": 7,
+      "mare": "m5",
+      "data": "2026-11-09",
+      "hora": "05:20",
+      "texto": "Sem mudança.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 40,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.2,
+      "vizinhos": 3,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 6,
+        "vizinhos": 20,
+        "historico": 15
+      },
+      "nota": 86
+    },
+    {
+      "id": "R-984E9293",
+      "ponto": 8,
+      "mare": "m0",
+      "data": "2026-06-15",
+      "hora": "06:10",
+      "texto": "Tudo normal.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 180,
+      "mare_altura_m": 2.3,
+      "onda_m": 1.3,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 0,
+        "historico": 8
+      },
+      "nota": 67
+    },
+    {
+      "id": "R-7DC4CAD6",
+      "ponto": 8,
+      "mare": "m1",
+      "data": "2026-07-14",
+      "hora": "04:55",
+      "texto": "Pouca areia levada.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 320,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.6,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 12,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 80
+    },
+    {
+      "id": "R-6597205C",
+      "ponto": 8,
+      "mare": "m2",
+      "data": "2026-08-12",
+      "hora": "06:30",
+      "texto": "Pequeno barranco perto da trilha.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 60,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.9,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 20,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 80
+    },
+    {
+      "id": "R-879DB531",
+      "ponto": 8,
+      "mare": "m3",
+      "data": "2026-09-11",
+      "hora": "05:05",
+      "texto": "O barranco cresceu alguns passos.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "localizacao"
+      ],
+      "distancia_m": 150,
+      "mare_altura_m": 2.5,
+      "onda_m": 1.3,
+      "vizinhos": 2,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 14,
+        "historico": 15
+      },
+      "nota": 88
+    },
+    {
+      "id": "R-2AFB4CD9",
+      "ponto": 8,
+      "mare": "m4",
+      "data": "2026-10-10",
+      "hora": "05:20",
+      "texto": "O barranco cresceu de novo.",
+      "gravidade": 0,
+      "midia": [
+        "audio",
+        "foto",
+        "localizacao"
+      ],
+      "distancia_m": 40,
+      "mare_altura_m": 2.4,
+      "onda_m": 1.6,
+      "vizinhos": 0,
+      "fatores": {
+        "localizacao": 20,
+        "mare": 25,
+        "onda": 14,
+        "vizinhos": 0,
+        "historico": 15
+      },
+      "nota": 74
+    }
+  ]
+}

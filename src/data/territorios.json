@@ -1,0 +1,197 @@
+{
+  "_exemplo": "Traçado dos trechos segue a linha de costa do OpenStreetMap. Contrato, cliente e valores são simulação.",
+  "preco_mensal_por_trecho": 7500,
+  "extensao_padrao_km": 5,
+  "territorios": [
+    {
+      "id": "T1",
+      "nome": "Trecho Norte 1",
+      "descricao": "São Miguel a São Domingos",
+      "extensao_km": 5.5,
+      "status": "contratado",
+      "contrato": {
+        "cliente": "Empresa contratante (exemplo)",
+        "condicionante": "Monitoramento costeiro previsto em licença ambiental (exemplo)",
+        "inicio": "2026-07-01",
+        "mensal": 7500,
+        "rede_segura_percentual": 10
+      },
+      "linha": [
+        [
+          -14.773,
+          -39.05261
+        ],
+        [
+          -14.77018,
+          -39.05453
+        ],
+        [
+          -14.7697,
+          -39.0548
+        ],
+        [
+          -14.76886,
+          -39.05502
+        ],
+        [
+          -14.76809,
+          -39.05563
+        ],
+        [
+          -14.76533,
+          -39.05704
+        ],
+        [
+          -14.76315,
+          -39.05793
+        ],
+        [
+          -14.76243,
+          -39.05793
+        ],
+        [
+          -14.76208,
+          -39.05823
+        ],
+        [
+          -14.76145,
+          -39.05856
+        ],
+        [
+          -14.75968,
+          -39.05923
+        ],
+        [
+          -14.75602,
+          -39.06034
+        ],
+        [
+          -14.75196,
+          -39.06135
+        ],
+        [
+          -14.74956,
+          -39.06183
+        ],
+        [
+          -14.74498,
+          -39.06266
+        ],
+        [
+          -14.73972,
+          -39.06342
+        ],
+        [
+          -14.73529,
+          -39.06367
+        ],
+        [
+          -14.72682,
+          -39.06459
+        ],
+        [
+          -14.725,
+          -39.0645
+        ]
+      ]
+    },
+    {
+      "id": "T2",
+      "nome": "Trecho Norte 2",
+      "descricao": "Joia do Atlântico a Barramares",
+      "extensao_km": 4.6,
+      "status": "disponivel",
+      "linha": [
+        [
+          -14.64667,
+          -39.06434
+        ],
+        [
+          -14.64265,
+          -39.06416
+        ],
+        [
+          -14.64097,
+          -39.06398
+        ],
+        [
+          -14.6376,
+          -39.06392
+        ],
+        [
+          -14.6365,
+          -39.06424
+        ],
+        [
+          -14.63476,
+          -39.06355
+        ],
+        [
+          -14.63278,
+          -39.06323
+        ],
+        [
+          -14.63085,
+          -39.06303
+        ],
+        [
+          -14.62907,
+          -39.06256
+        ],
+        [
+          -14.6261,
+          -39.06228
+        ],
+        [
+          -14.61876,
+          -39.06079
+        ],
+        [
+          -14.61633,
+          -39.06001
+        ],
+        [
+          -14.61366,
+          -39.05915
+        ],
+        [
+          -14.61146,
+          -39.05853
+        ],
+        [
+          -14.60928,
+          -39.05759
+        ],
+        [
+          -14.60755,
+          -39.05621
+        ],
+        [
+          -14.60674,
+          -39.05599
+        ]
+      ]
+    }
+  ],
+  "proximos": {
+    "_aviso": "Proposta de expansão. Sem relatos, sem dados e sem parceria.",
+    "cidade": "Salvador",
+    "locais": [
+      {
+        "nome": "Barra",
+        "lat": -13.0103,
+        "lon": -38.5329
+      },
+      {
+        "nome": "Pituba",
+        "lat": -12.9993,
+        "lon": -38.4555
+      },
+      {
+        "nome": "Ribeira",
+        "lat": -12.9161,
+        "lon": -38.4969
+      }
+    ]
+  }
+}
