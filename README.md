@@ -4,13 +4,13 @@ Protótipo da M.A.R.E (Monitoramento de Alertas e Registros de Erosões), da equ
 
 Ele conta a solução inteira numa demo guiada de cerca de 40 segundos: o relato do pescador no WhatsApp, a nota de confiança, o ponto no mapa real, o alerta para o gestor público e o indicador da empresa que paga.
 
-> **Tudo aqui é simulação com dados de exemplo.** O agente de WhatsApp ainda não está em produção e nenhum relato é real.
+> **A interface se apresenta como produto final, mas é uma versão de apresentação.** O agente de WhatsApp ainda não está em produção e nenhum relato é real. As telas não levam rótulos de exemplo: o que é real, encenado, de exemplo ou proposta está na folha **Sobre esta versão** (ícone (i) no topo) e na tabela [O que é real e o que é simulado](#o-que-é-real-e-o-que-é-simulado).
 
 ## Telas
 
 | Tela | Para quem | O que mostra |
 |---|---|---|
-| Pescador | quem relata | Conversa simulada: áudio, foto, localização, confirmação, nota de 0 a 100 com os cinco fatores e alerta do trecho |
+| Pescador | quem relata | Conversa encenada pelo WhatsApp: áudio, foto, localização, confirmação, nota de 0 a 100 com os cinco fatores e alerta do trecho |
 | Mapa | público | Mapa Leaflet com tiles do OpenStreetMap, pontos fixos nas coordenadas reais, trechos monitorados, camada "Próximos territórios" |
 | Gestor | prefeituras, Estado e Defesa Civil | Alerta do trecho crítico, indicadores, filtros, recuo acumulado, fotos por maré (ilustrações), histórico de relatos, relatório imprimível, avisos à comunidade |
 | Empresa | quem paga | Índice do território contratado, trecho de 5,5 km, relatório auditável (PDF e CSV), Rede Segura, próximos territórios |
@@ -119,17 +119,17 @@ Faixas: 75 ou mais, confiança alta (entra no indicador); de 50 a 74, média; ab
 
 ## Roteiro da demo (cerca de 40 segundos)
 
-A banca abre pelo QR code e toca em **Iniciar demo**, no topo da tela ou dentro da conversa. Não é preciso digitar nada. Uma legenda no rodapé explica cada passo, com botões para pausar e encerrar.
+A banca abre pelo QR code e toca em **Apresentar**, no topo, ou no chip **Relato desta madrugada**, dentro da conversa. Com `?demo` no fim da URL a demo começa sozinha. Não é preciso digitar nada. Uma legenda no rodapé explica cada passo, com botões para pausar e encerrar.
 
 | Tempo | Passo | O que aparece |
 |---|---|---|
-| 0 a 11 s | 1. Relato | Seu Jorge (personagem fictício) manda áudio, foto e localização. O agente transcreve e pergunta se entendeu certo. Ele confirma. |
+| 0 a 11 s | 1. Relato | Seu Jorge (personagem) manda áudio, foto e localização. O agente transcreve e pergunta se entendeu certo. Ele confirma. |
 | 11 a 22 s | 2. Nota de confiança | O cartão da nota surge e a bandeira sobe no mastro fator por fator: localização, maré, onda, histórico e dois vizinhos confirmando. Chega a 88/100. O agente registra o relato e manda o alerta do trecho. |
 | 22 a 28 s | 3. Mapa público | O mapa voa até São Miguel e a bandeira nova é cravada na rampa, sem o nome do relator. |
 | 28 a 34 s | 4. Gestor | Faixa de alerta: Trecho Norte 1 crítico, recuo de 7,8 m, aviso enviado a 23 pessoas. |
-| 34 a 40 s | 5. Empresa | A bandeira do índice do território desce de 69 para 67 no mastro e a tela rola até a Rede Segura, que propõe apoio à colônia. |
+| 34 a 40 s | 5. Empresa | O índice do território (placa azul) desce de 69 para 67 e a tela rola até a Rede Segura: o repasse de R$ 900 proposto à colônia entra em destaque. |
 
-No fim aparecem **Repetir** e **Explorar as telas**. Tocar numa aba durante a demo encerra a demo.
+No fim aparece "Do relato ao repasse" com **Repetir** e **Explorar**. Tocar numa aba durante a demo encerra a demo.
 
 **Fala sugerida para o pitch (30 s):** "O Seu Jorge vê a maré passar da rampa e manda um áudio. O agente confirma o que entendeu, cruza com a maré da Marinha, as ondas do Copernicus e os vizinhos, e dá nota 88. O ponto entra no mapa sem o nome dele. A prefeitura recebe o alerta antes da próxima maré grande, e a empresa que paga pelo trecho vê o indicador mudar, com parte do valor voltando para a colônia. Escaneiem o QR e vejam no celular de vocês."
 
@@ -153,8 +153,8 @@ No fim aparecem **Repetir** e **Explorar as telas**. Tocar numa aba durante a de
 | QR code aponta para a URL errada ou para um preview que expirou | Usar só a URL de produção. Imprimir a URL curta embaixo do QR. Testar o QR impresso e projetado no dia 14. |
 | A Vercel fica fora do ar ou o deploy quebra | Ter um segundo deploy (GitHub Pages ou outro projeto na Vercel) com o mesmo build e, no último slide, um link reserva. Gravar um vídeo de 40 s da demo para rodar no telão. |
 | Celular antigo ou navegador incomum da banca | Build em ES2019, sem framework, cerca de 70 KB de JS comprimido. Testado em 375 px e no desktop. Se travar, o vídeo de reserva cobre. |
-| A banca toca numa aba no meio da demo | A demo encerra sem erro e as telas continuam navegáveis. O botão "Iniciar demo" recomeça do zero. |
-| Pergunta "isso já funciona?" | Resposta honesta, a mesma da interface: o fluxo é simulado, as coordenadas e o mapa são reais, e o próximo passo é o piloto com a Colônia Z-34. |
+| A banca toca numa aba no meio da demo | A demo encerra sem erro e as telas continuam navegáveis. O botão "Apresentar" recomeça do zero. |
+| Pergunta "isso já funciona?" | Resposta honesta, a mesma da folha "Sobre esta versão": o fluxo é encenado, as coordenadas e o mapa são reais, e o próximo passo é o piloto com a Colônia Z-34. |
 | Bloqueio de tiles do OSM por excesso de uso | O tráfego da banca é pequeno e fica em cache. Se acontecer, a costa de reserva assume. |
 
 ## Estrutura

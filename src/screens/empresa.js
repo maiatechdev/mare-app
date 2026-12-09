@@ -6,6 +6,7 @@ import { MARES, T1, indiceTerritorio, statusPonto, metros, reais, dataLonga, dat
 import { graficoIndice, mastro } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 import { imprimirRelatorioAuditavel, baixarCSV } from '../lib/relatorio.js';
+import { cena } from '../lib/cena.js';
 
 let raiz;
 let indiceAnterior = null;
@@ -50,7 +51,7 @@ function mapaTrecho() {
   ps.forEach((p) => {
     const px = x(p.lon), py = y(p.lat);
     s += `<g transform="translate(${(px - 3).toFixed(1)},${(py - 24).toFixed(1)})">${bandeiraSVG(statusPonto(p), 18).replace('<svg', '<svg x="0" y="0"')}</g>`;
-    s += `<text x="${(px - 8).toFixed(1)}" y="${(py - 6).toFixed(1)}" font-size="10.5" font-weight="700" text-anchor="end" fill="#14191C">${esc(p.nome)}</text>`;
+    s += `<text x="${(px - 8).toFixed(1)}" y="${(py - 6).toFixed(1)}" font-size="11.5" font-weight="700" text-anchor="end" fill="#14191C">${esc(p.nome)}</text>`;
   });
   s += `<text x="${W - 10}" y="${H - 10}" font-size="10" text-anchor="end" fill="#164A99" font-weight="700">OCEANO ATLÂNTICO</text>`;
   s += `<text x="10" y="${H - 10}" font-size="10" fill="#4A5459">Costa: OpenStreetMap</text>`;
@@ -76,23 +77,19 @@ function render(motivo) {
   indiceAnterior = atual;
 
   raiz.innerHTML = `
+    ${cena('empresa', 'Empresa contratante', 'Quem tem condicionante ambiental assina por território monitorado e recebe um indicador contínuo e auditável para licenciamento e ESG.')}
     <div class="envolve">
-      <div class="cabeca-tela">
-        <div>
-          <h1 class="titulo-tela" id="titulo-empresa">Painel da empresa contratante</h1>
-          <p class="sub-tela">Quem tem condicionante ambiental assina por território monitorado e recebe um indicador contínuo e auditável para licenciamento e ESG.</p>
-        </div>
-        <span class="rotulo-ex">Contrato simulado</span>
-      </div>
       <div class="empresa-grade">
         <section class="bloco indicador" aria-labelledby="eInd">
-          <h2 class="titulo-bloco" id="eInd" style="margin-bottom:0">Índice de estabilidade do território</h2>
-          <div class="indicador-topo">
-            ${mastro(atual, atual >= 75 ? 'var(--bandeira-est)' : atual >= 50 ? 'var(--bandeira-aten)' : 'var(--bandeira-crit)', 'Índice de estabilidade')}
-            <div>
-              <p class="indicador-num">${atual}<small> de 100</small></p>
-              <p class="indicador-faixa">${atual >= 75 ? 'Estável' : atual >= 50 ? 'Em atenção' : 'Crítico'}</p>
-              ${mudou ? `<p class="delta${animarDelta ? ' nova' : ''}">Caiu ${anterior - atual} pontos após o relato validado de 09/12</p>` : `<p class="rotulo-ex">Atualizado na maré de ${dataCurta(MARES[serie.length - 1].data)}</p>`}
+          <div class="indicador-placa">
+            <h2 class="titulo-bloco" id="eInd">Índice de estabilidade · ${esc(T1.nome)}</h2>
+            <div class="indicador-topo">
+              ${mastro(atual, atual >= 75 ? 'var(--bandeira-est)' : atual >= 50 ? 'var(--bandeira-aten)' : 'var(--bandeira-crit)', 'Índice de estabilidade')}
+              <div>
+                <p class="indicador-num">${atual}<small>/100</small></p>
+                <p class="indicador-faixa"><span class="selo ${atual >= 75 ? 'est' : atual >= 50 ? 'aten' : 'crit'}">${atual >= 75 ? 'Estável' : atual >= 50 ? 'Em atenção' : 'Crítico'}</span></p>
+                ${mudou ? `<p class="delta${animarDelta ? ' nova' : ''}"><b>−${anterior - atual}</b> após o relato validado de 09/12 na Rampa do rancho</p>` : `<p class="atualizado">Atualizado na maré de ${dataCurta(MARES[serie.length - 1].data)}</p>`}
+              </div>
             </div>
           </div>
           <div class="grafico">${graficoIndice(serie, rotulos, mudou)}</div>
@@ -109,7 +106,7 @@ function render(motivo) {
               <div><span>Assinatura</span><b>${reais(c.mensal)} por mês</b></div>
               <div><span>Desde</span><b>${dataLonga(c.inicio)}</b></div>
               <div><span>Pontos fixos</span><b>${pontosT1().length} com série histórica</b></div>
-              <div><span>Cliente</span><b>${esc(c.cliente)}</b></div>
+              <div><span>Assinante</span><b>${esc(c.cliente)}</b></div>
               <div style="grid-column:1/-1"><span>Uso</span><b>${esc(c.condicionante)}</b></div>
             </div>
           </div>
@@ -137,15 +134,14 @@ function render(motivo) {
             <div><b>${reais(fundo)}</b><span>por mês para o fundo</span></div>
             <div><b>${reais(fundo * meses - pagos)}</b><span>saldo disponível</span></div>
           </div>
-          <ul class="rede">${repasses.map((r) => `<li class="${r === redeSegura.repasse_demo ? 'novo' : ''}"><span>${esc(r.motivo)}</span><b>${reais(r.valor)}</b><small>${dataLonga(r.data)} · ${r.status}</small></li>`).join('')}</ul>
-          <p class="rotulo-ex" style="margin-top:8px">Simulação: nenhum repasse real foi feito</p>
+          <ul class="rede">${repasses.map((r) => `<li class="${r === redeSegura.repasse_demo ? 'novo' : ''}"><span>${esc(r.motivo)}</span><b>${reais(r.valor)}</b><small>${dataLonga(r.data)} · <span class="st-${r.status === 'pago' ? 'pago' : 'proposto'}">${r.status}</span></small></li>`).join('')}</ul>
         </section>
 
         <section class="bloco largo" aria-labelledby="eProx">
           <h2 class="titulo-bloco" id="eProx">Próximos territórios</h2>
           <ul class="proximos">
             ${territorios.territorios.filter((t) => t.status !== 'contratado').map((t) => `<li><span><b>${esc(t.nome)}</b> · ${esc(t.descricao)}, Ilhéus</span><span>${String(t.extensao_km).replace('.', ',')} km · disponível</span></li>`).join('')}
-            ${territorios.proximos.locais.map((l) => `<li><span><b>${esc(l.nome)}</b>, Salvador</span><span>proposta, sem dados</span></li>`).join('')}
+            ${territorios.proximos.locais.map((l) => `<li><span><b>${esc(l.nome)}</b>, Salvador</span><span>proposta de expansão</span></li>`).join('')}
           </ul>
         </section>
       </div>

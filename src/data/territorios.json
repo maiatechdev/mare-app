@@ -10,8 +10,8 @@
       "extensao_km": 5.5,
       "status": "contratado",
       "contrato": {
-        "cliente": "Empresa contratante (exemplo)",
-        "condicionante": "Monitoramento costeiro previsto em licença ambiental (exemplo)",
+        "cliente": "Empresa com condicionante ambiental",
+        "condicionante": "Monitoramento costeiro previsto em licença ambiental",
         "inicio": "2026-07-01",
         "mensal": 7500,
         "rede_segura_percentual": 10

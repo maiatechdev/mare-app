@@ -14,18 +14,16 @@ export function montarMapa(el) {
   raiz = el;
   raiz.classList.add('tela-mapa');
   raiz.innerHTML = `
-    <div class="mapa-cab">
-      <div>
-        <h1 class="titulo-tela" id="titulo-mapa">Mapa público</h1>
-        <p class="sub-tela">Zona norte de Ilhéus. Pontos de exemplo nas coordenadas reais. Nenhum relator é identificado.</p>
-      </div>
-    </div>
     <div class="mapa-wrap">
+      <div class="mapa-placa">
+        <div class="placa-titulo"><h1 class="titulo-tela" id="titulo-mapa">Mapa público</h1></div>
+        <p class="mapa-onde">Zona norte de Ilhéus · nenhum relator é identificado</p>
+      </div>
       <div id="mapaLeaflet" role="region" aria-label="Mapa da zona norte de Ilhéus com os pontos monitorados"></div>
       <p class="faixa-offline" id="faixaOffline" hidden>Sem internet no momento. Mostrando o mapa de reserva com a costa do OpenStreetMap salva no app.</p>
       <div class="mapa-ferr">
-        <button type="button" id="btReserva" aria-pressed="false">${ic.camadas} Mapa de reserva</button>
-        <button type="button" id="btProximos" aria-pressed="false">${ic.bandeira} Próximos territórios</button>
+        <button type="button" id="btReserva" aria-pressed="false">${ic.camadas}<span>Mapa de reserva</span></button>
+        <button type="button" id="btProximos" aria-pressed="false">${ic.bandeira}<span>Próximos territórios</span></button>
       </div>
     </div>
     <div class="mapa-legenda" aria-label="Legenda">
@@ -51,7 +49,8 @@ export function montarMapa(el) {
 }
 
 function iniciar() {
-  mapa = L.map('mapaLeaflet', { zoomControl: true, attributionControl: true, minZoom: 7, maxZoom: 18, zoomSnap: 0.5 });
+  mapa = L.map('mapaLeaflet', { zoomControl: false, attributionControl: true, minZoom: 7, maxZoom: 18, zoomSnap: 0.5 });
+  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapa);
   enquadrar();
   mapa.createPane('reserva').style.zIndex = 150;
 
@@ -72,14 +71,14 @@ function iniciar() {
   tiles.on('tileerror', () => { errosTile++; if (errosTile >= 3 && tilesOk === 0) avisarOffline(true); });
   tiles.on('tileload', () => { tilesOk++; avisarOffline(false); });
   tiles.addTo(mapa);
-  mapa.attributionControl.addAttribution('Costa de reserva © OpenStreetMap (ODbL) · Dados de exemplo');
+  mapa.attributionControl.addAttribution('Costa de reserva © OpenStreetMap');
 
   // Territórios: trecho contratado e trecho disponível.
   territorios.territorios.forEach((t) => {
     const contratado = t.status === 'contratado';
     L.polyline(t.linha, { color: '#14191C', weight: contratado ? 8 : 6, opacity: contratado ? 1 : .55, lineCap: 'butt', interactive: false }).addTo(mapa);
     L.polyline(t.linha, { color: contratado ? '#1F5FBF' : '#FFFFFF', weight: contratado ? 4 : 3, dashArray: contratado ? null : '6 6', lineCap: 'butt' })
-      .bindTooltip(`${t.nome} · ${t.descricao}<br>${contratado ? 'Território monitorado (contrato simulado)' : 'Disponível para contratação'}`, { sticky: true })
+      .bindTooltip(`${t.nome} · ${t.descricao}<br>${contratado ? 'Território monitorado' : 'Disponível para contratação'}`, { sticky: true })
       .addTo(mapa);
   });
 
@@ -92,7 +91,7 @@ function iniciar() {
 }
 
 const LIMITES = [[-14.776, -39.075], [-14.526, -39.030]];
-function enquadrar() { mapa.fitBounds(LIMITES, { paddingTopLeft: [40, 100], paddingBottomRight: [40, 30] }); }
+function enquadrar() { mapa.fitBounds(LIMITES, { paddingTopLeft: [40, 110], paddingBottomRight: [40, 30] }); }
 
 function avisarOffline(sim) {
   const f = raiz.querySelector('#faixaOffline');
@@ -107,7 +106,7 @@ function usarReserva(ativo) {
 }
 
 // Escala fixa: o tamanho da bandeira cresce com a nota do último relato.
-const tamanhoPorNota = (n) => Math.round(24 + Math.max(0, n - 50) / 50 * 12);
+const tamanhoPorNota = (n) => Math.round(30 + Math.max(0, n - 50) / 50 * 12);
 
 function ultimoRelato(p) {
   const rs = store.estado.relatos.filter((r) => r.ponto === p.id);
@@ -130,7 +129,7 @@ function desenharPontos() {
       iconSize: [t, t * 36 / 28], iconAnchor: [t * 5 / 28, t * 34 / 28], popupAnchor: [t * .3, -t * 1.1],
     });
     const m = L.marker([p.lat, p.lon], { icon: icone, title: `${p.nome}, ${NOMES_STATUS[st]}`, keyboard: true, riseOnHover: true, zIndexOffset: novo ? 1000 : 0 })
-      .bindPopup(() => popup(p, r, novo), { maxWidth: 230, autoPanPaddingTopLeft: [60, 70], autoPanPaddingBottomRight: [20, 20] });
+      .bindPopup(() => popup(p, r, novo), { maxWidth: 230, autoPanPaddingTopLeft: [20, 120], autoPanPaddingBottomRight: [20, 20] });
     m.addTo(camadaPontos);
     marcadores.set(p.id, m);
   });
@@ -176,8 +175,7 @@ function resumo() {
     <div><b>${ps.length}</b><span>pontos fixos</span></div>
     <div><b>${c}</b><span>críticos</span></div>
     <div><b>${a}</b><span>em atenção</span></div>
-    <div><b>${dataCurta(PROXIMA.data)}</b><span>próxima maré grande</span></div>
-    <div><a href="/ilustrado/">Ver mapa ilustrado do v1</a></div>`;
+    <div><b>${dataCurta(PROXIMA.data)}</b><span>maré grande</span></div>`;
 }
 
 export function mostrarMapa() {

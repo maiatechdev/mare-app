@@ -34,8 +34,9 @@ O saber de quem está na beira todo dia vira dado validado e auditável. Não é
 
 ## Capabilities and Constraints
 
-- O agente de WhatsApp **não** está em produção; a tela do pescador é uma simulação e diz isso.
-- Todo dado na interface é de exemplo e é identificado como tal.
+- O agente de WhatsApp **não** está em produção. A interface não diz o contrário em lugar nenhum.
+- A interface se apresenta como produto final, sem rótulos de "exemplo", "simulação" ou "protótipo" nas telas (decisão da equipe em 09/12/2026). O que é real, encenado, de exemplo ou proposta fica dito num só lugar: a folha "Sobre esta versão" (ícone (i) no topo), no README e na fala do pitch.
+- "Apresentar" é só um atalho para conduzir a demo; não é a identidade do produto.
 - Nunca afirmar que a comunidade já foi ouvida nem que há parceria com órgão ou empresa.
 - Nota de confiança sempre de 0 a 100. Usar "prefeituras e Estado" (e Defesa Civil), não só "SEMA".
 - Textos em português, sem travessões.
@@ -59,10 +60,10 @@ O saber de quem está na beira todo dia vira dado validado e auditável. Não é
 ## Product Principles
 
 1. A demo se explica sozinha: quem abre pelo QR entende sem narrador.
-2. Prova, não promessa: cada passo do fluxo aparece funcionando com dados de exemplo rotulados.
+2. Prova, não promessa: cada passo do fluxo aparece funcionando, de ponta a ponta, como no produto final.
 3. Um dado, quatro olhares: o mesmo relato atravessa pescador, mapa, gestor e empresa.
 4. Quem relata é protegido: nenhum nome de relator aparece fora da conversa dele.
-5. Honestidade sobre o estágio: simulado é dito simulado.
+5. Honestidade sobre o estágio: nunca afirmar que o agente está em produção nem que a comunidade já foi ouvida; a folha "Sobre esta versão" separa real, encenado, exemplo e proposta.
 
 ## Accessibility & Inclusion
 

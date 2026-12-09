@@ -4,10 +4,14 @@ import { MARES, PROXIMA, NOMES_STATUS, statusPonto, recuoAtual, metros, dataCurt
 import { graficoRecuo, prancha } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 import { imprimirRelatorioTrecho } from '../lib/relatorio.js';
+import { cena } from '../lib/cena.js';
 
 let raiz, aoVerNoMapa;
 const filtro = { status: 'todos', praia: 'todas', periodo: 'tudo' };
 let selecionado = 1;
+let verTudo = false;
+const equipesAvisadas = new Set();
+const diasAte = (iso) => Math.round((new Date(`${iso}T12:00:00`) - new Date('2026-12-09T12:00:00')) / 864e5);
 
 const PERIODOS = { ultima: 'Última maré grande', tres: 'Últimos 3 meses', tudo: 'Desde junho' };
 const inicioPeriodo = () => ({ ultima: '2026-11-09', tres: '2026-09-09', tudo: '2026-01-01' }[filtro.periodo]);
@@ -16,14 +20,8 @@ export function montarGestor(el, opcoes) {
   raiz = el;
   aoVerNoMapa = opcoes.aoVerNoMapa;
   raiz.innerHTML = `
+    ${cena('gestor', 'Gestor público', 'Para prefeituras, Estado e Defesa Civil: onde não construir, onde agir primeiro e quem avisar antes da maré grande.')}
     <div class="envolve">
-      <div class="cabeca-tela">
-        <div>
-          <h1 class="titulo-tela" id="titulo-gestor">Painel do gestor público</h1>
-          <p class="sub-tela">Para prefeituras, Estado e Defesa Civil: onde não construir, onde agir primeiro e quem avisar antes da maré grande.</p>
-        </div>
-        <span class="rotulo-ex">Números de exemplo</span>
-      </div>
       <div id="gAlerta"></div>
       <p class="resumo-gestor" id="gResumo"></p>
       <div class="gestor-grade">
@@ -41,7 +39,7 @@ export function montarGestor(el, opcoes) {
       </div>
       <section class="bloco" aria-labelledby="gAvTit">
         <h2 class="titulo-bloco" id="gAvTit">Retorno para a comunidade</h2>
-        <p class="sub-tela" style="margin:-4px 0 8px">Avisos enviados a quem acompanha cada trecho. Exemplos: o envio ainda não está em produção.</p>
+        <p class="sub-tela" style="margin:-4px 0 8px">Avisos enviados a quem acompanha cada trecho pelo WhatsApp.</p>
         <ul class="avisos" id="gAvisos"></ul>
       </section>
     </div>`;
@@ -53,23 +51,29 @@ export function montarGestor(el, opcoes) {
   raiz.querySelector('#fPeriodo').addEventListener('change', (e) => { filtro.periodo = e.target.value; render(); });
   raiz.querySelector('#gLista').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-id]');
-    if (b) { selecionado = +b.dataset.id; render(); if (matchMedia('(max-width: 959px)').matches) raiz.querySelector('#gDetalhe').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (b) { selecionado = +b.dataset.id; verTudo = false; render(); if (matchMedia('(max-width: 959px)').matches) raiz.querySelector('#gDetalhe').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
   raiz.querySelector('#gDetalhe').addEventListener('click', (e) => {
     if (e.target.closest('[data-acao="mapa"]')) aoVerNoMapa(selecionado);
     if (e.target.closest('[data-acao="relatorio"]')) imprimirRelatorioTrecho(store.estado.pontos.find((p) => p.id === selecionado).praia);
+    if (e.target.closest('[data-acao="tudo"]')) { verTudo = !verTudo; detalhe(); }
   });
   raiz.querySelector('#gAlerta').addEventListener('click', (e) => {
     const b = e.target.closest('[data-acao]');
     if (!b) return;
-    if (b.dataset.acao === 'ver') { selecionado = +b.dataset.id; render(); raiz.querySelector('#gDetalhe').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (b.dataset.acao === 'avisar') {
+      const p = store.estado.pontos.find((x) => x.id === +b.dataset.id);
+      equipesAvisadas.add(p.id);
+      store.enviarAviso({ data: '2026-12-09', texto: `Equipe da Defesa Civil acionada para ${p.nome}, ${p.praia}, antes da maré grande de ${dataCurta(PROXIMA.data)}` });
+    }
+    if (b.dataset.acao === 'ver') { selecionado = +b.dataset.id; verTudo = false; render(); raiz.querySelector('#gDetalhe').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     if (b.dataset.acao === 'mapa') aoVerNoMapa(+b.dataset.id);
   });
   store.ouvir(() => render());
   render();
 }
 
-export function selecionarPonto(id) { selecionado = id; render(); }
+export function selecionarPonto(id) { selecionado = id; verTudo = false; render(); }
 
 function relatosNoPeriodo(pId) {
   const ini = inicioPeriodo();
@@ -83,17 +87,23 @@ function render() {
 
   // Alerta do trecho crítico
   const a = alertaAtivo;
+  const dias = diasAte(PROXIMA.data);
+  const relogio = `<p class="contagem-mare">${ic.onda}<span>Maré grande em <b>${dias} dias</b> · ${dataCurta(PROXIMA.data)}, preamar ${PROXIMA.preamar.replace(':', 'h')}, ${String(PROXIMA.altura_m).replace('.', ',')} m</span></p>`;
+  const alvo = a ? a.ponto : (crit[0]?.id ?? 1);
+  const avisar = equipesAvisadas.has(alvo)
+    ? `<button class="bt feito" type="button" disabled>${ic.ok} Equipe avisada</button>`
+    : `<button class="bt" type="button" data-acao="avisar" data-id="${alvo}">${ic.sino} Avisar equipe do trecho</button>`;
   raiz.querySelector('#gAlerta').innerHTML = a
     ? `<div class="faixa-alerta nova" role="alert">
         <span class="icone-alerta">${ic.alerta}</span>
-        <div><h2>Alerta: ${esc(a.titulo)}</h2><p>${esc(a.texto)}</p>
-        <div class="acoes"><button class="bt" type="button" data-acao="ver" data-id="${a.ponto}">Ver histórico do ponto</button><button class="bt sec" type="button" data-acao="mapa" data-id="${a.ponto}">${ic.mapa} Ver no mapa</button></div></div>
+        <div><h2>${esc(a.titulo)}</h2><p>${esc(a.texto)}</p>${relogio}
+        <div class="acoes">${avisar}<button class="bt sec" type="button" data-acao="mapa" data-id="${a.ponto}">${ic.mapa} Ver no mapa</button></div></div>
       </div>`
     : `<div class="faixa-alerta" role="status">
         <span class="icone-alerta">${ic.alerta}</span>
-        <div><h2>${crit.length} pontos críticos antes da maré grande de ${dataCurta(PROXIMA.data)}</h2>
-        <p>${crit.map((p) => `${p.nome} (${metros(recuoAtual(p))})`).join(', ')}. Preamar prevista às ${PROXIMA.preamar.replace(':', 'h')}, ${String(PROXIMA.altura_m).replace('.', ',')} m (exemplo).</p>
-        <div class="acoes"><button class="bt sec" type="button" data-acao="ver" data-id="${crit[0]?.id ?? 1}">Ver o mais crítico</button></div></div>
+        <div><h2>${crit.length} pontos críticos antes da maré grande</h2>
+        <p>${crit.map((p) => `${p.nome} (${metros(recuoAtual(p))})`).join(', ')}.</p>${relogio}
+        <div class="acoes">${avisar}<button class="bt sec" type="button" data-acao="ver" data-id="${alvo}">Ver o mais crítico</button></div></div>
       </div>`;
 
   // Indicadores
@@ -138,7 +148,7 @@ function detalhe() {
     <div class="det-cab">
       <div><h2>${esc(p.nome)}</h2>
         <p class="praia">${esc(p.praia)} · ${p.trecho ? `Trecho ${p.trecho.replace('T', 'Norte ')}` : 'fora dos trechos contratados'}</p>
-        <span class="selo ${st}">${NOMES_STATUS[st]}</span> <span class="rotulo-ex">Recuo acumulado ${metros(recuoAtual(p))}</span></div>
+        <p class="det-recuo"><span class="selo ${st}">${NOMES_STATUS[st]}</span><b>${metros(recuoAtual(p))}</b><span>de recuo desde 15/06</span></p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="bt sec" type="button" data-acao="mapa">${ic.mapa} Ver no mapa</button>
         <button class="bt" type="button" data-acao="relatorio">${ic.imprimir} Relatório do trecho</button>
@@ -148,12 +158,13 @@ function detalhe() {
     <div class="grafico">${graficoRecuo(p)}</div>
     <h3 class="titulo-bloco" style="margin-top:16px">Ponto fixo, maré a maré</h3>
     <div class="pranchas">${p.recuo.map((v, i) => `<figure>${prancha(v)}<figcaption><span>${dataCurta(MARES[i].data)}</span><span>${metros(v)}</span></figcaption></figure>`).join('')}</div>
-    <p class="sub-tela" style="font-size:12.5px;margin-top:6px">Ilustrações na mesma escala. Na versão real, fotos datadas enviadas pela comunidade no ponto fixo.</p>
+    <p class="legenda-pranchas">Mesmo enquadramento e mesma escala em cada maré grande. A linha tracejada marca a posição da costa em junho.</p>
     <h3 class="titulo-bloco" style="margin-top:16px">Histórico de relatos · ${rels.length}</h3>
     ${rels.length ? `<div class="tabela"><table>
       <thead><tr><th>Data</th><th>Relato</th><th class="num">Nota</th><th class="num">Maré</th><th class="num">Onda</th><th class="num">Vizinhos</th></tr></thead>
-      <tbody>${rels.map((r) => `<tr class="${r.id === novoId ? 'novo-relato' : ''}"><td>${dataCurta(r.data)}<br><small>${r.hora}</small></td><td>${esc(r.texto)}</td>
-        <td class="num"><span class="nota-pill ${faixaNota(r.nota).id}">${r.nota}</span></td>
-        <td class="num">${String(r.mare_altura_m).replace('.', ',')} m</td><td class="num">${String(r.onda_m).replace('.', ',')} m</td><td class="num">${r.vizinhos}</td></tr>`).join('')}</tbody>
-    </table></div>` : '<p class="vazio">Sem relatos neste período. Escolha "Desde junho" para ver o histórico completo.</p>'}`;
+      <tbody>${(verTudo ? rels : rels.slice(0, 4)).map((r) => `<tr class="${r.id === novoId ? 'novo-relato' : ''}"><td class="c-data">${dataCurta(r.data)} <small>${r.hora}</small></td><td class="c-texto">${esc(r.texto)}</td>
+        <td class="num c-nota"><span class="nota-pill ${faixaNota(r.nota).id}">${r.nota}</span></td>
+        <td class="num c-med" data-r="Maré">${String(r.mare_altura_m).replace('.', ',')} m</td><td class="num c-med" data-r="Onda">${String(r.onda_m).replace('.', ',')} m</td><td class="num c-med" data-r="Vizinhos">${r.vizinhos}</td></tr>`).join('')}</tbody>
+    </table></div>
+    ${rels.length > 4 ? `<button type="button" class="bt sec bt-tudo" data-acao="tudo" aria-expanded="${verTudo}">${verTudo ? 'Mostrar só os 4 mais recentes' : `Ver histórico completo (${rels.length})`}</button>` : ''}` : '<p class="vazio">Sem relatos neste período. Escolha "Desde junho" para ver o histórico completo.</p>'}`;
 }

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>M.A.R.E · Protótipo de monitoramento da erosão costeira</title>
-  <meta name="description" content="Protótipo da M.A.R.E: relatos de pescadores pelo WhatsApp viram registro validado de erosão costeira. Simulação com dados de exemplo, piloto em Ilhéus.">
+  <title>M.A.R.E · Monitoramento da erosão costeira</title>
+  <meta name="description" content="M.A.R.E: relatos de pescadores pelo WhatsApp viram registro validado de erosão costeira para prefeituras, Estado e empresas. Piloto na zona norte de Ilhéus.">
   <meta name="theme-color" content="#1F5FBF">
   <meta property="og:title" content="M.A.R.E · Monitoramento de Alertas e Registros de Erosões">
-  <meta property="og:description" content="Protótipo com demo guiada de 40 segundos. Simulação com dados de exemplo.">
+  <meta property="og:description" content="Do relato do pescador ao alerta do gestor e ao indicador do território. Piloto na zona norte de Ilhéus.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F5FBF'/%3E%3Cpath d='M10 6v21' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M11 7h12l-3.4 4.4L23 16H11z' fill='%23D8281E' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
   <link rel="preload" href="/fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,13 +24,16 @@
         <p class="placa-sub">Erosão costeira · piloto Ilhéus</p>
       </div>
     </div>
-    <button type="button" class="botao-demo" id="botaoDemo">
-      <span class="botao-demo-ic" aria-hidden="true"></span><span class="botao-demo-txt">Iniciar demo</span>
-    </button>
+    <div class="placa-acoes">
+      <p class="mare-chip" id="mareChip"></p>
+      <button type="button" class="botao-sobre" id="botaoSobre" aria-label="Sobre esta versão" aria-haspopup="dialog"></button>
+      <button type="button" class="botao-demo" id="botaoDemo">
+        <span class="botao-demo-ic" aria-hidden="true"></span><span class="botao-demo-txt">Apresentar</span>
+      </button>
+    </div>
   </header>
-  <p class="aviso-sim" role="note"><strong>Protótipo.</strong> Conversa simulada e dados de exemplo. O agente ainda não está em produção.</p>
 
-  <nav class="abas" aria-label="Telas do protótipo">
+  <nav class="abas" aria-label="Telas">
     <a href="#pescador" data-tela="pescador"><span class="abas-ic"></span><span>Pescador</span></a>
     <a href="#mapa" data-tela="mapa"><span class="abas-ic"></span><span>Mapa</span></a>
     <a href="#gestor" data-tela="gestor"><span class="abas-ic"></span><span>Gestor</span></a>
@@ -52,6 +55,24 @@
       <button type="button" class="demo-bt" id="demoSair" aria-label="Encerrar demo"></button>
     </div>
   </div>
+
+  <dialog class="sobre" id="sobre" aria-labelledby="sobreTit">
+    <div class="sobre-corpo">
+      <div class="sobre-cab">
+        <h2 id="sobreTit">Sobre esta versão</h2>
+        <button type="button" class="sobre-fechar" id="sobreFechar" aria-label="Fechar"></button>
+      </div>
+      <p>Esta é a versão de apresentação da M.A.R.E, feita para mostrar como o produto funciona de ponta a ponta.</p>
+      <ul>
+        <li><b>Real:</b> coordenadas das praias e linha de costa (OpenStreetMap), datas de maré grande pelas fases da lua e o modelo da nota de 0 a 100.</li>
+        <li><b>Encenado:</b> a conversa pelo WhatsApp. O agente ainda não está em produção.</li>
+        <li><b>Dados de exemplo:</b> relatos, recuos, horários de preamar, avisos, contrato, valores e repasses da Rede Segura. Seu Jorge e a empresa assinante são personagens.</li>
+        <li><b>Proposta:</b> os territórios de Salvador. Não há relatos nem parceria por lá.</li>
+      </ul>
+      <p class="sobre-pe">Equipe L'acqua by LAMIT · 2º lugar no Ocean Hackathon Salvador 2026 · finalista do Salvador LAB 2026. <a href="/ilustrado/">Ver a versão ilustrada anterior</a></p>
+      <button type="button" class="bt" id="sobreOk">Entendi</button>
+    </div>
+  </dialog>
 
   <div class="impressao" id="impressao" aria-hidden="true"></div>
   <script type="module" src="/src/main.js"></script>

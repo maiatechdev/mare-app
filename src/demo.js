@@ -9,7 +9,7 @@ import { focarPonto } from './screens/mapa.js';
 import { selecionarPonto } from './screens/gestor.js';
 
 const PASSOS = [
-  ['Relato', 'Seu Jorge, pescador fictício da Colônia Z-34, manda áudio, foto e localização.'],
+  ['Relato', 'Seu Jorge, pescador da Colônia Z-34, manda áudio, foto e localização.'],
   ['Nota de confiança', 'O agente cruza o relato com maré, ondas, vizinhos e histórico. A bandeira sobe com a nota.'],
   ['Mapa público', 'O ponto entra no mapa real de São Miguel, sem o nome de quem relatou.'],
   ['Painel do gestor', 'Prefeituras, Estado e Defesa Civil recebem o alerta do trecho crítico.'],
@@ -86,7 +86,7 @@ export async function iniciarDemo() {
   el.barra.hidden = false;
   el.pausa.hidden = false;
   el.botao.setAttribute('data-rodando', '');
-  el.botao.querySelector('.botao-demo-txt').textContent = 'Parar demo';
+  el.botao.querySelector('.botao-demo-txt').textContent = 'Parar';
   el.botao.querySelector('.botao-demo-ic').innerHTML = ic.fechar;
 
   try {
@@ -185,14 +185,14 @@ function fim() {
   rodando = false;
   el.pausa.hidden = true;
   [...el.passos.children].forEach((b) => { b.className = 'feito'; });
-  el.texto.innerHTML = `<span class="fim-demo"><span><b>Fim da demo</b>Tudo o que você viu é simulação com dados de exemplo. Explore as quatro telas.</span>
-    <span class="bts"><button type="button" class="bt" data-fim="repetir">${ic.repetir} Repetir</button><button type="button" class="bt sec" data-fim="explorar">Explorar as telas</button></span></span>`;
+  el.texto.innerHTML = `<span class="fim-demo"><span><b>Do relato ao repasse</b>Um relato do WhatsApp virou ponto no mapa, alerta para o gestor e apoio para a colônia.</span>
+    <span class="bts"><button type="button" class="bt" data-fim="repetir">${ic.repetir} Repetir</button><button type="button" class="bt sec" data-fim="explorar">Explorar</button></span></span>`;
   restaurarBotao();
 }
 
 function restaurarBotao() {
   el.botao.removeAttribute('data-rodando');
-  el.botao.querySelector('.botao-demo-txt').textContent = 'Iniciar demo';
+  el.botao.querySelector('.botao-demo-txt').textContent = 'Apresentar';
   el.botao.querySelector('.botao-demo-ic').innerHTML = ic.play;
 }
 

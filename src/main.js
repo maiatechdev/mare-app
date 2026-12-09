@@ -6,6 +6,7 @@ import { montarMapa, mostrarMapa, focarPonto } from './screens/mapa.js';
 import { montarGestor, selecionarPonto } from './screens/gestor.js';
 import { montarEmpresa } from './screens/empresa.js';
 import { prepararDemo, iniciarDemo, demoRodando, encerrar } from './demo.js';
+import { PROXIMA, dataCurta } from './lib/modelo.js';
 
 const TELAS = ['pescador', 'mapa', 'gestor', 'empresa'];
 const ICONES = { pescador: ic.conversa, mapa: ic.mapa, gestor: ic.gestor, empresa: ic.empresa };
@@ -61,6 +62,15 @@ store.ouvir((_, motivo) => {
   });
   if (motivo === 'reiniciar') abas.forEach((a) => a.querySelector('.ponto-novo')?.remove());
 });
+
+// Cabeçalho: próxima maré grande e a folha "Sobre esta versão".
+document.getElementById('mareChip').innerHTML = `${ic.onda}<span>Maré grande <b>${dataCurta(PROXIMA.data)}</b> · ${PROXIMA.preamar.replace(':', 'h')}</span>`;
+const sobre = document.getElementById('sobre');
+document.getElementById('botaoSobre').innerHTML = ic.info;
+document.getElementById('sobreFechar').innerHTML = ic.fechar;
+document.getElementById('botaoSobre').addEventListener('click', () => { if (demoRodando()) encerrar(); sobre.showModal(); });
+['sobreFechar', 'sobreOk'].forEach((id) => document.getElementById(id).addEventListener('click', () => sobre.close()));
+sobre.addEventListener('click', (e) => { if (e.target === sobre) sobre.close(); });
 
 irPara(location.hash.slice(1) || 'pescador');
 if (new URLSearchParams(location.search).has('demo')) iniciarDemo();

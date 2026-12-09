@@ -37,6 +37,10 @@ export const store = {
     if (p) p.recuo = [...p.recuo, metros];
     this.avisar('recuo');
   },
+  enviarAviso(aviso) {
+    this.estado.avisos.unshift({ ...aviso, novo: true });
+    this.avisar('aviso');
+  },
   dispararAlerta(alerta) {
     this.estado.alertaAtivo = alerta;
     this.estado.avisos.unshift({ data: alerta.data, texto: alerta.aviso, novo: true });

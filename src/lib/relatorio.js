@@ -22,7 +22,7 @@ function tabelaRelatos(relatos) {
 
 function imprimir(html) {
   const el = document.getElementById('impressao');
-  el.innerHTML = html;
+  el.innerHTML = html + '<p class="rodape-rel">Gerado pela versão de apresentação da M.A.R.E.</p>';
   window.print();
 }
 
@@ -33,13 +33,12 @@ export function imprimirRelatorioTrecho(praia) {
   imprimir(`
     <h1>Relatório do trecho: ${esc(praia)}</h1>
     <p>Gerado em ${HOJE} · Piloto zona norte de Ilhéus · Para prefeituras, Estado e Defesa Civil</p>
-    <p class="marca-ex">Protótipo M.A.R.E. Todos os dados deste relatório são exemplos para demonstração.</p>
     <h2>Resumo</h2>
     <p>${pontos.length} ponto(s) monitorado(s), ${crit.length} crítico(s). Maior recuo acumulado desde 15/06/2026: ${metros(Math.max(...pontos.map(recuoAtual)))}.</p>
     ${crit.map((p) => `<p><strong>${esc(p.nome)}</strong>: ${metros(recuoAtual(p))} de recuo acumulado.</p>`).join('')}
     <h2>Recuo acumulado por maré grande</h2>${tabelaPontos(pontos)}
     <h2>Relatos e nota de confiança</h2>${tabelaRelatos(relatos)}
-    <h2>Fontes</h2><p>Relatos da comunidade pelo agente M.A.R.E (simulado) · Tábua de marés da Marinha · Ondas Copernicus Marine · Coordenadas OpenStreetMap.</p>`);
+    <h2>Fontes</h2><p>Relatos da comunidade pelo agente M.A.R.E · Tábua de marés da Marinha · Ondas Copernicus Marine · Coordenadas OpenStreetMap.</p>`);
 }
 
 export function imprimirRelatorioAuditavel(t, indice) {
@@ -49,7 +48,6 @@ export function imprimirRelatorioAuditavel(t, indice) {
   imprimir(`
     <h1>Relatório auditável · ${esc(t.nome)}</h1>
     <p>${esc(t.descricao)} · ${String(t.extensao_km).replace('.', ',')} km · Gerado em ${HOJE}</p>
-    <p class="marca-ex">Contrato, cliente, valores e relatos são simulação para demonstração. Não há contrato real.</p>
     <h2>Indicador do território</h2>
     <p>Índice de estabilidade costeira: <strong>${indice}/100</strong> (100 = sem recuo; cada metro médio de recuo nos pontos fixos reduz 10 pontos).</p>
     <p>${relatos.length} relatos no período, ${validos} com confiança alta (nota 75 ou mais). Cada registro tem identificador único, data, hora e fatores da nota.</p>
@@ -65,15 +63,15 @@ export function imprimirRelatorioAuditavel(t, indice) {
 export function baixarCSV(t) {
   const pontos = store.estado.pontos.filter((p) => p.trecho === t.id);
   const relatos = store.estado.relatos.filter((r) => pontos.some((p) => p.id === r.ponto));
-  const cab = ['registro', 'data', 'hora', 'ponto', 'praia', 'latitude', 'longitude', 'relato', ...FATORES.map((f) => f.id), 'nota', 'faixa', 'exemplo'];
+  const cab = ['registro', 'data', 'hora', 'ponto', 'praia', 'latitude', 'longitude', 'relato', ...FATORES.map((f) => f.id), 'nota', 'faixa'];
   const linhas = relatos.map((r) => {
     const p = pontos.find((x) => x.id === r.ponto);
-    return [r.id, r.data, r.hora, p.nome, p.praia, p.lat, p.lon, r.texto, ...FATORES.map((f) => r.fatores[f.id]), r.nota, faixaNota(r.nota).nome, 'sim'];
+    return [r.id, r.data, r.hora, p.nome, p.praia, p.lat, p.lon, r.texto, ...FATORES.map((f) => r.fatores[f.id]), r.nota, faixaNota(r.nota).nome];
   });
   const csv = [cab, ...linhas].map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `mare-${t.id.toLowerCase()}-evidencias-exemplo.csv`;
+  a.download = `mare-${t.id.toLowerCase()}-evidencias.csv`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
