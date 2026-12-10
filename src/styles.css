@@ -324,9 +324,64 @@ body.com-demo .mapa-wrap { height: calc(100dvh - var(--topo-h) - var(--abas-h) -
 .mp-nome em { font-style: normal; font-weight: 700; color: var(--placa-escura); }
 .mp-val { text-align: right; }
 .mp-val b { font: 700 20px/1 var(--f-placa); }
-.mp-barra { position: absolute; left: 40px; right: 6px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--chao-2); overflow: hidden; }
-.mp-barra::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--v)); background: var(--bandeira-est); }
-.mp-barra.aten::after { background: var(--bandeira-aten); } .mp-barra.crit::after { background: var(--bandeira-crit); }
+.mp-lista button { grid-template-columns: 24px 1fr 64px auto; padding: 9px 6px; }
+.mp-lista button[aria-current="true"] { background: var(--chao); box-shadow: inset 3px 0 0 var(--placa); }
+.mp-tend { font-weight: 700; }
+.mp-tend.crit { color: var(--crit-texto); } .mp-tend.aten { color: var(--aten-texto); } .mp-tend.est { color: var(--est-texto); }
+.mp-lista .mp-spark { width: 64px; height: 26px; display: block; }
+.mp-alerta .ic { color: var(--crit-texto); }
+/* Ponto em destaque */
+.foco { border: 2px solid var(--tinta); border-radius: var(--raio-g); background: var(--papel); box-shadow: var(--sombra); overflow: hidden; }
+.foco.crit { border-top: 6px solid var(--bandeira-crit); } .foco.aten { border-top: 6px solid var(--bandeira-aten); } .foco.est { border-top: 6px solid var(--bandeira-est); }
+.foco-cab { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 12px 12px 8px; }
+.foco-cab svg { width: 24px; height: 31px; }
+.foco-cab h3 { font: 700 21px/1.05 var(--f-placa); }
+.foco-cab p { font-size: 12.5px; color: var(--tinta-2); margin-top: 2px; }
+.foco-num { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--chao-2); }
+.foco-num > div { padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+.foco-num > div + div { border-left: 1px solid var(--chao-2); }
+.foco-num span { font-size: 11.5px; font-weight: 600; color: var(--tinta-2); }
+.foco-num b { font: 700 24px/1 var(--f-placa); }
+.foco-num small { font-size: 11.5px; color: var(--tinta-2); }
+.foco-graf { padding: 8px 8px 0; }
+.foco-graf svg { width: 100%; height: auto; display: block; }
+.foco-graf figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 2px 4px 8px; font-size: 11.5px; color: var(--tinta-2); }
+.lg-medido, .lg-estim { display: inline-block; width: 18px; height: 0; border-top: 2.4px solid var(--tinta); }
+.foco-graf figcaption > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lg-estim { border-top: 2.4px dashed var(--bandeira-crit); }
+.lg-estim.aten { border-top-color: var(--bandeira-aten); } .lg-estim.est { border-top-color: var(--bandeira-est); }
+.foco-prazo { display: flex; gap: 8px; align-items: flex-start; margin: 0 12px; padding: 10px 0; border-top: 1px solid var(--chao-2); font-size: 14px; color: var(--tinta-2); text-wrap: pretty; }
+.foco-prazo b { color: var(--tinta); }
+.foco-prazo .ic { width: 20px; height: 20px; flex: none; color: var(--placa); margin-top: 1px; }
+.foco-acao { margin: 0 12px; padding: 10px 12px; border-radius: var(--raio); background: var(--chao); }
+.foco.crit .foco-acao { background: var(--crit-fundo); } .foco.aten .foco-acao { background: var(--aten-fundo); }
+.foco-acao span { display: block; font: 700 13px/1.2 var(--f-placa); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+.foco-acao p { font-size: 14px; text-wrap: pretty; }
+.foco-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px 10px; }
+.foco-pe p { font-size: 12.5px; color: var(--tinta-2); }
+.foco-pe button { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 12px; border: 2px solid var(--tinta); border-radius: var(--raio); background: var(--papel); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.foco-pe button:hover { background: var(--chao); }
+.foco-pe .ic { width: 17px; height: 17px; }
+/* Trechos */
+.mp-trechos { display: grid; gap: 10px; }
+.mp-trecho { padding: 10px 12px; border: 1.5px solid var(--linha); border-radius: var(--raio); background: var(--papel); }
+.mp-trecho.contratado { border: 2px solid var(--tinta); box-shadow: var(--sombra); }
+.mp-trecho-cab { display: grid; grid-template-columns: 32px auto 1fr; gap: 8px; align-items: center; }
+.mp-trecho-cab b { font: 700 17px/1.1 var(--f-placa); }
+.mp-trecho-cab small { font-size: 12px; color: var(--tinta-2); justify-self: end; text-align: right; }
+.mp-trecho-desc { font-size: 12.5px; color: var(--tinta-2); margin: 4px 0 8px; }
+.mp-pilha { display: flex; gap: 2px; height: 10px; border-radius: 3px; overflow: hidden; }
+.mp-pilha i { display: block; }
+.mp-pilha .crit { background: var(--bandeira-crit); } .mp-pilha .aten { background: var(--bandeira-aten); } .mp-pilha .est { background: var(--bandeira-est); }
+.mp-pilha-txt { font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+.mp-trecho-ind { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--chao-2); font-size: 13px; color: var(--tinta-2); }
+.mp-trecho-ind b { font: 700 24px/1 var(--f-placa); color: var(--tinta); }
+.mp-trecho-ind small { font-size: 12.5px; font-weight: 700; color: var(--est-texto); }
+.mp-trecho-ind small.cai { color: var(--crit-texto); }
+.mp-trecho-pior { display: block; width: 100%; margin-top: 8px; padding: 8px 10px; min-height: 40px; border: 0; border-radius: var(--raio); background: var(--chao); text-align: left; font-size: 13px; color: var(--tinta-2); }
+.mp-trecho-pior:hover { background: var(--chao-2); }
+.mp-trecho-pior b { color: var(--tinta); }
+.leg-linha.fora { height: 0; border-top: 3px dotted var(--tinta-3); border-radius: 0; }
 .mp-legenda li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center; padding: 6px 0; font-size: 13.5px; color: var(--tinta-2); }
 .mp-legenda li b { color: var(--tinta); margin-right: 3px; }
 .mp-legenda li > svg { justify-self: center; }

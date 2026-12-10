@@ -3,7 +3,9 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { store } from '../lib/store.js';
 import { costaOsm, territorios } from '../data/index.js';
-import { statusPonto, recuoAtual, NOMES_STATUS, metros, dataCurta, PROXIMA, esc } from '../lib/modelo.js';
+import { statusPonto, statusDe, recuoAtual, NOMES_STATUS, metros, dataCurta, PROXIMA, MARES, indiceTerritorio, esc } from '../lib/modelo.js';
+import { leitura, diasAteProxima } from '../lib/projecao.js';
+import { graficoProjecao, sparkline } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 
 let raiz, mapa, camadaPontos, tiles, camadaProximos;
@@ -11,6 +13,8 @@ const T_CONTRATADO = territorios.territorios.find((t) => t.status === 'contratad
 const T_DISPONIVEL = territorios.territorios.find((t) => t.status !== 'contratado');
 const marcadores = new Map();
 let errosTile = 0, tilesOk = 0, modoReserva = false;
+let selecionado = null; // ponto mostrado no cartão do painel
+const NOME_TRECHO = { T1: 'Trecho Norte 1', T2: 'Trecho Norte 2' };
 
 export function montarMapa(el) {
   raiz = el;
@@ -34,8 +38,16 @@ export function montarMapa(el) {
         <h2 class="titulo-bloco" id="mpSit">Situação da costa</h2>
         <div id="mpSituacao"></div>
       </section>
+      <section class="mp-bloco mp-foco" aria-labelledby="mpFocoT">
+        <div class="mp-cab"><h2 class="titulo-bloco" id="mpFocoT">Ponto em destaque</h2><span class="mp-dica">Toque numa bandeira para trocar</span></div>
+        <div id="mpFoco" aria-live="polite"></div>
+      </section>
+      <section class="mp-bloco" aria-labelledby="mpTr">
+        <h2 class="titulo-bloco" id="mpTr">Trechos monitorados</h2>
+        <div id="mpTrechos" class="mp-trechos"></div>
+      </section>
       <section class="mp-bloco" aria-labelledby="mpPts">
-        <div class="mp-cab"><h2 class="titulo-bloco" id="mpPts">Pontos monitorados</h2><span class="mp-dica">Toque para ver no mapa</span></div>
+        <div class="mp-cab"><h2 class="titulo-bloco" id="mpPts">Pontos monitorados</h2><span class="mp-dica">Linha: junho até 24/12</span></div>
         <ol class="mp-lista" id="mpLista"></ol>
       </section>
       <section class="mp-bloco mp-legenda" aria-labelledby="mpLeg">
@@ -56,8 +68,7 @@ export function montarMapa(el) {
   raiz.querySelector('#mpLista').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-id]');
     if (!b) return;
-    focarPonto(+b.dataset.id, { zoom: 15, duracao: 1.2 });
-    if (matchMedia('(max-width: 959px)').matches) raiz.querySelector('.mapa-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    escolherNaLista(+b.dataset.id);
   });
 
   raiz.querySelector('#btReserva').addEventListener('click', (e) => {
@@ -70,7 +81,26 @@ export function montarMapa(el) {
     e.currentTarget.setAttribute('aria-pressed', String(ativo));
     mostrarProximos(ativo);
   });
-  store.ouvir((_, motivo) => { if (mapa && ['relato', 'relato-atualizado', 'recuo', 'reiniciar'].includes(motivo)) desenharPontos(); resumo(); });
+  raiz.querySelector('#mpTrechos').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    escolherNaLista(+b.dataset.id);
+  });
+  raiz.querySelector('#mpFoco').addEventListener('click', (e) => {
+    if (e.target.closest('[data-ver]')) {
+      focarPonto(selecionado, { zoom: 15, duracao: 1.2 });
+      if (matchMedia('(max-width: 959px)').matches) raiz.querySelector('.mapa-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  store.ouvir((_, motivo) => {
+    if (motivo === 'reiniciar') selecionado = null;
+    if (motivo === 'relato' && store.estado.novoRelatoId) {
+      const r = store.estado.relatos.find((x) => x.id === store.estado.novoRelatoId);
+      if (r) selecionado = r.ponto;
+    }
+    if (mapa && ['relato', 'relato-atualizado', 'recuo', 'reiniciar'].includes(motivo)) desenharPontos();
+    resumo();
+  });
   resumo();
 }
 
@@ -156,6 +186,7 @@ function desenharPontos() {
     });
     const m = L.marker([p.lat, p.lon], { icon: icone, title: `${p.nome}, ${NOMES_STATUS[st]}`, keyboard: true, riseOnHover: true, zIndexOffset: novo ? 1000 : 0 })
       .bindPopup(() => popup(p, r, novo), { maxWidth: 230, autoPanPaddingTopLeft: [20, 120], autoPanPaddingBottomRight: [20, 20] });
+    m.on('click', () => selecionar(p.id));
     m.addTo(camadaPontos);
     marcadores.set(p.id, m);
   });
@@ -168,6 +199,7 @@ function popup(p, r, novo) {
     <p class="pop-meta">${esc(p.praia)} · relator não identificado</p>
     <div class="pop-chips"><span class="selo ${st}">${NOMES_STATUS[st]}</span>${novo ? '<span class="novo-tag">Relato novo</span>' : ''}</div>
     <div class="linha-pop"><span>Recuo desde 15/06</span><b>${metros(recuoAtual(p))}</b></div>
+    <div class="linha-pop"><span>Tendência</span><b>${leitura(p).prazoCurto}</b></div>
     ${r ? `<div class="linha-pop"><span>Relato de ${dataCurta(r.data)}</span><b>Nota ${r.nota}</b></div>` : '<p>Sem relatos ainda.</p>'}
     <a href="#gestor" data-ponto="${p.id}">Ver no painel do gestor</a>
   </div>`;
@@ -191,34 +223,117 @@ function mostrarProximos(ativo) {
   }
 }
 
+function escolherNaLista(id) {
+  selecionar(id);
+  focarPonto(id, { zoom: 15, duracao: 1.2 });
+  if (matchMedia('(max-width: 959px)').matches) raiz.querySelector('.mapa-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else {
+    const pn = raiz.querySelector('.mapa-painel'), fc = raiz.querySelector('.mp-foco');
+    pn.scrollTo({ top: pn.scrollTop + fc.getBoundingClientRect().top - pn.getBoundingClientRect().top, behavior: 'smooth' });
+  }
+}
+
+function selecionar(id) {
+  selecionado = id;
+  cartaoFoco();
+  raiz.querySelectorAll('#mpLista button[data-id]').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.id === id)));
+}
+
+const maisCritico = () => store.estado.pontos.reduce((a, p) => (recuoAtual(p) > recuoAtual(a) ? p : a));
+
+function cartaoFoco() {
+  const el = raiz?.querySelector('#mpFoco');
+  if (!el) return;
+  const p = store.estado.pontos.find((x) => x.id === selecionado) || maisCritico();
+  selecionado = p.id;
+  const l = leitura(p), r = ultimoRelato(p);
+  el.innerHTML = `<article class="foco ${l.st}">
+    <header class="foco-cab">${bandeiraSVG(l.st, 24)}<div><h3>${esc(p.nome)}</h3><p>${esc(p.praia)}${p.trecho ? ` · ${NOME_TRECHO[p.trecho]}` : ' · fora dos trechos'}</p></div><span class="selo ${l.st}">${NOMES_STATUS[l.st]}</span></header>
+    <div class="foco-num">
+      <div><span>Recuo desde 15/06</span><b>${metros(recuoAtual(p))}</b></div>
+      <div><span>Ritmo</span><b>${l.v >= 0.05 ? `+${metros(l.v)}` : '0 m'}</b><small>por maré grande</small></div>
+      <div><span>Em ${dataCurta(PROXIMA.data)}</span><b>~${metros(l.est)}</b><small>estimativa</small></div>
+    </div>
+    <figure class="foco-graf">${graficoProjecao(p, l.est)}
+      <figcaption><span><i class="lg-medido"></i>medido em cada maré grande</span><span><i class="lg-estim ${statusDe(l.est)}"></i>estimativa no ritmo atual</span></figcaption></figure>
+    <p class="foco-prazo">${ic.onda}<span><b>${l.prazo}.</b> ${l.ritmoTxt}.</span></p>
+    <div class="foco-acao"><span>O que fazer agora</span><p>${l.acao}</p></div>
+    <div class="foco-pe">
+      <p>${r ? `Último relato: ${dataCurta(r.data)} às ${r.hora}, nota ${r.nota}` : 'Sem relatos da comunidade ainda'}</p>
+      <button type="button" class="bt-link" data-ver>${ic.pino}Ver no mapa</button>
+    </div>
+  </article>`;
+}
+
+function trechos() {
+  const el = raiz?.querySelector('#mpTrechos');
+  if (!el) return;
+  const ps = store.estado.pontos;
+  const pilha = (lista) => {
+    const n = { crit: 0, aten: 0, est: 0 };
+    lista.forEach((p) => { n[statusPonto(p)]++; });
+    const txt = [n.crit && `${n.crit} ${n.crit === 1 ? 'crítico' : 'críticos'}`, n.aten && `${n.aten} em atenção`, n.est && `${n.est} ${n.est === 1 ? 'estável' : 'estáveis'}`].filter(Boolean).join(' · ');
+    return `<div class="mp-pilha" role="img" aria-label="${txt}">${['crit', 'aten', 'est'].map((s) => n[s] ? `<i class="${s}" style="flex:${n[s]}"></i>` : '').join('')}</div><p class="mp-pilha-txt">${txt}</p>`;
+  };
+  const grupos = [
+    { t: T_CONTRATADO, lista: ps.filter((p) => p.trecho === T_CONTRATADO.id) },
+    { t: T_DISPONIVEL, lista: ps.filter((p) => p.trecho === T_DISPONIVEL.id) },
+  ];
+  const fora = ps.filter((p) => !p.trecho);
+  el.innerHTML = grupos.map(({ t, lista }) => {
+    const contratado = t.status === 'contratado';
+    const n = Math.min(...lista.map((p) => p.recuo.length));
+    const ind = indiceTerritorio(lista), antes = indiceTerritorio(lista, n - 2), d = ind - antes;
+    const pior = lista.reduce((a, p) => (recuoAtual(p) > recuoAtual(a) ? p : a), lista[0]);
+    return `<div class="mp-trecho${contratado ? ' contratado' : ''}">
+      <div class="mp-trecho-cab"><span class="leg-linha ${contratado ? 'contratado' : 'disponivel'}"></span><b>${esc(t.nome)}</b><small>${String(t.extensao_km).replace('.', ',')} km · ${contratado ? 'monitorado' : 'disponível'}</small></div>
+      <p class="mp-trecho-desc">${esc(t.descricao)} · ${lista.length} ${lista.length === 1 ? 'ponto' : 'pontos'}</p>
+      ${pilha(lista)}
+      <div class="mp-trecho-ind">
+        <span>Índice de estabilidade</span><b>${ind}</b><small class="${d < 0 ? 'cai' : ''}">${d < 0 ? `−${-d}` : d > 0 ? `+${d}` : 'sem mudança'} na maré de ${dataCurta(MARES[n - 1].data)}</small>
+      </div>
+      ${pior && statusPonto(pior) !== 'est' ? `<button type="button" class="mp-trecho-pior" data-id="${pior.id}">Mais exposto: <b>${esc(pior.nome)}</b>, ${leitura(pior).prazoCurto}</button>` : ''}
+    </div>`;
+  }).join('') + (fora.length ? `<div class="mp-trecho">
+      <div class="mp-trecho-cab"><span class="leg-linha fora"></span><b>Fora dos trechos</b><small>relatos da comunidade</small></div>
+      <p class="mp-trecho-desc">${fora.map((p) => esc(p.nome)).join(', ')}</p>
+      ${pilha(fora)}
+    </div>` : '');
+}
+
 function resumo() {
   const el = raiz?.querySelector('#mpSituacao');
   if (!el) return;
   const ps = store.estado.pontos;
   const n = { crit: 0, aten: 0, est: 0 };
   ps.forEach((p) => { n[statusPonto(p)]++; });
-  const dias = Math.round((new Date(`${PROXIMA.data}T12:00:00`) - new Date('2026-12-09T12:00:00')) / 864e5);
+  const dias = diasAteProxima();
   const validos = store.estado.relatos.filter((r) => r.nota >= 75).sort((x, y) => `${x.data}${x.hora}`.localeCompare(`${y.data}${y.hora}`));
   const ult = validos[validos.length - 1];
   const pUlt = ult && ps.find((p) => p.id === ult.ponto);
+  const mudam = ps.filter((p) => statusPonto(p) !== 'crit' && leitura(p).prazoCurto.includes('24/12'));
   el.innerHTML = `
     <div class="mp-contagem">
       ${['crit', 'aten', 'est'].map((s) => `<div class="mp-n ${s}">${bandeiraSVG(s, 18)}<b>${n[s]}</b><span>${{ crit: 'críticos', aten: 'em atenção', est: 'estáveis' }[s]}</span></div>`).join('')}
     </div>
     <p class="mp-linha">${ic.onda}<span>Maré grande em <b>${dias} dias</b> · ${dataCurta(PROXIMA.data)}, preamar ${PROXIMA.preamar.replace(':', 'h')}, ${String(PROXIMA.altura_m).replace('.', ',')} m</span></p>
+    ${mudam.length ? `<p class="mp-linha mp-alerta">${ic.alerta}<span>Na maré de ${dataCurta(PROXIMA.data)}, <b>${mudam.map((p) => esc(p.nome)).join(' e ')}</b> ${mudam.length === 1 ? 'pode mudar' : 'podem mudar'} de faixa no ritmo atual</span></p>` : ''}
     ${ult ? `<p class="mp-linha">${ic.escudo}<span>Último relato validado: <b>${esc(pUlt.nome)}</b>, ${dataCurta(ult.data)} às ${ult.hora} · nota ${ult.nota}</span></p>` : ''}`;
+  cartaoFoco();
   const novoId = store.estado.novoRelatoId;
   raiz.querySelector('#mpLista').innerHTML = ps.slice().sort((x, y) => recuoAtual(y) - recuoAtual(x)).map((p) => {
     const st = statusPonto(p);
     const r = ultimoRelato(p);
     const novo = r && r.id === novoId;
-    return `<li><button type="button" data-id="${p.id}"${novo ? ' class="novo"' : ''}>
+    const l = leitura(p);
+    return `<li><button type="button" data-id="${p.id}"${novo ? ' class="novo"' : ''} aria-current="${p.id === selecionado}">
       ${bandeiraSVG(st, 20)}
-      <span class="mp-nome"><b>${esc(p.nome)}</b><small>${esc(p.praia)}${p.trecho ? ` · ${p.trecho === 'T1' ? 'Trecho Norte 1' : 'Trecho Norte 2'}` : ''}${novo ? ' · <em>relato novo</em>' : ''}</small></span>
+      <span class="mp-nome"><b>${esc(p.nome)}</b><small>${esc(p.praia)}${p.trecho ? ` · ${NOME_TRECHO[p.trecho]}` : ''}${novo ? ' · <em>relato novo</em>' : ''}</small><small class="mp-tend ${st}">${l.prazoCurto}</small></span>
+      ${sparkline(p, l.est)}
       <span class="mp-val"><b>${metros(recuoAtual(p))}</b><small>${r ? `nota ${r.nota}` : 'sem relato'}</small></span>
-      <i class="mp-barra ${st}" style="--v:${Math.min(1, recuoAtual(p) / 8)}" aria-hidden="true"></i>
     </button></li>`;
   }).join('');
+  trechos();
 }
 
 export function mostrarMapa() {

@@ -1,5 +1,5 @@
 // Gráficos em SVG desenhados à mão: sem biblioteca, funcionam offline.
-import { MARES, dataCurta, statusDe, metros } from './modelo.js';
+import { MARES, PROXIMA, dataCurta, mesCurto, statusDe, metros } from './modelo.js';
 import { limiares } from '../data/index.js';
 import { recorte, costaProxima, costaNoRecorte, metrosPorPixel, pixel } from './recorte.js';
 import { bandeiraSVG } from './icones.js';
@@ -28,6 +28,60 @@ export function graficoRecuo(p) {
     s += `<text x="${x(i)}" y="${H - 9}" font-size="10" text-anchor="middle" fill="#4A5459">${dataCurta(MARES[i].data)}</text>`;
   });
   return s + '</svg>';
+}
+
+const tempo = (iso) => new Date(`${iso}T12:00:00`).getTime();
+
+// Recuo medido em cada maré grande, faixas de status ao fundo e a estimativa até a próxima maré grande.
+export function graficoProjecao(p, est) {
+  const W = 340, H = 168, x0 = 26, x1 = W - 16, y0 = 14, y1 = H - 24;
+  const n = p.recuo.length;
+  const t0 = tempo(MARES[0].data), tf = tempo(PROXIMA.data);
+  const max = Math.max(8, Math.ceil(Math.max(est, ...p.recuo) + 1.2));
+  const x = (iso) => x0 + (x1 - x0) * (tempo(iso) - t0) / (tf - t0);
+  const y = (v) => y1 - (y1 - y0) * Math.min(v, max) / max;
+  const pts = p.recuo.map((v, i) => [x(MARES[i].data), y(v), v]);
+  const [lx, ly] = pts[n - 1], px = x(PROXIMA.data), py = y(est);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Recuo medido: ${p.recuo.map((v, i) => `${dataCurta(MARES[i].data)} ${metros(v)}`).join(', ')}. Estimativa para ${dataCurta(PROXIMA.data)}: ${metros(est)}.">`;
+  const faixa = (a, b, cor, op, rot) => {
+    s += `<rect x="${x0}" width="${x1 - x0}" y="${y(b)}" height="${y(a) - y(b)}" fill="${cor}" opacity="${op}"/>`;
+    s += `<text x="${x0 + 5}" y="${y(b) + 12}" font-size="10" font-weight="700" fill="${cor === '#F2B705' ? '#7A5A00' : cor}" opacity=".9">${rot}</text>`;
+  };
+  faixa(limiares.critico, max, '#D8281E', .09, 'crítico');
+  faixa(limiares.atencao, limiares.critico, '#F2B705', .16, 'atenção');
+  faixa(0, limiares.atencao, '#1E8A4C', .08, 'estável');
+  for (let v = 0; v <= max; v += 2) s += `<text x="${x0 - 6}" y="${y(v) + 3.5}" font-size="10" text-anchor="end" fill="#6B7479">${v}</text>`;
+  s += `<line x1="${px}" x2="${px}" y1="${y0}" y2="${y1}" stroke="#14191C" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>`;
+  s += `<path d="M${pts.map((q) => `${q[0]},${q[1]}`).join(' L')} L${lx},${y1} L${pts[0][0]},${y1}Z" fill="#14191C" opacity=".06"/>`;
+  s += `<line x1="${lx}" y1="${ly}" x2="${px}" y2="${py}" stroke="${COR[statusDe(est)]}" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/>`;
+  s += `<polyline points="${pts.map((q) => `${q[0]},${q[1]}`).join(' ')}" fill="none" stroke="#14191C" stroke-width="2.4" stroke-linejoin="round"/>`;
+  pts.forEach(([cx, cy, v], i) => {
+    const ult = i === n - 1;
+    s += `<circle cx="${cx}" cy="${cy}" r="${ult ? 5 : 3.4}" fill="${COR[statusDe(v)]}" stroke="#14191C" stroke-width="${ult ? 1.8 : 1.1}"/>`;
+    if (i < MARES.length - 1) s += `<text x="${cx}" y="${H - 8}" font-size="10" text-anchor="middle" fill="#4A5459">${mesCurto(MARES[i].data)}</text>`;
+  });
+  s += `<text x="${lx - 7}" y="${Math.max(y0 + 10, ly - 9)}" font-size="11" font-weight="700" text-anchor="end" fill="#14191C">${metros(p.recuo[n - 1])}</text>`;
+  s += `<circle cx="${px}" cy="${py}" r="5" fill="#fff" stroke="${COR[statusDe(est)]}" stroke-width="2.4"/>`;
+  s += `<text x="${px + 12}" y="${Math.max(y0 + 10, py - 10)}" font-size="11" font-weight="700" text-anchor="end" fill="#14191C">~${metros(est)}</text>`;
+  s += `<text x="${px}" y="${H - 8}" font-size="10" font-weight="700" text-anchor="end" fill="#14191C">${dataCurta(PROXIMA.data)}</text>`;
+  return s + '</svg>';
+}
+
+// Minigráfico da lista: mesma escala para todos os pontos, para comparar a inclinação.
+export function sparkline(p, est) {
+  const W = 64, H = 26, n = p.recuo.length, max = 10;
+  const t0 = tempo(MARES[0].data), tf = tempo(PROXIMA.data);
+  const x = (iso) => 2 + (W - 6) * (tempo(iso) - t0) / (tf - t0);
+  const y = (v) => H - 3 - (H - 6) * Math.min(v, max) / max;
+  const pts = p.recuo.map((v, i) => `${x(MARES[i].data).toFixed(1)},${y(v).toFixed(1)}`);
+  const [lx, ly] = pts[n - 1].split(',');
+  const cor = COR[statusDe(p.recuo[n - 1])];
+  return `<svg class="mp-spark" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <line x1="2" x2="${W - 2}" y1="${y(limiares.critico)}" y2="${y(limiares.critico)}" stroke="#D8281E" stroke-width="1" stroke-dasharray="2 2" opacity=".5"/>
+    <polyline points="${pts.join(' ')}" fill="none" stroke="#14191C" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="${lx}" y1="${ly}" x2="${x(PROXIMA.data)}" y2="${y(est)}" stroke="${COR[statusDe(est)]}" stroke-width="1.8" stroke-dasharray="2.5 2"/>
+    <circle cx="${lx}" cy="${ly}" r="2.6" fill="${cor}" stroke="#14191C" stroke-width="1"/>
+  </svg>`;
 }
 
 // Histórico do índice do território, com o momento da mudança marcado.
