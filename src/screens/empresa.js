@@ -54,7 +54,8 @@ function render(motivo) {
     ${cena('empresa', 'Empresa contratante', 'Quem tem condicionante ambiental assina por território monitorado e recebe um indicador contínuo e auditável para licenciamento e ESG.')}
     <div class="envolve">
       <div class="empresa-grade">
-        <section class="bloco indicador" aria-labelledby="eInd">
+        <div class="coluna">
+        <section class="bloco indicador o1" aria-labelledby="eInd">
           <div class="indicador-placa">
             <h2 class="titulo-bloco" id="eInd">Índice de estabilidade · ${esc(T1.nome)}</h2>
             <div class="indicador-topo">
@@ -70,7 +71,23 @@ function render(motivo) {
           <p class="indicador-def">100 significa costa sem recuo. Cada metro médio de recuo nos pontos fixos tira 10 pontos. Só entram relatos com nota 75 ou mais.</p>
         </section>
 
-        <section class="bloco" aria-labelledby="eTerr">
+        <section class="bloco o3" aria-labelledby="eRel">
+          <h2 class="titulo-bloco" id="eRel">Relatório auditável</h2>
+          <div class="rede-saldo">
+            <div><b>${relatos.length}</b><span>relatos no trecho</span></div>
+            <div><b>${validos}</b><span>com confiança alta</span></div>
+            <div><b>${relatos.length ? Math.round(relatos.reduce((s, r) => s + r.nota, 0) / relatos.length) : 0}</b><span>nota média</span></div>
+          </div>
+          <p class="sub-tela" style="font-size:13px">Cada registro tem identificador, data, hora, coordenadas e os cinco fatores da nota. Nenhum relator é identificado.</p>
+          <ul class="avisos" style="margin-top:8px">${recentes.map((r) => `<li class="${r.id === store.estado.novoRelatoId ? 'novo' : ''}">${ic.escudo}<span><span class="hash">${r.id}</span> · ${dataCurta(r.data)} ${r.hora} · nota <span class="nota-pill ${faixaNota(r.nota).id}">${r.nota}</span><small>${esc(r.texto)}</small></span></li>`).join('')}</ul>
+          <div class="acoes-rel">
+            <button type="button" class="bt" data-acao="pdf">${ic.imprimir} Imprimir ou salvar PDF</button>
+            <button type="button" class="bt sec" data-acao="csv">${ic.baixar} Baixar CSV</button>
+          </div>
+        </section>
+        </div>
+        <div class="coluna">
+        <section class="bloco o2" aria-labelledby="eTerr">
           <h2 class="titulo-bloco" id="eTerr">Território contratado · ${esc(T1.nome)}</h2>
           <div class="contrato contrato-empilhado">
             <figure class="contrato-mapa">${recorteTrecho(T1, pontosT1(), statusPonto)}<figcaption>Imagem de satélite © Esri, Maxar, Earthstar Geographics · costa © OpenStreetMap</figcaption></figure>
@@ -86,22 +103,7 @@ function render(motivo) {
           </div>
         </section>
 
-        <section class="bloco" aria-labelledby="eRel">
-          <h2 class="titulo-bloco" id="eRel">Relatório auditável</h2>
-          <div class="rede-saldo">
-            <div><b>${relatos.length}</b><span>relatos no trecho</span></div>
-            <div><b>${validos}</b><span>com confiança alta</span></div>
-            <div><b>${relatos.length ? Math.round(relatos.reduce((s, r) => s + r.nota, 0) / relatos.length) : 0}</b><span>nota média</span></div>
-          </div>
-          <p class="sub-tela" style="font-size:13px">Cada registro tem identificador, data, hora, coordenadas e os cinco fatores da nota. Nenhum relator é identificado.</p>
-          <ul class="avisos" style="margin-top:8px">${recentes.map((r) => `<li class="${r.id === store.estado.novoRelatoId ? 'novo' : ''}">${ic.escudo}<span><span class="hash">${r.id}</span> · ${dataCurta(r.data)} ${r.hora} · nota <span class="nota-pill ${faixaNota(r.nota).id}">${r.nota}</span><small>${esc(r.texto)}</small></span></li>`).join('')}</ul>
-          <div class="acoes-rel">
-            <button type="button" class="bt" data-acao="pdf">${ic.imprimir} Imprimir ou salvar PDF</button>
-            <button type="button" class="bt sec" data-acao="csv">${ic.baixar} Baixar CSV</button>
-          </div>
-        </section>
-
-        <section class="bloco" aria-labelledby="eRede">
+        <section class="bloco o4" aria-labelledby="eRede">
           <h2 class="titulo-bloco" id="eRede">Rede Segura</h2>
           <p class="sub-tela" style="font-size:13.5px;margin-bottom:10px">${c.rede_segura_percentual}% da assinatura volta para ${esc(redeSegura.colonia)} quando o mar leva rancho, rampa ou barraca. A M.A.R.E só faz a ponte.</p>
           <div class="rede-saldo">
@@ -111,6 +113,7 @@ function render(motivo) {
           <ul class="rede">${repasses.map((r) => `<li class="${r === redeSegura.repasse_demo ? 'novo' : ''}"><span>${esc(r.motivo)}</span><b>${reais(r.valor)}</b><small>${dataLonga(r.data)} · <span class="st-${r.status === 'pago' ? 'pago' : 'proposto'}">${r.status}</span></small></li>`).join('')}</ul>
         </section>
 
+        </div>
         <section class="bloco largo" aria-labelledby="eProx">
           <h2 class="titulo-bloco" id="eProx">Próximos territórios</h2>
           <ul class="proximos">

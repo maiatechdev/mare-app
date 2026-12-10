@@ -5,11 +5,13 @@ import { graficoRecuo, pranchaReal } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 import { imprimirRelatorioTrecho } from '../lib/relatorio.js';
 import { cena } from '../lib/cena.js';
+import { leitura } from '../lib/projecao.js';
 
 let raiz, aoVerNoMapa;
 const filtro = { status: 'todos', praia: 'todas', periodo: 'tudo' };
 let selecionado = 1;
 let verTudo = false;
+let avisosTodos = false;
 const equipesAvisadas = new Set();
 const diasAte = (iso) => Math.round((new Date(`${iso}T12:00:00`) - new Date('2026-12-09T12:00:00')) / 864e5);
 
@@ -25,7 +27,8 @@ export function montarGestor(el, opcoes) {
       <div id="gAlerta"></div>
       <p class="resumo-gestor" id="gResumo"></p>
       <div class="gestor-grade">
-        <section class="bloco" aria-labelledby="gListaTit">
+        <div class="coluna">
+        <section class="bloco o1" aria-labelledby="gListaTit">
           <h2 class="titulo-bloco" id="gListaTit">Pontos fixos</h2>
           <p class="contagem" id="gContagem"></p>
           <div class="filtros">
@@ -35,13 +38,17 @@ export function montarGestor(el, opcoes) {
           </div>
           <ul class="lista-pontos" id="gLista"></ul>
         </section>
-        <section class="bloco" id="gDetalhe" aria-live="polite"></section>
+        <section class="bloco o3" aria-labelledby="gAvTit">
+          <h2 class="titulo-bloco" id="gAvTit">Retorno para a comunidade</h2>
+          <p class="sub-tela" style="margin:-4px 0 8px">Avisos enviados a quem acompanha cada trecho pelo WhatsApp.</p>
+          <ul class="avisos" id="gAvisos"></ul>
+          <button type="button" class="bt sec bt-tudo" id="btAvisos" hidden></button>
+        </section>
+        </div>
+        <div class="coluna">
+        <section class="bloco o2" id="gDetalhe" aria-live="polite"></section>
+        </div>
       </div>
-      <section class="bloco" aria-labelledby="gAvTit">
-        <h2 class="titulo-bloco" id="gAvTit">Retorno para a comunidade</h2>
-        <p class="sub-tela" style="margin:-4px 0 8px">Avisos enviados a quem acompanha cada trecho pelo WhatsApp.</p>
-        <ul class="avisos" id="gAvisos"></ul>
-      </section>
     </div>`;
 
   const praias = [...new Set(store.estado.pontos.map((p) => p.praia))];
@@ -53,6 +60,7 @@ export function montarGestor(el, opcoes) {
     const b = e.target.closest('button[data-id]');
     if (b) { selecionado = +b.dataset.id; verTudo = false; render(); if (matchMedia('(max-width: 959px)').matches) raiz.querySelector('#gDetalhe').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
+  raiz.querySelector('#btAvisos').addEventListener('click', () => { avisosTodos = !avisosTodos; render(); });
   raiz.querySelector('#gDetalhe').addEventListener('click', (e) => {
     if (e.target.closest('[data-acao="mapa"]')) aoVerNoMapa(selecionado);
     if (e.target.closest('[data-acao="relatorio"]')) imprimirRelatorioTrecho(store.estado.pontos.find((p) => p.id === selecionado).praia);
@@ -133,9 +141,26 @@ function render() {
     : '<li class="vazio">Nenhum ponto com esses filtros. Troque o status ou a praia para ver mais.</li>';
 
   // Avisos
-  raiz.querySelector('#gAvisos').innerHTML = store.estado.avisos.map((av) => `<li class="${av.novo ? 'novo' : ''}">${ic.enviar}<span>${esc(av.texto)}<small>${dataLonga(av.data)}</small></span></li>`).join('');
+  const avs = store.estado.avisos;
+  const btAv = raiz.querySelector('#btAvisos');
+  btAv.hidden = avs.length <= 4;
+  btAv.setAttribute('aria-expanded', String(avisosTodos));
+  btAv.textContent = avisosTodos ? 'Mostrar só os 4 mais recentes' : `Ver todos os avisos (${avs.length})`;
+  raiz.querySelector('#gAvisos').innerHTML = (avisosTodos ? avs : avs.slice(0, 4)).map((av) => `<li class="${av.novo ? 'novo' : ''}">${ic.enviar}<span>${esc(av.texto)}<small>${dataLonga(av.data)}</small></span></li>`).join('');
 
   detalhe();
+}
+
+function previsao(p) {
+  const l = leitura(p);
+  return `<div class="det-prev ${l.st}">
+    <div class="det-prev-num">
+      <div><span>Ritmo</span><b>${l.v >= 0.05 ? `+${metros(l.v)}` : '0 m'}</b><small>por maré grande</small></div>
+      <div><span>Em ${dataCurta(PROXIMA.data)}</span><b>~${metros(l.est)}</b><small>estimativa no ritmo atual</small></div>
+      <div class="det-prev-prazo"><span>Prazo</span><p>${l.prazo}.</p></div>
+    </div>
+    <div class="det-prev-acao"><span>O que fazer agora</span><p>${l.acao}</p></div>
+  </div>`;
 }
 
 function detalhe() {
@@ -154,6 +179,7 @@ function detalhe() {
         <button class="bt" type="button" data-acao="relatorio">${ic.imprimir} Relatório do trecho</button>
       </div>
     </div>
+    ${previsao(p)}
     <h3 class="titulo-bloco">Recuo acumulado por maré grande</h3>
     <div class="grafico">${graficoRecuo(p)}</div>
     <h3 class="titulo-bloco" style="margin-top:16px">Ponto fixo, maré a maré</h3>
@@ -162,9 +188,9 @@ function detalhe() {
     <h3 class="titulo-bloco" style="margin-top:16px">Histórico de relatos · ${rels.length}</h3>
     ${rels.length ? `<div class="tabela"><table>
       <thead><tr><th>Data</th><th>Relato</th><th class="num">Nota</th><th class="num">Maré</th><th class="num">Onda</th><th class="num">Vizinhos</th></tr></thead>
-      <tbody>${(verTudo ? rels : rels.slice(0, 4)).map((r) => `<tr class="${r.id === novoId ? 'novo-relato' : ''}"><td class="c-data">${dataCurta(r.data)} <small>${r.hora}</small></td><td class="c-texto">${esc(r.texto)}</td>
+      <tbody>${(verTudo ? rels : rels.slice(0, 6)).map((r) => `<tr class="${r.id === novoId ? 'novo-relato' : ''}"><td class="c-data">${dataCurta(r.data)} <small>${r.hora}</small></td><td class="c-texto">${esc(r.texto)}</td>
         <td class="num c-nota"><span class="nota-pill ${faixaNota(r.nota).id}">${r.nota}</span></td>
         <td class="num c-med" data-r="Maré">${String(r.mare_altura_m).replace('.', ',')} m</td><td class="num c-med" data-r="Onda">${String(r.onda_m).replace('.', ',')} m</td><td class="num c-med" data-r="Vizinhos">${r.vizinhos}</td></tr>`).join('')}</tbody>
     </table></div>
-    ${rels.length > 4 ? `<button type="button" class="bt sec bt-tudo" data-acao="tudo" aria-expanded="${verTudo}">${verTudo ? 'Mostrar só os 4 mais recentes' : `Ver histórico completo (${rels.length})`}</button>` : ''}` : '<p class="vazio">Sem relatos neste período. Escolha "Desde junho" para ver o histórico completo.</p>'}`;
+    ${rels.length > 6 ? `<button type="button" class="bt sec bt-tudo" data-acao="tudo" aria-expanded="${verTudo}">${verTudo ? 'Mostrar só os 6 mais recentes' : `Ver histórico completo (${rels.length})`}</button>` : ''}` : '<p class="vazio">Sem relatos neste período. Escolha "Desde junho" para ver o histórico completo.</p>'}`;
 }
