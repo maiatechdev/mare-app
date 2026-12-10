@@ -443,6 +443,15 @@ body.com-demo .mapa-wrap { height: calc(100dvh - var(--topo-h) - var(--abas-h) -
 .contagem-mare .ic { width: 20px; height: 20px; color: var(--placa); flex: none; }
 .bt.feito { background: var(--est-fundo); color: var(--est-texto); border-color: var(--est-texto); opacity: 1; cursor: default; }
 .faixa-alerta .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.contagem-mare .nw { white-space: nowrap; }
+@media (max-width: 419px) {
+  .faixa-alerta { row-gap: 0; }
+  .faixa-alerta > div { display: contents; }
+  .faixa-alerta h2 { grid-column: 2; align-self: center; }
+  .faixa-alerta > div > :not(h2) { grid-column: 1 / -1; }
+  .faixa-alerta h2 + p { margin-top: 8px; }
+  .faixa-alerta .acoes .bt { flex: 1 1 100%; justify-content: center; }
+}
 .resumo-gestor { font-size: 14.5px; color: var(--tinta-2); margin: 0 0 14px; max-width: 70ch; }
 .resumo-gestor b { color: var(--tinta); }
 .contagem { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -2px 0 12px; font-size: 13.5px; color: var(--tinta-2); }

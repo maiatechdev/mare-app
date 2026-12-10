@@ -96,7 +96,7 @@ function render() {
   // Alerta do trecho crítico
   const a = alertaAtivo;
   const dias = diasAte(PROXIMA.data);
-  const relogio = `<p class="contagem-mare">${ic.onda}<span>Maré grande em <b>${dias} dias</b> · ${dataCurta(PROXIMA.data)}, preamar ${PROXIMA.preamar.replace(':', 'h')}, ${String(PROXIMA.altura_m).replace('.', ',')} m</span></p>`;
+  const relogio = `<p class="contagem-mare">${ic.onda}<span><span class="nw">Maré grande em <b>${dias} dias</b> ·</span> <span class="nw">${dataCurta(PROXIMA.data)}, preamar ${PROXIMA.preamar.replace(':', 'h')}, ${String(PROXIMA.altura_m).replace('.', ',')} m</span></span></p>`;
   const alvo = a ? a.ponto : (crit[0]?.id ?? 1);
   const avisar = equipesAvisadas.has(alvo)
     ? `<button class="bt feito" type="button" disabled>${ic.ok} Equipe avisada</button>`
@@ -145,7 +145,8 @@ function render() {
   const btAv = raiz.querySelector('#btAvisos');
   btAv.hidden = avs.length <= 4;
   btAv.setAttribute('aria-expanded', String(avisosTodos));
-  btAv.textContent = avisosTodos ? 'Mostrar só os 4 mais recentes' : `Ver todos os avisos (${avs.length})`;
+  const ocultos = avs.length - 4;
+  btAv.textContent = avisosTodos ? 'Mostrar só os 4 mais recentes' : (ocultos === 1 ? 'Ver o aviso anterior' : `Ver mais ${ocultos} avisos anteriores`);
   raiz.querySelector('#gAvisos').innerHTML = (avisosTodos ? avs : avs.slice(0, 4)).map((av) => `<li class="${av.novo ? 'novo' : ''}">${ic.enviar}<span>${esc(av.texto)}<small>${dataLonga(av.data)}</small></span></li>`).join('');
 
   detalhe();
