@@ -397,7 +397,7 @@ body.com-demo .mapa-wrap { height: calc(100dvh - var(--topo-h) - var(--abas-h) -
 .mapa-ferr button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
 .mapa-ferr .ic { width: 16px; height: 16px; }
 @media (max-width: 959px) {
-  .com-popup .mapa-ferr, .com-popup .mapa-placa { display: none; }
+  .com-popup .mapa-ferr, .com-popup .mapa-placa, .com-popup .leaflet-control-zoom { display: none; }
   .mapa-ferr button { width: 44px; padding: 0; justify-content: center; }
   .mapa-ferr button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .mapa-ferr .ic { width: 20px; height: 20px; }
