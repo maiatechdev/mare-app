@@ -11,7 +11,7 @@ export default defineConfig({
       injectRegister: 'auto',
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png,json,geojson}'],
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png,jpg,json,geojson}'],
         globIgnores: ['ilustrado/**'],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/ilustrado/],
@@ -22,6 +22,15 @@ export default defineConfig({
             options: {
               cacheName: 'tiles-osm',
               expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 14 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/server\.arcgisonline\.com\/ArcGIS\/rest\/services\/World_Imagery\/.*/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'tiles-satelite',
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },

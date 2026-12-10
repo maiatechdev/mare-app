@@ -12,7 +12,7 @@ Ele conta a solução inteira numa demo guiada de cerca de 40 segundos: o relato
 |---|---|---|
 | Pescador | quem relata | Conversa encenada pelo WhatsApp: áudio, foto, localização, confirmação, nota de 0 a 100 com os cinco fatores e alerta do trecho |
 | Mapa | público | Mapa Leaflet com tiles do OpenStreetMap, pontos fixos nas coordenadas reais, trechos monitorados, camada "Próximos territórios" |
-| Gestor | prefeituras, Estado e Defesa Civil | Alerta do trecho crítico, indicadores, filtros, recuo acumulado, fotos por maré (ilustrações), histórico de relatos, relatório imprimível, avisos à comunidade |
+| Gestor | prefeituras, Estado e Defesa Civil | Alerta do trecho crítico, indicadores, filtros, recuo acumulado, recortes de satélite do ponto fixo maré a maré, histórico de relatos, relatório imprimível, avisos à comunidade |
 | Empresa | quem paga | Índice do território contratado, trecho de 5,5 km, relatório auditável (PDF e CSV), Rede Segura, próximos territórios |
 
 O protótipo v1 do Arthur continua intacto em `/ilustrado/` (o arquivo `public/ilustrado/index.html` é o `index.html` original da branch `main`).
@@ -142,7 +142,8 @@ No fim aparece "Do relato ao repasse" com **Repetir** e **Explorar**. Tocar numa
 | Mapa base (tiles do OpenStreetMap) | Recuos, notas, alturas de maré e de onda |
 | Datas das luas nova e cheia de 2026 | Contrato, cliente, mensalidade em uso e repasses da Rede Segura |
 | Regras da nota e do índice (são a proposta da equipe) | Avisos enviados e números de pessoas |
-| | Fotos: são ilustrações |
+| Foto do relato: Praia do Norte, Ilhéus (Márcio Filho, MTur, domínio público, via Wikimedia Commons) | A foto não é do Seu Jorge nem da Rampa do rancho |
+| Imagens de satélite (Esri, Maxar, Earthstar Geographics) nos recortes do gestor e da empresa | A linha da maré desenhada sobre o satélite segue os recuos de exemplo |
 | | Salvador: apenas proposta, sem relatos e sem parceria |
 
 ## Riscos para 15/12 e plano B

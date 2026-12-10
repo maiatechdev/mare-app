@@ -3,7 +3,7 @@
 import { store } from '../lib/store.js';
 import { territorios, redeSegura } from '../data/index.js';
 import { MARES, T1, indiceTerritorio, statusPonto, metros, reais, dataLonga, dataCurta, faixaNota, esc } from '../lib/modelo.js';
-import { graficoIndice, mastro } from '../lib/graficos.js';
+import { graficoIndice, mastro, recorteTrecho } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 import { imprimirRelatorioAuditavel, baixarCSV } from '../lib/relatorio.js';
 import { cena } from '../lib/cena.js';
@@ -30,32 +30,6 @@ function serieIndice() {
   const ps = pontosT1();
   const n = Math.max(...ps.map((p) => p.recuo.length));
   return Array.from({ length: n }, (_, i) => indiceTerritorio(ps, i));
-}
-
-// Desenho do trecho contratado a partir das coordenadas reais da costa.
-function mapaTrecho() {
-  const linha = T1.linha;
-  const ps = pontosT1();
-  const lats = linha.map((c) => c[0]), lons = linha.map((c) => c[1]);
-  const la0 = Math.min(...lats) - 0.002, la1 = Math.max(...lats) + 0.002;
-  const lo0 = Math.min(...lons) - 0.012, lo1 = Math.max(...lons) + 0.010;
-  const W = 340, H = 220;
-  const k = Math.min(W / ((lo1 - lo0) * 0.967), H / (la1 - la0));
-  const x = (lo) => (lo - lo0) * 0.967 * k + (W - (lo1 - lo0) * 0.967 * k) / 2;
-  const y = (la) => (la1 - la) * k;
-  const costa = linha.map((c) => `${x(c[1]).toFixed(1)},${y(c[0]).toFixed(1)}`).join(' ');
-  const terra = `M0,0 L${x(linha[linha.length - 1][1]).toFixed(1)},0 ` + linha.slice().reverse().map((c) => `L${x(c[1]).toFixed(1)},${y(c[0]).toFixed(1)}`).join(' ') + ` L${x(linha[0][1]).toFixed(1)},${H} L0,${H}Z`;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trecho Norte 1 desenhado a partir da linha de costa real, com ${ps.length} pontos fixos">`;
-  s += `<rect width="${W}" height="${H}" fill="#BFD6EE"/><path d="${terra}" fill="#ECE8DC"/>`;
-  s += `<polyline points="${costa}" fill="none" stroke="#14191C" stroke-width="9" stroke-linecap="butt"/><polyline points="${costa}" fill="none" stroke="#1F5FBF" stroke-width="5"/>`;
-  ps.forEach((p) => {
-    const px = x(p.lon), py = y(p.lat);
-    s += `<g transform="translate(${(px - 3).toFixed(1)},${(py - 24).toFixed(1)})">${bandeiraSVG(statusPonto(p), 18).replace('<svg', '<svg x="0" y="0"')}</g>`;
-    s += `<text x="${(px - 8).toFixed(1)}" y="${(py - 6).toFixed(1)}" font-size="11.5" font-weight="700" text-anchor="end" fill="#14191C">${esc(p.nome)}</text>`;
-  });
-  s += `<text x="${W - 10}" y="${H - 10}" font-size="10" text-anchor="end" fill="#164A99" font-weight="700">OCEANO ATLÂNTICO</text>`;
-  s += `<text x="10" y="${H - 10}" font-size="10" fill="#4A5459">Costa: OpenStreetMap</text>`;
-  return s + '</svg>';
 }
 
 function render(motivo) {
@@ -99,7 +73,7 @@ function render(motivo) {
         <section class="bloco" aria-labelledby="eTerr">
           <h2 class="titulo-bloco" id="eTerr">Território contratado · ${esc(T1.nome)}</h2>
           <div class="contrato contrato-empilhado">
-            <div class="contrato-mapa">${mapaTrecho()}</div>
+            <figure class="contrato-mapa">${recorteTrecho(T1, pontosT1(), statusPonto)}<figcaption>Imagem de satélite © Esri, Maxar, Earthstar Geographics · costa © OpenStreetMap</figcaption></figure>
             <div class="contrato-dados">
               <div><span>Trecho</span><b>${esc(T1.descricao)}</b></div>
               <div><span>Extensão</span><b>${String(T1.extensao_km).replace('.', ',')} km de costa</b></div>

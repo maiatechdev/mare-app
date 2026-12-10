@@ -108,7 +108,7 @@ export function transcrever(msgEl) {
   rolar();
 }
 export function foto(h) {
-  return por(`<div class="msg dele"><div class="foto">${cenaRampa()}</div>${hora(h)}</div>`);
+  return por(`<div class="msg dele"><div class="foto"><img src="/img/relato-praia-do-norte.jpg" width="880" height="660" alt="Foto enviada: beira da praia com coqueiros arrancados pelo mar e restos de vegetação na areia" decoding="async"></div>${hora(h)}</div>`);
 }
 export function localizacao(h) {
   return por(`<div class="msg dele"><div class="local">${ic.pino}<div><b>Localização</b><small>São Miguel, Ilhéus · -14,7640, -39,0581</small></div></div>${hora(h)}</div>`);
@@ -175,32 +175,4 @@ function contar(el, de, ate, ms) {
     if (k < 1) requestAnimationFrame(passo);
   };
   requestAnimationFrame(passo);
-}
-
-// Imagem enviada: rampa do rancho com o aterro levado pela maré, ao amanhecer.
-function cenaRampa() {
-  return `<svg viewBox="0 0 320 200" role="img" aria-label="Imagem enviada: rampa de madeira com o aterro levado pela maré">
-    <defs>
-      <linearGradient id="rCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DBFE0"/><stop offset=".75" stop-color="#F6DDB0"/><stop offset="1" stop-color="#F9E7C4"/></linearGradient>
-      <linearGradient id="rAreia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B07A"/><stop offset=".35" stop-color="#E3CF9E"/><stop offset="1" stop-color="#EBDDB5"/></linearGradient>
-      <radialGradient id="rSol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".45" stop-color="#FBDD92" stop-opacity=".9"/><stop offset="1" stop-color="#FBDD92" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="320" height="200" fill="#9CC3E6"/>
-    <rect y="0" width="320" height="66" fill="url(#rCeu)"/>
-    <circle cx="74" cy="62" r="34" fill="url(#rSol)"/><circle cx="74" cy="64" r="11" fill="#FFF1C9"/>
-    <path d="M0 64h320v40c-40 6-80-4-120 2s-90 10-200 2z" fill="#3E7FB8"/>
-    <path d="M0 98c50 6 100-4 150 0s110 8 170 2v100H0z" fill="#2F6CA3"/>
-    <path d="M0 120c40-6 70 4 110-2s70-12 110-4" stroke="#fff" stroke-width="3" fill="none" opacity=".75"/>
-    <path d="M0 150 C60 132 120 128 170 136 S260 150 320 140 V200 H0z" fill="url(#rAreia)"/>
-    <path d="M0 150 C60 132 120 128 170 136 S260 150 320 140" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
-    <path d="M60 172c20 4 44 3 64-2M24 190c30 3 60 2 86-3M236 176c18 3 38 2 56-2" stroke="#B89A62" stroke-width="1.5" fill="none" opacity=".5"/>
-    <path d="M150 200 L178 136 L196 138 L196 200z" fill="#B99B66"/>
-    <path d="M170 136c10-12 28-14 40-6l-6 14z" fill="#8C744A"/>
-    <g stroke="#5E4426" stroke-width="5" stroke-linecap="round"><path d="M112 168 L232 120"/><path d="M118 182 L238 134"/></g>
-    <g stroke="#5E4426" stroke-width="4"><path d="M140 172v22M180 150v40M220 134v18"/></g>
-    <path d="M206 128 L238 116 L250 126 L214 142z" fill="#7A5A33"/>
-    <path d="M250 96h46v30h-46z" fill="#D9D2C2" stroke="#5E4426" stroke-width="2"/><path d="M244 98 L273 80 L302 98z" fill="#A4442F"/>
-    <path d="M24 176c14-6 30-6 44 0" stroke="#14191C" stroke-width="2" fill="none" opacity=".35"/>
-    <path d="M40 160 h50 l-8 10 h-34z" fill="#C2492E" stroke="#14191C" stroke-width="1.5"/>
-  </svg>`;
 }

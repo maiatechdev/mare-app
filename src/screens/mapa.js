@@ -7,6 +7,8 @@ import { statusPonto, recuoAtual, NOMES_STATUS, metros, dataCurta, PROXIMA, esc 
 import { bandeiraSVG, ic } from '../lib/icones.js';
 
 let raiz, mapa, camadaPontos, tiles, camadaProximos;
+const T_CONTRATADO = territorios.territorios.find((t) => t.status === 'contratado');
+const T_DISPONIVEL = territorios.territorios.find((t) => t.status !== 'contratado');
 const marcadores = new Map();
 let errosTile = 0, tilesOk = 0, modoReserva = false;
 
@@ -14,6 +16,7 @@ export function montarMapa(el) {
   raiz = el;
   raiz.classList.add('tela-mapa');
   raiz.innerHTML = `
+    <div class="mapa-grade">
     <div class="mapa-wrap">
       <div class="mapa-placa">
         <div class="placa-titulo"><h1 class="titulo-tela" id="titulo-mapa">Mapa público</h1></div>
@@ -26,13 +29,36 @@ export function montarMapa(el) {
         <button type="button" id="btProximos" aria-pressed="false">${ic.bandeira}<span>Próximos territórios</span></button>
       </div>
     </div>
-    <div class="mapa-legenda" aria-label="Legenda">
-      <span>${bandeiraSVG('crit', 14)} Crítico: 4 m ou mais</span>
-      <span>${bandeiraSVG('aten', 14)} Atenção: 2 a 4 m</span>
-      <span>${bandeiraSVG('est', 14)} Estável: menos de 2 m</span>
-      <span class="legenda-tam">Bandeira maior = nota maior</span>
-    </div>
-    <div class="mapa-resumo" id="mapaResumo"></div>`;
+    <aside class="mapa-painel" aria-label="Resumo do mapa">
+      <section class="mp-bloco" aria-labelledby="mpSit">
+        <h2 class="titulo-bloco" id="mpSit">Situação da costa</h2>
+        <div id="mpSituacao"></div>
+      </section>
+      <section class="mp-bloco" aria-labelledby="mpPts">
+        <div class="mp-cab"><h2 class="titulo-bloco" id="mpPts">Pontos monitorados</h2><span class="mp-dica">Toque para ver no mapa</span></div>
+        <ol class="mp-lista" id="mpLista"></ol>
+      </section>
+      <section class="mp-bloco mp-legenda" aria-labelledby="mpLeg">
+        <h2 class="titulo-bloco" id="mpLeg">Como ler o mapa</h2>
+        <ul>
+          <li>${bandeiraSVG('crit', 16)}<span><b>Crítico</b> 4 m ou mais de recuo desde junho</span></li>
+          <li>${bandeiraSVG('aten', 16)}<span><b>Atenção</b> de 2 a 4 m</span></li>
+          <li>${bandeiraSVG('est', 16)}<span><b>Estável</b> menos de 2 m</span></li>
+          <li><span class="leg-tam">${bandeiraSVG('est', 11)}${bandeiraSVG('est', 17)}</span><span>Quanto maior a bandeira, maior a nota de confiança do último relato</span></li>
+          <li><span class="leg-linha contratado"></span><span><b>${esc(T_CONTRATADO.nome)}</b> monitorado, ${String(T_CONTRATADO.extensao_km).replace('.', ',')} km</span></li>
+          <li><span class="leg-linha disponivel"></span><span><b>${esc(T_DISPONIVEL.nome)}</b> disponível para contratação</span></li>
+          <li><span class="leg-pulso"></span><span>Relato novo, chegou agora</span></li>
+        </ul>
+        <p class="mp-fonte">Mapa © OpenStreetMap. Pontos nas coordenadas reais da costa; relatos sem o nome de quem enviou.</p>
+      </section>
+    </aside>
+    </div>`;
+  raiz.querySelector('#mpLista').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    focarPonto(+b.dataset.id, { zoom: 15, duracao: 1.2 });
+    if (matchMedia('(max-width: 959px)').matches) raiz.querySelector('.mapa-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   raiz.querySelector('#btReserva').addEventListener('click', (e) => {
     const ativo = e.currentTarget.getAttribute('aria-pressed') !== 'true';
@@ -166,16 +192,33 @@ function mostrarProximos(ativo) {
 }
 
 function resumo() {
-  const el = raiz?.querySelector('#mapaResumo');
+  const el = raiz?.querySelector('#mpSituacao');
   if (!el) return;
   const ps = store.estado.pontos;
-  const c = ps.filter((p) => statusPonto(p) === 'crit').length;
-  const a = ps.filter((p) => statusPonto(p) === 'aten').length;
+  const n = { crit: 0, aten: 0, est: 0 };
+  ps.forEach((p) => { n[statusPonto(p)]++; });
+  const dias = Math.round((new Date(`${PROXIMA.data}T12:00:00`) - new Date('2026-12-09T12:00:00')) / 864e5);
+  const validos = store.estado.relatos.filter((r) => r.nota >= 75).sort((x, y) => `${x.data}${x.hora}`.localeCompare(`${y.data}${y.hora}`));
+  const ult = validos[validos.length - 1];
+  const pUlt = ult && ps.find((p) => p.id === ult.ponto);
   el.innerHTML = `
-    <div><b>${ps.length}</b><span>pontos fixos</span></div>
-    <div><b>${c}</b><span>críticos</span></div>
-    <div><b>${a}</b><span>em atenção</span></div>
-    <div><b>${dataCurta(PROXIMA.data)}</b><span>maré grande</span></div>`;
+    <div class="mp-contagem">
+      ${['crit', 'aten', 'est'].map((s) => `<div class="mp-n ${s}">${bandeiraSVG(s, 18)}<b>${n[s]}</b><span>${{ crit: 'críticos', aten: 'em atenção', est: 'estáveis' }[s]}</span></div>`).join('')}
+    </div>
+    <p class="mp-linha">${ic.onda}<span>Maré grande em <b>${dias} dias</b> · ${dataCurta(PROXIMA.data)}, preamar ${PROXIMA.preamar.replace(':', 'h')}, ${String(PROXIMA.altura_m).replace('.', ',')} m</span></p>
+    ${ult ? `<p class="mp-linha">${ic.escudo}<span>Último relato validado: <b>${esc(pUlt.nome)}</b>, ${dataCurta(ult.data)} às ${ult.hora} · nota ${ult.nota}</span></p>` : ''}`;
+  const novoId = store.estado.novoRelatoId;
+  raiz.querySelector('#mpLista').innerHTML = ps.slice().sort((x, y) => recuoAtual(y) - recuoAtual(x)).map((p) => {
+    const st = statusPonto(p);
+    const r = ultimoRelato(p);
+    const novo = r && r.id === novoId;
+    return `<li><button type="button" data-id="${p.id}"${novo ? ' class="novo"' : ''}>
+      ${bandeiraSVG(st, 20)}
+      <span class="mp-nome"><b>${esc(p.nome)}</b><small>${esc(p.praia)}${p.trecho ? ` · ${p.trecho === 'T1' ? 'Trecho Norte 1' : 'Trecho Norte 2'}` : ''}${novo ? ' · <em>relato novo</em>' : ''}</small></span>
+      <span class="mp-val"><b>${metros(recuoAtual(p))}</b><small>${r ? `nota ${r.nota}` : 'sem relato'}</small></span>
+      <i class="mp-barra ${st}" style="--v:${Math.min(1, recuoAtual(p) / 8)}" aria-hidden="true"></i>
+    </button></li>`;
+  }).join('');
 }
 
 export function mostrarMapa() {

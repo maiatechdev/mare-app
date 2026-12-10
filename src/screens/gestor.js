@@ -1,7 +1,7 @@
 // Tela 3: painel do gestor público (prefeituras, Estado e Defesa Civil).
 import { store } from '../lib/store.js';
 import { MARES, PROXIMA, NOMES_STATUS, statusPonto, recuoAtual, metros, dataCurta, dataLonga, faixaNota, esc } from '../lib/modelo.js';
-import { graficoRecuo, prancha } from '../lib/graficos.js';
+import { graficoRecuo, pranchaReal } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 import { imprimirRelatorioTrecho } from '../lib/relatorio.js';
 import { cena } from '../lib/cena.js';
@@ -157,8 +157,8 @@ function detalhe() {
     <h3 class="titulo-bloco">Recuo acumulado por maré grande</h3>
     <div class="grafico">${graficoRecuo(p)}</div>
     <h3 class="titulo-bloco" style="margin-top:16px">Ponto fixo, maré a maré</h3>
-    <div class="pranchas">${p.recuo.map((v, i) => `<figure>${prancha(v)}<figcaption><span>${dataCurta(MARES[i].data)}</span><span>${metros(v)}</span></figcaption></figure>`).join('')}</div>
-    <p class="legenda-pranchas">Mesmo enquadramento e mesma escala em cada maré grande. A linha tracejada marca a posição da costa em junho.</p>
+    <div class="pranchas">${p.recuo.map((v, i) => `<figure>${pranchaReal(p, v)}<figcaption><span>${dataCurta(MARES[i].data)}</span><span>${metros(v)}</span></figcaption></figure>`).join('')}</div>
+    <p class="legenda-pranchas"><span class="leg-tracejada"></span>costa em 15/06 <span class="leg-faixa"></span>o que o mar levou até cada maré grande. Imagem de satélite © Esri, Maxar, Earthstar Geographics · costa © OpenStreetMap.</p>
     <h3 class="titulo-bloco" style="margin-top:16px">Histórico de relatos · ${rels.length}</h3>
     ${rels.length ? `<div class="tabela"><table>
       <thead><tr><th>Data</th><th>Relato</th><th class="num">Nota</th><th class="num">Maré</th><th class="num">Onda</th><th class="num">Vizinhos</th></tr></thead>
