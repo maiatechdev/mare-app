@@ -384,6 +384,10 @@ body.com-demo .mapa-wrap { height: calc(100dvh - var(--topo-h) - var(--abas-h) -
 .mp-trecho-pior b { color: var(--tinta); }
 .leg-linha.fora { height: 0; border-top: 3px dotted var(--tinta-3); border-radius: 0; }
 .mp-legenda li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center; padding: 6px 0; font-size: 13.5px; color: var(--tinta-2); }
+.caso-real { margin: 12px 0 0; padding: 10px 12px; border: 1.5px dashed var(--areia-funda); background: var(--chao); border-radius: var(--raio); font-size: 14px; line-height: 1.45; color: var(--tinta); }
+.caso-real span { display: block; font: 700 12px/1.2 var(--f-placa); text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-2); margin-bottom: 3px; }
+.foco .caso-real { margin: 10px 12px 0; }
+#gDetalhe .caso-real { margin: 14px 0 18px; }
 .mp-legenda li b { color: var(--tinta); margin-right: 3px; }
 .mp-legenda li > svg { justify-self: center; }
 .leg-tam { display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
@@ -411,6 +415,9 @@ body.com-demo .mapa-wrap { height: calc(100dvh - var(--topo-h) - var(--abas-h) -
 .pulso { position: absolute; left: 0; bottom: -4px; width: 26px; height: 10px; margin-left: -8px; border-radius: 50%; border: 2px solid var(--bandeira-crit); animation: pulso 1.6s ease-out infinite; }
 @keyframes pulso { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
 .rotulo-proposta { background: var(--papel); border: 2px dashed var(--tinta); border-radius: var(--raio); padding: 3px 7px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.rotulo-medicao { transform: translate(-14px, 12px); display: inline-flex; align-items: center; gap: 6px; background: var(--papel); border: 2px solid #5B6670; border-radius: var(--raio); padding: 3px 8px 3px 6px; font-size: 12px; font-weight: 700; color: #3A444C; white-space: nowrap; box-shadow: var(--sombra); }
+.rotulo-medicao::before, .leg-medicao { content: ''; width: 10px; height: 10px; border-radius: 2px; background: #5B6670; transform: rotate(45deg); flex: none; }
+.leg-medicao { display: inline-block; justify-self: center; }
 
 .leaflet-container { font: 500 14px/1.4 var(--f-texto); background: var(--mar); }
 .leaflet-popup-content-wrapper { border-radius: var(--raio-g); border: 2px solid var(--tinta); box-shadow: var(--sombra-alta); }
@@ -571,6 +578,7 @@ tr.novo-relato td { background: #EEF4FD; }
 .hash { font: 600 12px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; color: var(--tinta-2); }
 .proximos li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--linha); font-size: 14px; }
 .proximos li:first-child { border-top: 0; }
+.proximos li > span:last-child { white-space: nowrap; color: var(--tinta-2); text-align: right; }
 
 /* ---------- barra da demo ---------- */
 .demo-barra {

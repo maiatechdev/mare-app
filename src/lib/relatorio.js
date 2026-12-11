@@ -32,7 +32,7 @@ export function imprimirRelatorioTrecho(praia) {
   const crit = pontos.filter((p) => statusPonto(p) === 'crit');
   imprimir(`
     <h1>Relatório do trecho: ${esc(praia)}</h1>
-    <p>Gerado em ${HOJE} · Piloto zona norte de Ilhéus · Para prefeituras, Estado e Defesa Civil</p>
+    <p>Gerado em ${HOJE} · Piloto na orla de Salvador · Para prefeituras, Estado e Defesa Civil</p>
     <h2>Resumo</h2>
     <p>${pontos.length} ponto(s) monitorado(s), ${crit.length} crítico(s). Maior recuo acumulado desde 15/06/2026: ${metros(Math.max(...pontos.map(recuoAtual)))}.</p>
     ${crit.map((p) => `<p><strong>${esc(p.nome)}</strong>: ${metros(recuoAtual(p))} de recuo acumulado.</p>`).join('')}

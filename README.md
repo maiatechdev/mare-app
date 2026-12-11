@@ -42,8 +42,8 @@ O projeto já tem `vercel.json` (Vite, saída em `dist/`).
 ## Funcionamento sem internet
 
 - O service worker (vite-plugin-pwa) guarda o app inteiro: JS, CSS, fontes e dados. Depois da primeira visita, o app abre mesmo sem rede.
-- Os tiles do OpenStreetMap que o celular já viu ficam em cache por 14 dias. Abra o mapa e passe pelo trecho de São Miguel antes do pitch.
-- Se os tiles não carregarem, o mapa mostra sozinho a **costa de reserva**: mar, linha de costa e rodovias extraídos do OSM e empacotados no app (`src/data/costa-osm.geojson`, 26 KB). O botão "Mapa de reserva" liga isso na mão.
+- Os tiles do OpenStreetMap que o celular já viu ficam em cache por 14 dias. Abra o mapa e passe pelo Trecho Pituba antes do pitch.
+- Se os tiles não carregarem, o mapa mostra sozinho a **costa de reserva**: mar, linha de costa e rodovias extraídos do OSM e empacotados no app (`src/data/costa-osm.geojson`, cerca de 13 KB). O botão "Mapa de reserva" liga isso na mão.
 - Último recurso: o mapa ilustrado do v1 em `/ilustrado/`.
 
 ## Esquema de dados
@@ -57,7 +57,7 @@ Todos os arquivos estão em `src/data/` e entram por `src/data/index.js`. Esse �
   "pontos": [{
     "id": 1,
     "nome": "Rampa do rancho",
-    "praia": "São Miguel",
+    "praia": "Pituba",
     "trecho": "T1",              // id em territorios.json, ou null
     "lat": -14.7640, "lon": -39.0581,   // na beira da costa real (OSM)
     "recuo": [0, 0.8, 1.9, 3.4, 5.6, 6.9]  // metros acumulados, um valor por maré grande de mares.json
@@ -85,10 +85,10 @@ Nenhum relato guarda o nome de quem relatou.
 `mares_grandes` (id, data, preamar, altura_m), `proxima` (a próxima maré grande) e `curva_demo`. As datas seguem as luas nova e cheia de 2026. Alturas e horários são exemplos: na versão real vêm da tábua de marés da Marinha.
 
 ### `territorios.json`
-`preco_mensal_por_trecho` (7.500), `territorios[]` (id, nome, descricao, extensao_km, status `contratado` ou `disponivel`, `contrato` com cliente, início, mensal e `rede_segura_percentual`, e `linha` com as coordenadas da costa) e `proximos` (Salvador: Barra, Pituba e Ribeira, marcados como proposta, sem dados).
+`preco_mensal_por_trecho` (7.500), `territorios[]` (id, nome, descricao, extensao_km, status `contratado` ou `disponivel`, `contrato` com cliente, início, mensal e `rede_segura_percentual`, e `linha` com as coordenadas da costa) (três trechos de 5 km na orla de Salvador: Pituba contratado, Rio Vermelho e Barra disponíveis), `medicoes_tecnicas` (a medição de 4 praias da Barra pela Defesa Civil desde out/2026, mostrada como ação dela, sem parceria) e `proximos` (Ilhéus, 2ª etapa, e o resto da costa baiana, 3ª etapa, marcados como proposta, sem dados).
 
 ### `rede-segura.json`
-`colonia`, `regra`, `repasses[]` (data, territorio, motivo, valor, status) e `repasse_demo` (o repasse proposto que aparece depois do relato da demo).
+`colonia` (única fonte do nome da colônia no app; "Colônia de Pescadores de Salvador" é provisório até a confirmação), `regra`, `repasses[]` (data, territorio, motivo, valor, status) e `repasse_demo` (o repasse proposto que aparece depois do relato da demo).
 
 ### `avisos.json`
 Avisos enviados à comunidade (data, texto).
@@ -97,7 +97,7 @@ Avisos enviados à comunidade (data, texto).
 Roteiro do relato do Seu Jorge: transcrição, confirmação, vizinhos que confirmam, novo recuo e texto do alerta.
 
 ### `costa-osm.geojson`
-Mar (polígono), linha de costa e rodovias BA-001 e BR-415 da zona norte de Ilhéus. © OpenStreetMap contributors, licença ODbL, extraído em 09/12/2026.
+Mar (polígono) e linha de costa da orla atlântica de Salvador, da Barra a Itapuã. © OpenStreetMap contributors, licença ODbL, extraído em 11/12/2026.
 
 ## Regras do modelo (`src/lib/modelo.js`)
 
@@ -125,26 +125,28 @@ A banca abre pelo QR code e toca em **Apresentar**, no topo, ou no chip **Relato
 |---|---|---|
 | 0 a 11 s | 1. Relato | Seu Jorge (personagem) manda áudio, foto e localização. O agente transcreve e pergunta se entendeu certo. Ele confirma. |
 | 11 a 22 s | 2. Nota de confiança | O cartão da nota surge e a bandeira sobe no mastro fator por fator: localização, maré, onda, histórico e dois vizinhos confirmando. Chega a 88/100. O agente registra o relato e manda o alerta do trecho. |
-| 22 a 28 s | 3. Mapa público | O mapa voa até São Miguel e a bandeira nova é cravada na rampa, sem o nome do relator. |
-| 28 a 34 s | 4. Gestor | Faixa de alerta: Trecho Norte 1 crítico, recuo de 7,8 m, aviso enviado a 23 pessoas. |
+| 22 a 28 s | 3. Mapa público | O mapa voa até a Pituba e a bandeira nova é cravada no calçadão, sem o nome do relator. |
+| 28 a 34 s | 4. Gestor | Faixa de alerta: Trecho Pituba crítico, recuo de 7,8 m, aviso enviado a 23 pessoas. |
 | 34 a 40 s | 5. Empresa | O índice do território (placa azul) desce de 69 para 67 e a tela rola até a Rede Segura: o repasse de R$ 900 proposto à colônia entra em destaque. |
 
 No fim aparece "Do relato ao repasse" com **Repetir** e **Explorar**. Tocar numa aba durante a demo encerra a demo.
 
-**Fala sugerida para o pitch (30 s):** "O Seu Jorge vê a maré passar da rampa e manda um áudio. O agente confirma o que entendeu, cruza com a maré da Marinha, as ondas do Copernicus e os vizinhos, e dá nota 88. O ponto entra no mapa sem o nome dele. A prefeitura recebe o alerta antes da próxima maré grande, e a empresa que paga pelo trecho vê o indicador mudar, com parte do valor voltando para a colônia. Escaneiem o QR e vejam no celular de vocês."
+**Fala sugerida para o pitch (30 s):** "O Seu Jorge vê a maré passar do calçadão da Pituba e manda um áudio. O agente confirma o que entendeu, cruza com a maré da Marinha, as ondas do Copernicus e os vizinhos, e dá nota 88. O ponto entra no mapa sem o nome dele. A prefeitura recebe o alerta antes da próxima maré grande, e a empresa que paga pelo trecho vê o indicador mudar, com parte do valor voltando para a colônia. Escaneiem o QR e vejam no celular de vocês."
 
 ## O que é real e o que é simulado
 
 | Real | Simulado ou de exemplo |
 |---|---|
-| Coordenadas de São Miguel, São Domingos, Joia do Atlântico, Ponta da Tulha, Mamoã e Ponta do Ramo (OpenStreetMap, verificadas em 09/12/2026) | A conversa do WhatsApp e o próprio agente |
+| Coordenadas da orla de Salvador, da Barra a Itapuã (linha de costa do OpenStreetMap, verificadas em 11/12/2026) | A conversa do WhatsApp e o próprio agente |
 | Linha de costa, rodovias e traçado dos trechos (OSM) | Seu Jorge e todos os relatos |
 | Mapa base (tiles do OpenStreetMap) | Recuos, notas, alturas de maré e de onda |
 | Datas das luas nova e cheia de 2026 | Contrato, cliente, mensalidade em uso e repasses da Rede Segura |
 | Regras da nota e do índice (são a proposta da equipe) | Avisos enviados e números de pessoas |
-| Foto do relato: Praia do Norte, Ilhéus (Márcio Filho, MTur, domínio público, via Wikimedia Commons) | A foto não é do Seu Jorge nem da Rampa do rancho |
+| Foto do relato: Praia da Pituba (Tiago Celestino, CC BY 2.0, via Wikimedia Commons) | A foto não é do Seu Jorge nem do dia do relato |
+| O calçadão da Pituba afundou em 2018, 2020 e 2024 (jornal A Tarde) | O nome da colônia parceira: "Colônia de Pescadores de Salvador" é provisório |
+| A Defesa Civil mede 4 praias da Barra desde out/2026 (ação dela, sem parceria com a M.A.R.E) | |
 | Imagens de satélite (Esri, Maxar, Earthstar Geographics) nos recortes do gestor e da empresa | A linha da maré desenhada sobre o satélite segue os recuos de exemplo |
-| | Salvador: apenas proposta, sem relatos e sem parceria |
+| | Ilhéus e o resto da costa baiana: apenas proposta, sem relatos e sem parceria |
 
 ## Riscos para 15/12 e plano B
 
@@ -155,7 +157,7 @@ No fim aparece "Do relato ao repasse" com **Repetir** e **Explorar**. Tocar numa
 | A Vercel fica fora do ar ou o deploy quebra | Ter um segundo deploy (GitHub Pages ou outro projeto na Vercel) com o mesmo build e, no último slide, um link reserva. Gravar um vídeo de 40 s da demo para rodar no telão. |
 | Celular antigo ou navegador incomum da banca | Build em ES2019, sem framework, cerca de 70 KB de JS comprimido. Testado em 375 px e no desktop. Se travar, o vídeo de reserva cobre. |
 | A banca toca numa aba no meio da demo | A demo encerra sem erro e as telas continuam navegáveis. O botão "Apresentar" recomeça do zero. |
-| Pergunta "isso já funciona?" | Resposta honesta, a mesma da folha "Sobre esta versão": o fluxo é encenado, as coordenadas e o mapa são reais, e o próximo passo é o piloto com a Colônia Z-34. |
+| Pergunta "isso já funciona?" | Resposta honesta, a mesma da folha "Sobre esta versão": o fluxo é encenado, as coordenadas e o mapa são reais, e o próximo passo é o piloto com a colônia de pescadores de Salvador. |
 | Bloqueio de tiles do OSM por excesso de uso | O tráfego da banca é pequeno e fica em cache. Se acontecer, a costa de reserva assume. |
 
 ## Estrutura

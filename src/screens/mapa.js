@@ -10,11 +10,12 @@ import { bandeiraSVG, ic } from '../lib/icones.js';
 
 let raiz, mapa, camadaPontos, tiles, camadaProximos;
 const T_CONTRATADO = territorios.territorios.find((t) => t.status === 'contratado');
-const T_DISPONIVEL = territorios.territorios.find((t) => t.status !== 'contratado');
+const T_DISPONIVEIS = territorios.territorios.filter((t) => t.status !== 'contratado');
 const marcadores = new Map();
 let errosTile = 0, tilesOk = 0, modoReserva = false;
 let selecionado = null; // ponto mostrado no cartão do painel
-const NOME_TRECHO = { T1: 'Trecho Norte 1', T2: 'Trecho Norte 2' };
+const NOME_TRECHO = Object.fromEntries(territorios.territorios.map((t) => [t.id, t.nome]));
+const nomesLista = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}` : xs[0];
 
 export function montarMapa(el) {
   raiz = el;
@@ -24,9 +25,9 @@ export function montarMapa(el) {
     <div class="mapa-wrap">
       <div class="mapa-placa">
         <div class="placa-titulo"><h1 class="titulo-tela" id="titulo-mapa">Mapa público</h1></div>
-        <p class="mapa-onde">Zona norte de Ilhéus · nenhum relator é identificado</p>
+        <p class="mapa-onde">Orla de Salvador · nenhum relator é identificado</p>
       </div>
-      <div id="mapaLeaflet" role="region" aria-label="Mapa da zona norte de Ilhéus com os pontos monitorados"></div>
+      <div id="mapaLeaflet" role="region" aria-label="Mapa da orla atlântica de Salvador com os pontos monitorados"></div>
       <p class="faixa-offline" id="faixaOffline" hidden>Sem internet no momento. Mostrando o mapa de reserva com a costa do OpenStreetMap salva no app.</p>
       <div class="mapa-ferr">
         <button type="button" id="btReserva" aria-pressed="false">${ic.camadas}<span>Mapa de reserva</span></button>
@@ -58,7 +59,8 @@ export function montarMapa(el) {
           <li>${bandeiraSVG('est', 16)}<span><b>Estável</b> menos de 2 m</span></li>
           <li><span class="leg-tam">${bandeiraSVG('est', 11)}${bandeiraSVG('est', 17)}</span><span>Quanto maior a bandeira, maior a nota de confiança do último relato</span></li>
           <li><span class="leg-linha contratado"></span><span><b>${esc(T_CONTRATADO.nome)}</b> monitorado, ${String(T_CONTRATADO.extensao_km).replace('.', ',')} km</span></li>
-          <li><span class="leg-linha disponivel"></span><span><b>${esc(T_DISPONIVEL.nome)}</b> disponível para contratação</span></li>
+          <li><span class="leg-linha disponivel"></span><span><b>${esc(nomesLista(T_DISPONIVEIS.map((t) => t.nome)))}</b> disponíveis para contratação</span></li>
+          ${territorios.medicoes_tecnicas.map((m) => `<li><span class="leg-medicao" aria-hidden="true"></span><span><b>Medição técnica</b> ${esc(m.texto)}</span></li>`).join('')}
           <li><span class="leg-pulso"></span><span>Relato novo, chegou agora</span></li>
         </ul>
         <p class="mp-fonte">Mapa © OpenStreetMap. Pontos nas coordenadas reais da costa; relatos sem o nome de quem enviou.</p>
@@ -105,7 +107,7 @@ export function montarMapa(el) {
 }
 
 function iniciar() {
-  mapa = L.map('mapaLeaflet', { zoomControl: false, attributionControl: true, minZoom: 7, maxZoom: 18, zoomSnap: 0.5 });
+  mapa = L.map('mapaLeaflet', { zoomControl: false, attributionControl: true, minZoom: 7, maxZoom: 18, zoomSnap: 0.25 });
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapa);
   enquadrar();
   mapa.createPane('reserva').style.zIndex = 150;
@@ -138,6 +140,12 @@ function iniciar() {
       .addTo(mapa);
   });
 
+  // Medição técnica que já existe (não é dado da M.A.R.E).
+  territorios.medicoes_tecnicas.forEach((m) => L.marker([m.lat, m.lon], {
+    icon: L.divIcon({ className: '', html: `<span class="rotulo-medicao">${esc(m.nome)} · medição técnica</span>`, iconSize: null, iconAnchor: [0, 0] }),
+    keyboard: false,
+  }).bindTooltip(m.texto).addTo(mapa));
+
   camadaPontos = L.layerGroup().addTo(mapa);
   const wrap = raiz.querySelector('.mapa-wrap');
   mapa.on('popupopen', () => wrap.classList.add('com-popup'));
@@ -146,8 +154,16 @@ function iniciar() {
   if (!navigator.onLine) avisarOffline(true);
 }
 
-const LIMITES = [[-14.776, -39.075], [-14.526, -39.030]];
-function enquadrar() { mapa.fitBounds(LIMITES, { paddingTopLeft: [40, 110], paddingBottomRight: [40, 30] }); }
+// Orla atlântica de Salvador, da Barra a Itapuã. No celular (tela em pé) o recorte
+// vai do Rio Vermelho à Boca do Rio, com a Pituba no centro; o resto se vê arrastando.
+const LIMITES = [[-13.020, -38.545], [-12.950, -38.358]];
+const LIMITES_CELULAR = [[-13.016, -38.479], [-12.978, -38.421]];
+function enquadrar() {
+  const estreito = mapa.getSize().x < 600;
+  mapa.fitBounds(estreito ? LIMITES_CELULAR : LIMITES, estreito
+    ? { paddingTopLeft: [16, 120], paddingBottomRight: [16, 20] }
+    : { paddingTopLeft: [40, 110], paddingBottomRight: [40, 30] });
+}
 
 function avisarOffline(sim) {
   const f = raiz.querySelector('#faixaOffline');
@@ -209,14 +225,14 @@ function mostrarProximos(ativo) {
   if (!mapa) return;
   if (!camadaProximos) {
     const px = territorios.proximos;
-    camadaProximos = L.layerGroup(px.locais.map((l) => L.marker([l.lat, l.lon], {
+    camadaProximos = L.layerGroup(px.locais.filter((l) => l.lat).map((l) => L.marker([l.lat, l.lon], {
       icon: L.divIcon({ className: '', html: `<span class="rotulo-proposta">${l.nome} · proposta</span>`, iconSize: null, iconAnchor: [10, 10] }),
       keyboard: false,
     }).bindTooltip(px._aviso)));
   }
   if (ativo) {
     camadaProximos.addTo(mapa);
-    mapa.flyToBounds([[-14.80, -39.10], [-12.90, -38.45]], { padding: [30, 30], duration: 1.2 });
+    mapa.flyToBounds([[-14.80, -39.10], [-12.94, -38.35]], { padding: [30, 30], duration: 1.2 });
   } else {
     mapa.removeLayer(camadaProximos);
     enquadrar();
@@ -258,6 +274,7 @@ function cartaoFoco() {
       <figcaption><span><i class="lg-medido"></i>medido em cada maré grande</span><span><i class="lg-estim ${statusDe(l.est)}"></i>estimativa no ritmo atual</span></figcaption></figure>
     <p class="foco-prazo">${ic.onda}<span><b>${l.prazo}.</b> ${l.ritmoTxt}.</span></p>
     <div class="foco-acao"><span>O que fazer agora</span><p>${l.acao}</p></div>
+    ${p.caso_real ? `<p class="caso-real"><span>Histórico do local</span>${esc(p.caso_real)}</p>` : ''}
     <div class="foco-pe">
       <p>${r ? `Último relato: ${dataCurta(r.data)} às ${r.hora}, nota ${r.nota}` : 'Sem relatos da comunidade ainda'}</p>
       <button type="button" class="bt-link" data-ver>${ic.pino}Ver no mapa</button>
@@ -277,8 +294,8 @@ function trechos() {
   };
   const grupos = [
     { t: T_CONTRATADO, lista: ps.filter((p) => p.trecho === T_CONTRATADO.id) },
-    { t: T_DISPONIVEL, lista: ps.filter((p) => p.trecho === T_DISPONIVEL.id) },
-  ];
+    ...T_DISPONIVEIS.map((t) => ({ t, lista: ps.filter((p) => p.trecho === t.id) })),
+  ].filter(({ lista }) => lista.length);
   const fora = ps.filter((p) => !p.trecho);
   el.innerHTML = grupos.map(({ t, lista }) => {
     const contratado = t.status === 'contratado';
@@ -336,15 +353,19 @@ function resumo() {
   trechos();
 }
 
+let focou = false; // a demo ou a lista já levou o mapa a um ponto
 export function mostrarMapa() {
-  if (!mapa) iniciar();
-  requestAnimationFrame(() => mapa.invalidateSize());
+  const novo = !mapa;
+  if (novo) iniciar();
+  // Na primeira abertura o tamanho real só existe depois do layout: reenquadra com ele.
+  requestAnimationFrame(() => { mapa.invalidateSize(); if (novo && !focou) enquadrar(); });
 }
 
 export function focarPonto(id, { abrir = true, zoom = 15, duracao = 1.6 } = {}) {
   if (!mapa) iniciar();
   const p = store.estado.pontos.find((x) => x.id === id);
   if (!p) return;
+  focou = true;
   mapa.invalidateSize();
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // A bandeira fica no terço de baixo para o balão abrir acima dela sem cobri-la.

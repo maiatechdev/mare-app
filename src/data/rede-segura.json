@@ -1,25 +1,26 @@
 {
   "_exemplo": "Simulação. Nenhum repasse real foi feito.",
-  "colonia": "Colônia de Pescadores Z-34 (Ilhéus)",
+  "_colonia": "Nome provisório até a colônia confirmar a parceria. É a única fonte do nome da colônia no app.",
+  "colonia": "Colônia de Pescadores de Salvador",
   "repasses": [
     {
       "data": "2026-11-12",
       "territorio": "T1",
-      "motivo": "Cerca do rancho levada pela maré na Rampa do rancho",
+      "motivo": "Abrigo dos barcos danificado pela maré no Calçadão da Pituba",
       "valor": 1500,
       "status": "pago"
     },
     {
       "data": "2026-10-15",
       "territorio": "T1",
-      "motivo": "Rampa de madeira das canoas danificada em São Miguel",
+      "motivo": "Rampa de madeira dos barcos danificada no Jardim de Alah",
       "valor": 1200,
       "status": "pago"
     },
     {
       "data": "2026-09-16",
       "territorio": "T1",
-      "motivo": "Barraca de apoio derrubada em São Domingos",
+      "motivo": "Barraca de apoio derrubada na Armação",
       "valor": 900,
       "status": "pago"
     }
@@ -29,7 +30,7 @@
   "repasse_demo": {
     "data": "2026-12-09",
     "territorio": "T1",
-    "motivo": "Reforço do aterro da rampa após o relato validado de 09/12",
+    "motivo": "Reforço da rampa dos barcos após o relato validado de 09/12",
     "valor": 900,
     "status": "proposto à colônia"
   }

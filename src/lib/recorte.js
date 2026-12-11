@@ -19,7 +19,8 @@ export const metrosPorPixel = (lat, z) => (156543.034 * Math.cos((lat * Math.PI)
 const COSTA = costaOsm.features.filter((f) => f.properties.tipo === 'costa')
   .flatMap((f) => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates));
 
-// Ponto da costa mais próximo e direção para a terra (o mar fica a leste).
+// Ponto da costa mais próximo e direção para a terra. No OSM a linha de costa
+// corre com a terra à esquerda; em pixels (y para baixo) a esquerda é (dy, -dx).
 export function costaProxima(lat, lon, z = 18) {
   const [px, py] = pixel(lat, lon, z);
   let melhor = null;
@@ -32,8 +33,7 @@ export function costaProxima(lat, lon, z = 18) {
       const d = Math.hypot(px - q[0], py - q[1]);
       if (!melhor || d < melhor.d) {
         const L = Math.hypot(dx, dy) || 1;
-        let nx = -dy / L, ny = dx / L;
-        if (nx > 0) { nx = -nx; ny = -ny; }
+        const nx = dy / L, ny = -dx / L;
         melhor = { d, q, normal: [nx, ny] };
       }
     }

@@ -1,17 +1,19 @@
 // Modo demo: encadeia as quatro telas em cerca de 40 segundos, sem digitar nada.
 // Só dispara ações no store e nas telas; pode ser pausado, encerrado e repetido.
 import { store } from './lib/store.js';
-import { demo, redeSegura } from './data/index.js';
-import { pontuar, PROXIMA, dataCurta } from './lib/modelo.js';
+import { demo, redeSegura, pontos } from './data/index.js';
+
+const PONTO = pontos.find((p) => p.id === demo.ponto);
+import { pontuar, PROXIMA, dataCurta, T1 } from './lib/modelo.js';
 import { ic } from './lib/icones.js';
 import * as pesc from './screens/pescador.js';
 import { focarPonto } from './screens/mapa.js';
 import { selecionarPonto } from './screens/gestor.js';
 
 const PASSOS = [
-  ['Relato', 'Seu Jorge, pescador da Colônia Z-34, manda áudio, foto e localização.'],
+  ['Relato', 'Seu Jorge, pescador da Pituba, manda áudio, foto e localização.'],
   ['Nota de confiança', 'O agente cruza o relato com maré, ondas, vizinhos e histórico. A bandeira sobe com a nota.'],
-  ['Mapa público', 'O ponto entra no mapa real de São Miguel, sem o nome de quem relatou.'],
+  ['Mapa público', 'O ponto entra no mapa real da orla de Salvador, sem o nome de quem relatou.'],
   ['Painel do gestor', 'Prefeituras, Estado e Defesa Civil recebem o alerta do trecho crítico.'],
   ['Empresa contratante', 'O indicador do território é atualizado e a Rede Segura propõe apoio à colônia.'],
 ];
@@ -158,9 +160,9 @@ export async function iniciarDemo() {
     passo(3);
     store.dispararAlerta({
       ponto: demo.ponto, data: demo.data,
-      titulo: 'Trecho Norte 1 crítico em São Miguel',
-      texto: `Relato validado com nota ${rel.nota} na Rampa do rancho: recuo chegou a 7,8 m. Próxima maré grande em ${dataCurta(PROXIMA.data)}. Aviso automático enviado a ${demo.aviso_enviado_para} pessoas que acompanham o trecho.`,
-      aviso: `Alerta da maré grande de ${dataCurta(PROXIMA.data)} enviado para ${demo.aviso_enviado_para} pessoas em São Miguel`,
+      titulo: `${T1.nome} crítico`,
+      texto: `Relato validado com nota ${rel.nota} no ${PONTO.nome}: recuo chegou a ${String(demo.recuo_novo).replace('.', ',')} m. Próxima maré grande em ${dataCurta(PROXIMA.data)}. Aviso automático enviado a ${demo.aviso_enviado_para} pessoas que acompanham o trecho.`,
+      aviso: `Alerta da maré grande de ${dataCurta(PROXIMA.data)} enviado para ${demo.aviso_enviado_para} pessoas na ${PONTO.praia}`,
     });
     selecionarPonto(demo.ponto);
     irPara('gestor', { daDemo: true });

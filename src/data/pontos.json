@@ -1,5 +1,5 @@
 {
-  "_exemplo": "Coordenadas reais (OpenStreetMap, 09/12/2026). Nomes de ponto, recuo e status são exemplos.",
+  "_exemplo": "Coordenadas reais (linha de costa do OpenStreetMap, 11/12/2026). Nomes de ponto, recuo e status são exemplos; o caso do calçadão da Pituba é real (A Tarde).",
   "limiares_m": {
     "critico": 4,
     "atencao": 2
@@ -7,11 +7,12 @@
   "pontos": [
     {
       "id": 1,
-      "nome": "Rampa do rancho",
-      "praia": "São Miguel",
+      "nome": "Calçadão da Pituba",
+      "praia": "Pituba",
       "trecho": "T1",
-      "lat": -14.764,
-      "lon": -39.0581,
+      "lat": -13.00639,
+      "lon": -38.45519,
+      "caso_real": "O calçadão da Pituba afundou em 2018, 2020 e 2024 (jornal A Tarde).",
       "recuo": [
         0,
         0.8,
@@ -23,11 +24,11 @@
     },
     {
       "id": 2,
-      "nome": "Barracas da praia",
-      "praia": "São Miguel",
+      "nome": "Barracas do Jardim de Alah",
+      "praia": "Jardim de Alah",
       "trecho": "T1",
-      "lat": -14.7575,
-      "lon": -39.0604,
+      "lat": -12.99806,
+      "lon": -38.44394,
       "recuo": [
         0,
         0.2,
@@ -39,11 +40,11 @@
     },
     {
       "id": 3,
-      "nome": "Casas da frente de praia",
-      "praia": "São Domingos",
+      "nome": "Escadaria da praia",
+      "praia": "Pituba",
       "trecho": "T1",
-      "lat": -14.742,
-      "lon": -39.0636,
+      "lat": -13.00291,
+      "lon": -38.45036,
       "recuo": [
         0,
         0.4,
@@ -55,11 +56,11 @@
     },
     {
       "id": 4,
-      "nome": "Coqueiral",
-      "praia": "São Domingos",
+      "nome": "Jardim dos Namorados",
+      "praia": "Armação",
       "trecho": "T1",
-      "lat": -14.734,
-      "lon": -39.0643,
+      "lat": -12.99208,
+      "lon": -38.43819,
       "recuo": [
         0,
         0,
@@ -71,11 +72,11 @@
     },
     {
       "id": 5,
-      "nome": "Quiosque da Joia",
-      "praia": "Joia do Atlântico",
+      "nome": "Contenção de Amaralina",
+      "praia": "Amaralina",
       "trecho": "T2",
-      "lat": -14.645,
-      "lon": -39.0648,
+      "lat": -13.01392,
+      "lon": -38.47243,
       "recuo": [
         0,
         0.4,
@@ -87,11 +88,11 @@
     },
     {
       "id": 6,
-      "nome": "Ponta da Tulha",
-      "praia": "Ponta da Tulha",
-      "trecho": null,
-      "lat": -14.5945,
-      "lon": -39.0545,
+      "nome": "Contenção de Ondina",
+      "praia": "Ondina",
+      "trecho": "T3",
+      "lat": -13.01126,
+      "lon": -38.50801,
       "recuo": [
         0,
         0.2,
@@ -103,11 +104,11 @@
     },
     {
       "id": 7,
-      "nome": "Vila de Mamoã",
-      "praia": "Mamoã",
+      "nome": "Praia da Boca do Rio",
+      "praia": "Boca do Rio",
       "trecho": null,
-      "lat": -14.5775,
-      "lon": -39.0497,
+      "lat": -12.9806,
+      "lon": -38.42643,
       "recuo": [
         0,
         0,
@@ -119,11 +120,11 @@
     },
     {
       "id": 8,
-      "nome": "Ponta do Ramo",
-      "praia": "Ponta do Ramo",
+      "nome": "Praia de Itapuã",
+      "praia": "Itapuã",
       "trecho": null,
-      "lat": -14.529,
-      "lon": -39.0372,
+      "lat": -12.95282,
+      "lon": -38.36205,
       "recuo": [
         0,
         0.2,

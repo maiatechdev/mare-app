@@ -2,7 +2,10 @@
 import { ic } from '../lib/icones.js';
 import { cena } from '../lib/cena.js';
 import { FATORES, faixaNota, explicaFator, somaNota, esc } from '../lib/modelo.js';
-import { demo } from '../data/index.js';
+import { demo, redeSegura, pontos } from '../data/index.js';
+
+const PONTO = pontos.find((p) => p.id === demo.ponto);
+const coord = (n) => n.toFixed(4).replace('.', ',');
 
 let raiz, conversa, passosEl;
 let notaEl = null;
@@ -26,7 +29,7 @@ export function montarPescador(el, { aoIniciarDemo }) {
         <div class="celular" role="region" aria-label="Conversa com o agente M.A.R.E">
           <div class="celular-topo">
             <span class="avatar">${AVATAR}</span>
-            <div><b>Agente M.A.R.E</b><small>Colônia Z-34 · Ilhéus</small></div>
+            <div><b>Agente M.A.R.E</b><small>${esc(redeSegura.colonia)}</small></div>
           </div>
           <div class="conversa" id="conversa" aria-live="polite"></div>
           <div class="celular-base" aria-hidden="true">
@@ -57,10 +60,10 @@ export function conversaInicial() {
   marcarPasso(-1);
   dia('7 de dezembro');
   inicial = true;
-  agente(`Bom dia! Lembrete da M.A.R.E: maré grande na madrugada de 09/12, preamar às 05h40 (2,4 m). Se a água passar da rampa, mande um áudio, uma foto e a localização.`, '07:00');
+  agente(`Bom dia! Lembrete da M.A.R.E: maré grande na madrugada de 09/12, preamar às 05h40 (2,4 m). Se a água passar do calçadão, mande um áudio, uma foto e a localização.`, '07:00');
   dele('Valeu, vou ficar de olho', '07:12');
   dia('Hoje, 9 de dezembro');
-  por(`<button type="button" class="chip-relato" data-iniciar><span class="chip-ic">${ic.play}</span><span><b>Relato desta madrugada</b>Seu Jorge · Rampa do rancho · 05:52</span></button>`);
+  por(`<button type="button" class="chip-relato" data-iniciar><span class="chip-ic">${ic.play}</span><span><b>Relato desta madrugada</b>Seu Jorge · ${esc(PONTO.nome)} · 05:52</span></button>`);
   inicial = false;
 }
 
@@ -108,10 +111,10 @@ export function transcrever(msgEl) {
   rolar();
 }
 export function foto(h) {
-  return por(`<div class="msg dele"><div class="foto"><img src="/img/relato-praia-do-norte.jpg" width="880" height="660" alt="Foto enviada: beira da praia com coqueiros arrancados pelo mar e restos de vegetação na areia" decoding="async"></div>${hora(h)}</div>`);
+  return por(`<div class="msg dele"><div class="foto"><img src="/img/relato-pituba.jpg" width="520" height="390" alt="Foto enviada: mar agitado avançando sobre a areia da Praia da Pituba, com a contenção de pedras ao fundo" decoding="async"></div>${hora(h)}</div>`);
 }
 export function localizacao(h) {
-  return por(`<div class="msg dele"><div class="local">${ic.pino}<div><b>Localização</b><small>São Miguel, Ilhéus · -14,7640, -39,0581</small></div></div>${hora(h)}</div>`);
+  return por(`<div class="msg dele"><div class="local">${ic.pino}<div><b>Localização</b><small>${esc(PONTO.praia)}, Salvador · ${coord(PONTO.lat)}, ${coord(PONTO.lon)}</small></div></div>${hora(h)}</div>`);
 }
 export function digitando() { return por('<div class="digitando" aria-label="Agente digitando"><i></i><i></i><i></i></div>'); }
 export function alertaMsg(texto, h) {

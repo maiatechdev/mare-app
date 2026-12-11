@@ -7,7 +7,7 @@
       "mare": "m0",
       "data": "2026-06-15",
       "hora": "05:45",
-      "texto": "Areia firme na rampa, nada fora do normal.",
+      "texto": "Areia firme na frente do calçadão, nada fora do normal.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -33,7 +33,7 @@
       "mare": "m1",
       "data": "2026-07-14",
       "hora": "06:10",
-      "texto": "Já aparece um pequeno degrau de areia perto da rampa.",
+      "texto": "Já aparece um degrau de areia perto do calçadão.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -58,7 +58,7 @@
       "mare": "m2",
       "data": "2026-08-12",
       "hora": "04:55",
-      "texto": "O degrau de areia chegou na rampa do rancho.",
+      "texto": "O degrau de areia chegou na base do calçadão.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -84,7 +84,7 @@
       "mare": "m3",
       "data": "2026-09-11",
       "hora": "06:30",
-      "texto": "A maré passou por baixo da rampa e levou parte do aterro.",
+      "texto": "A maré passou por baixo do calçadão e levou parte do aterro.",
       "gravidade": 1,
       "midia": [
         "audio",
@@ -109,7 +109,7 @@
       "mare": "m4",
       "data": "2026-10-10",
       "hora": "05:05",
-      "texto": "A água bateu no rancho. A rampa já não dá para usar.",
+      "texto": "A água bateu no calçadão. Um pedaço da calçada cedeu.",
       "gravidade": 2,
       "midia": [
         "audio",
@@ -135,7 +135,7 @@
       "mare": "m5",
       "data": "2026-11-09",
       "hora": "05:20",
-      "texto": "A cerca do rancho caiu na maré da noite.",
+      "texto": "A grade do calçadão caiu na maré da noite.",
       "gravidade": 2,
       "midia": [
         "audio",
@@ -186,7 +186,7 @@
       "mare": "m1",
       "data": "2026-07-14",
       "hora": "04:55",
-      "texto": "Praia igual, só um pouco de areia levada na ponta.",
+      "texto": "Praia igual, só um pouco de areia levada perto das pedras.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -313,7 +313,7 @@
       "mare": "m0",
       "data": "2026-06-15",
       "hora": "04:55",
-      "texto": "Calçada da frente intacta.",
+      "texto": "Escadaria da praia intacta.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -339,7 +339,7 @@
       "mare": "m1",
       "data": "2026-07-14",
       "hora": "06:30",
-      "texto": "Pequena erosão no canto do muro.",
+      "texto": "Pequena erosão na base da escadaria.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -364,7 +364,7 @@
       "mare": "m2",
       "data": "2026-08-12",
       "hora": "05:05",
-      "texto": "O muro da primeira casa ficou com a base exposta.",
+      "texto": "O último degrau ficou com a base exposta.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -390,7 +390,7 @@
       "mare": "m3",
       "data": "2026-09-11",
       "hora": "05:20",
-      "texto": "A água entrou até o muro na maré grande.",
+      "texto": "A água chegou no meio da escadaria na maré grande.",
       "gravidade": 1,
       "midia": [
         "audio",
@@ -415,7 +415,7 @@
       "mare": "m4",
       "data": "2026-10-10",
       "hora": "05:45",
-      "texto": "Parte do muro caiu. Moradores puseram sacos de areia.",
+      "texto": "Parte da escadaria caiu. Moradores puseram sacos de areia.",
       "gravidade": 1,
       "midia": [
         "audio",
@@ -441,7 +441,7 @@
       "mare": "m5",
       "data": "2026-11-09",
       "hora": "06:10",
-      "texto": "Os sacos de areia não seguraram. A água chegou no quintal.",
+      "texto": "Os sacos de areia não seguraram. A água chegou na calçada.",
       "gravidade": 2,
       "midia": [
         "audio",
@@ -619,7 +619,7 @@
       "mare": "m0",
       "data": "2026-06-15",
       "hora": "05:05",
-      "texto": "Tudo normal na frente do quiosque.",
+      "texto": "Tudo normal na contenção de pedra.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -645,7 +645,7 @@
       "mare": "m1",
       "data": "2026-07-14",
       "hora": "05:20",
-      "texto": "A maré grande chegou mais perto do quiosque.",
+      "texto": "A maré grande chegou mais perto do muro de contenção.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -670,7 +670,7 @@
       "mare": "m2",
       "data": "2026-08-12",
       "hora": "05:45",
-      "texto": "Degrau de areia de meio metro na frente da praia.",
+      "texto": "A areia baixou meio metro na frente da contenção.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -696,7 +696,7 @@
       "mare": "m3",
       "data": "2026-09-11",
       "hora": "06:10",
-      "texto": "A água chegou na cerca do quiosque.",
+      "texto": "A água chegou no topo da contenção.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -721,7 +721,7 @@
       "mare": "m4",
       "data": "2026-10-10",
       "hora": "04:55",
-      "texto": "Parte do deque do quiosque caiu na maré grande.",
+      "texto": "Parte do muro de contenção rompeu na maré grande.",
       "gravidade": 1,
       "midia": [
         "audio",
@@ -747,7 +747,7 @@
       "mare": "m5",
       "data": "2026-11-09",
       "hora": "06:30",
-      "texto": "O deque que sobrou ficou pendurado.",
+      "texto": "O trecho rompido da contenção aumentou.",
       "gravidade": 1,
       "midia": [
         "audio",
@@ -772,7 +772,7 @@
       "mare": "m0",
       "data": "2026-06-15",
       "hora": "05:20",
-      "texto": "Ponta estável, pedras cobertas de areia.",
+      "texto": "Contenção estável, pedras cobertas de areia.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -798,7 +798,7 @@
       "mare": "m1",
       "data": "2026-07-14",
       "hora": "05:45",
-      "texto": "A areia baixou e as pedras apareceram mais.",
+      "texto": "A areia baixou e as pedras da contenção apareceram mais.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -823,7 +823,7 @@
       "mare": "m2",
       "data": "2026-08-12",
       "hora": "06:10",
-      "texto": "Pequeno barranco formado na ponta.",
+      "texto": "Uma pedra da contenção saiu do lugar.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -849,7 +849,7 @@
       "mare": "m3",
       "data": "2026-09-11",
       "hora": "04:55",
-      "texto": "O barranco avançou alguns passos para dentro.",
+      "texto": "A contenção abriu uma fresta perto da escada.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -874,7 +874,7 @@
       "mare": "m4",
       "data": "2026-10-10",
       "hora": "06:30",
-      "texto": "A trilha de acesso à ponta ficou cortada pelo barranco.",
+      "texto": "A fresta da contenção virou um buraco na maré grande.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -900,7 +900,7 @@
       "mare": "m5",
       "data": "2026-11-09",
       "hora": "05:05",
-      "texto": "O barranco continua avançando sobre a trilha.",
+      "texto": "A contenção continua cedendo perto da escada.",
       "gravidade": 1,
       "midia": [
         "audio",
@@ -1129,7 +1129,7 @@
       "mare": "m2",
       "data": "2026-08-12",
       "hora": "06:30",
-      "texto": "Pequeno barranco perto da trilha.",
+      "texto": "Pequeno degrau de areia perto das barracas.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -1155,7 +1155,7 @@
       "mare": "m3",
       "data": "2026-09-11",
       "hora": "05:05",
-      "texto": "O barranco cresceu alguns passos.",
+      "texto": "O degrau de areia cresceu alguns passos.",
       "gravidade": 0,
       "midia": [
         "audio",
@@ -1180,7 +1180,7 @@
       "mare": "m4",
       "data": "2026-10-10",
       "hora": "05:20",
-      "texto": "O barranco cresceu de novo.",
+      "texto": "O degrau de areia cresceu de novo.",
       "gravidade": 0,
       "midia": [
         "audio",

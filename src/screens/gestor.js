@@ -1,5 +1,6 @@
 // Tela 3: painel do gestor público (prefeituras, Estado e Defesa Civil).
 import { store } from '../lib/store.js';
+import { territorios } from '../data/index.js';
 import { MARES, PROXIMA, NOMES_STATUS, statusPonto, recuoAtual, metros, dataCurta, dataLonga, faixaNota, esc } from '../lib/modelo.js';
 import { graficoRecuo, pranchaReal } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
@@ -173,7 +174,7 @@ function detalhe() {
   el.innerHTML = `
     <div class="det-cab">
       <div><h2>${esc(p.nome)}</h2>
-        <p class="praia">${esc(p.praia)} · ${p.trecho ? `Trecho ${p.trecho.replace('T', 'Norte ')}` : 'fora dos trechos contratados'}</p>
+        <p class="praia">${esc(p.praia)} · ${p.trecho ? esc(territorios.territorios.find((t) => t.id === p.trecho).nome) : 'fora dos trechos contratados'}</p>
         <p class="det-recuo"><span class="selo ${st}">${NOMES_STATUS[st]}</span><b>${metros(recuoAtual(p))}</b><span>de recuo desde 15/06</span></p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="bt sec" type="button" data-acao="mapa">${ic.mapa} Ver no mapa</button>
@@ -181,6 +182,7 @@ function detalhe() {
       </div>
     </div>
     ${previsao(p)}
+    ${p.caso_real ? `<p class="caso-real"><span>Histórico do local</span>${esc(p.caso_real)}</p>` : ''}
     <h3 class="titulo-bloco">Recuo acumulado por maré grande</h3>
     <div class="grafico">${graficoRecuo(p)}</div>
     <h3 class="titulo-bloco" style="margin-top:16px">Ponto fixo, maré a maré</h3>

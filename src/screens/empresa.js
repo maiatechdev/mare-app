@@ -63,7 +63,7 @@ function render(motivo) {
               <div>
                 <p class="indicador-num">${atual}<small>/100</small></p>
                 <p class="indicador-faixa"><span class="selo ${atual >= 75 ? 'est' : atual >= 50 ? 'aten' : 'crit'}">${atual >= 75 ? 'Estável' : atual >= 50 ? 'Em atenção' : 'Crítico'}</span></p>
-                ${mudou ? `<p class="delta${animarDelta ? ' nova' : ''}"><b>−${anterior - atual}</b> após o relato validado de 09/12 na Rampa do rancho</p>` : `<p class="atualizado">Atualizado na maré de ${dataCurta(MARES[serie.length - 1].data)}</p>`}
+                ${mudou ? `<p class="delta${animarDelta ? ' nova' : ''}"><b>−${anterior - atual}</b> após o relato validado de 09/12 no Calçadão da Pituba</p>` : `<p class="atualizado">Atualizado na maré de ${dataCurta(MARES[serie.length - 1].data)}</p>`}
               </div>
             </div>
           </div>
@@ -116,9 +116,10 @@ function render(motivo) {
         </div>
         <section class="bloco largo" aria-labelledby="eProx">
           <h2 class="titulo-bloco" id="eProx">Próximos territórios</h2>
+          <p class="sub-tela" style="font-size:13.5px;margin-bottom:6px">A expansão começa pela orla de Salvador, segue para Ilhéus e depois para o resto da costa baiana.</p>
           <ul class="proximos">
-            ${territorios.territorios.filter((t) => t.status !== 'contratado').map((t) => `<li><span><b>${esc(t.nome)}</b> · ${esc(t.descricao)}, Ilhéus</span><span>${String(t.extensao_km).replace('.', ',')} km · disponível</span></li>`).join('')}
-            ${territorios.proximos.locais.map((l) => `<li><span><b>${esc(l.nome)}</b>, Salvador</span><span>proposta de expansão</span></li>`).join('')}
+            ${territorios.territorios.filter((t) => t.status !== 'contratado').map((t) => `<li><span><b>${esc(t.nome)}</b> · ${esc(t.descricao)}, Salvador</span><span>${String(t.extensao_km).replace('.', ',')} km · disponível</span></li>`).join('')}
+            ${territorios.proximos.locais.map((l) => `<li><span><b>${esc(l.nome)}</b>, ${esc(l.detalhe)}</span><span>${esc(l.etapa)}</span></li>`).join('')}
           </ul>
         </section>
       </div>

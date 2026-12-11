@@ -45,7 +45,7 @@ export function leitura(p) {
       ...base,
       prazo: `Pode chegar a ${metros(est)} de recuo na maré grande de 24/12`,
       prazoCurto: `~${metros(est)} em 24/12`,
-      acao: 'Não construir na faixa, tirar canoas e barracas da beira e manter a Defesa Civil avisada.',
+      acao: 'Não construir na faixa, tirar barcos e barracas da beira e manter a Defesa Civil avisada.',
     };
   }
   const alvo = st === 'aten' ? limiares.critico : limiares.atencao;

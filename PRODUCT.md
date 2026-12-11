@@ -12,7 +12,7 @@ Vite com JavaScript puro (módulos ES), Leaflet com tiles do OpenStreetMap, publ
 ## Users
 
 - **Banca do Demoday Salvador LAB 2026 (15/12/2026):** abre o protótipo no próprio celular pelo QR code no fim do deck, sozinha, sem ajuda da equipe, e precisa entender a solução inteira em cerca de 30 a 45 segundos. É o público que decide agora.
-- **Pescadores e marisqueiras** (piloto: Colônia de Pescadores Z-34, zona norte de Ilhéus): relatam pelo WhatsApp com áudio, foto e localização. Quem vê a erosão primeiro.
+- **Pescadores e marisqueiras** (piloto: colônia de pescadores da orla de Salvador, nome a confirmar): relatam pelo WhatsApp com áudio, foto e localização. Quem vê a erosão primeiro.
 - **Gestores públicos:** prefeituras, Estado e Defesa Civil. Usam os dados para decidir onde não construir, onde agir primeiro e quando alertar antes da maré grande.
 - **Empresas com condicionantes ambientais:** quem paga. Assinam por território monitorado e precisam de um indicador contínuo e auditável para licenciamento e ESG.
 
@@ -27,7 +27,7 @@ O saber de quem está na beira todo dia vira dado validado e auditável. Não é
 ## Operating Context
 
 - Fluxo em 5 passos: Relato, Confirmação, Validação, Registro, Alerta.
-- Piloto: Ilhéus, zona norte (São Miguel e São Domingos), com a Colônia Z-34.
+- Piloto: orla atlântica de Salvador (Barra a Itapuã), com o Trecho Pituba como território da demo. O piloto passou a ser em Salvador depois da mentoria (11/12/2026).
 - Receita: assinatura por território monitorado, R$ 7.500/mês por trecho de 5 km.
 - Rede Segura: parte do valor volta às colônias como apoio quando o mar leva rancho, rampa ou barraca. A M.A.R.E só faz a ponte.
 - Demo: celular da banca, 4G de evento, sem ninguém da equipe ao lado.
@@ -42,8 +42,8 @@ O saber de quem está na beira todo dia vira dado validado e auditável. Não é
 - Textos em português, sem travessões.
 - Mobile first: 375 px é o alvo principal; desktop deve funcionar.
 - Deve funcionar com a internet do evento falhando (tiles em cache, mapa de reserva).
-- Coordenadas reais verificadas no OpenStreetMap em 09/12/2026.
-- Salvador (Pituba, Ribeira, Barra) só como proposta, sem relatos e sem sugerir parceria.
+- Coordenadas reais verificadas no OpenStreetMap em 11/12/2026.
+- Ilhéus e o resto da costa baiana só como próximos territórios, sem relatos e sem sugerir parceria. A medição da Defesa Civil na Barra aparece como ação dela, sem sugerir parceria.
 
 ## Brand Commitments
 
@@ -54,7 +54,8 @@ O saber de quem está na beira todo dia vira dado validado e auditável. Não é
 ## Evidence on Hand
 
 - Protótipo v1 do Arthur (`index.html` na branch `main`): mapa ilustrado em SVG, painel do gestor, textos de relatos de exemplo.
-- Coordenadas OSM das localidades: São Miguel (-14.762, -39.059), São Domingos (-14.740, -39.064), Joia do Atlântico (-14.645), Barramares (-14.619), Ponta da Tulha (-14.594), Mamoã (-14.577), Ponta do Ramo (-14.528).
+- Coordenadas OSM da orla (praias): Farol da Barra (-13.010, -38.533), Ondina (-13.011, -38.510), Rio Vermelho (-13.010, -38.490), Amaralina (-13.015, -38.475), Pituba (-13.011, -38.464 a Jardim de Alah -12.998, -38.443), Boca do Rio (-12.982, -38.428), Itapuã (-12.954, -38.363).
+- Caso real: o calçadão da Pituba afundou em 2018, 2020 e 2024 (A Tarde).
 - Não existem: relatos reais, clientes, contratos, depoimentos, métricas de uso. Nada disso pode ser inventado como real.
 
 ## Product Principles

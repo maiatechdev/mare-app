@@ -152,7 +152,8 @@ export function pranchaReal(p, recuo) {
 export function recorteTrecho(t, pontos, statusDePonto) {
   const z = 13, w = 360, h = 300;
   const lats = t.linha.map((c) => c[0]), lons = t.linha.map((c) => c[1]);
-  const [cx, cy] = pixel((Math.min(...lats) + Math.max(...lats)) / 2, (Math.min(...lons) + Math.max(...lons)) / 2 - 0.006, z);
+  // Desloca o centro para a terra (noroeste na orla de Salvador), deixando o mar embaixo.
+  const [cx, cy] = pixel((Math.min(...lats) + Math.max(...lats)) / 2 + 0.004, (Math.min(...lons) + Math.max(...lons)) / 2 - 0.002, z);
   return recorte({
     cx, cy, z, w, h,
     rotulo: `${t.nome} sobre imagem de satélite, com ${pontos.length} pontos fixos`,
