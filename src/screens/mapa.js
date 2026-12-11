@@ -146,6 +146,10 @@ function iniciar() {
     keyboard: false,
   }).bindTooltip(m.texto).addTo(mapa));
 
+  // Longe da orla (próximos territórios) o rótulo da Barra só atrapalha.
+  const zoomRotulos = () => mapa.getContainer().classList.toggle('zoom-longe', mapa.getZoom() < 11);
+  mapa.on('zoomend', zoomRotulos); zoomRotulos();
+
   camadaPontos = L.layerGroup().addTo(mapa);
   const wrap = raiz.querySelector('.mapa-wrap');
   mapa.on('popupopen', () => wrap.classList.add('com-popup'));
@@ -158,11 +162,13 @@ function iniciar() {
 // vai do Rio Vermelho à Boca do Rio, com a Pituba no centro; o resto se vê arrastando.
 const LIMITES = [[-13.020, -38.545], [-12.950, -38.358]];
 const LIMITES_CELULAR = [[-13.016, -38.479], [-12.978, -38.421]];
+// Mapa de largura média (tablet, notebook pequeno): da Barra à Boca do Rio.
+const LIMITES_MEDIO = [[-13.020, -38.540], [-12.976, -38.420]];
 function enquadrar() {
-  const estreito = mapa.getSize().x < 600;
-  mapa.fitBounds(estreito ? LIMITES_CELULAR : LIMITES, estreito
-    ? { paddingTopLeft: [16, 120], paddingBottomRight: [16, 20] }
-    : { paddingTopLeft: [40, 110], paddingBottomRight: [40, 30] });
+  const larg = mapa.getSize().x;
+  if (larg < 600) mapa.fitBounds(LIMITES_CELULAR, { paddingTopLeft: [16, 120], paddingBottomRight: [16, 20] });
+  else if (larg < 800) mapa.fitBounds(LIMITES_MEDIO, { paddingTopLeft: [30, 120], paddingBottomRight: [30, 30] });
+  else mapa.fitBounds(LIMITES, { paddingTopLeft: [40, 110], paddingBottomRight: [40, 30] });
 }
 
 function avisarOffline(sim) {
@@ -225,14 +231,21 @@ function mostrarProximos(ativo) {
   if (!mapa) return;
   if (!camadaProximos) {
     const px = territorios.proximos;
-    camadaProximos = L.layerGroup(px.locais.filter((l) => l.lat).map((l) => L.marker([l.lat, l.lon], {
-      icon: L.divIcon({ className: '', html: `<span class="rotulo-proposta">${l.nome} · proposta</span>`, iconSize: null, iconAnchor: [10, 10] }),
-      keyboard: false,
-    }).bindTooltip(px._aviso)));
+    camadaProximos = L.layerGroup([
+      L.marker([-12.985, -38.44], {
+        icon: L.divIcon({ className: '', html: '<span class="rotulo-piloto">Salvador · piloto</span>', iconSize: null, iconAnchor: [0, 0] }),
+        keyboard: false, interactive: false,
+      }),
+      ...px.locais.filter((l) => l.lat).map((l) => L.marker([l.lat, l.lon], {
+        icon: L.divIcon({ className: '', html: `<span class="rotulo-proposta">${l.nome} · proposta</span>`, iconSize: null, iconAnchor: [10, 10] }),
+        keyboard: false,
+      }).bindTooltip(px._aviso)),
+    ]);
   }
   if (ativo) {
     camadaProximos.addTo(mapa);
-    mapa.flyToBounds([[-14.80, -39.10], [-12.94, -38.35]], { padding: [30, 30], duration: 1.2 });
+    const estreito = mapa.getSize().x < 600;
+    mapa.flyToBounds([[-14.80, -39.10], [-12.94, -38.35]], { paddingTopLeft: [estreito ? 20 : 30, estreito ? 150 : 130], paddingBottomRight: [estreito ? 70 : 80, 40], duration: 1.2 });
   } else {
     mapa.removeLayer(camadaProximos);
     enquadrar();

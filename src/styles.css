@@ -415,6 +415,8 @@ body.com-demo .mapa-wrap { height: calc(100dvh - var(--topo-h) - var(--abas-h) -
 .pulso { position: absolute; left: 0; bottom: -4px; width: 26px; height: 10px; margin-left: -8px; border-radius: 50%; border: 2px solid var(--bandeira-crit); animation: pulso 1.6s ease-out infinite; }
 @keyframes pulso { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
 .rotulo-proposta { background: var(--papel); border: 2px dashed var(--tinta); border-radius: var(--raio); padding: 3px 7px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.rotulo-piloto { display: inline-block; transform: translate(12px, -50%); background: var(--placa); color: #fff; border: 2px solid var(--tinta); border-radius: var(--raio); padding: 3px 8px; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: var(--sombra); }
+.zoom-longe .rotulo-medicao { display: none; }
 .rotulo-medicao { transform: translate(-14px, 12px); display: inline-flex; align-items: center; gap: 6px; background: var(--papel); border: 2px solid #5B6670; border-radius: var(--raio); padding: 3px 8px 3px 6px; font-size: 12px; font-weight: 700; color: #3A444C; white-space: nowrap; box-shadow: var(--sombra); }
 .rotulo-medicao::before, .leg-medicao { content: ''; width: 10px; height: 10px; border-radius: 2px; background: #5B6670; transform: rotate(45deg); flex: none; }
 .leg-medicao { display: inline-block; justify-self: center; }
