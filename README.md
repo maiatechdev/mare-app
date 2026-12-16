@@ -43,7 +43,8 @@ O projeto já tem `vercel.json` (Vite, saída em `dist/`).
 
 - O service worker (vite-plugin-pwa) guarda o app inteiro: JS, CSS, fontes e dados. Depois da primeira visita, o app abre mesmo sem rede.
 - Os tiles do OpenStreetMap que o celular já viu ficam em cache por 14 dias. Abra o mapa e passe pelo Trecho Pituba antes do pitch.
-- Se os tiles não carregarem, o mapa mostra sozinho a **costa de reserva**: mar, linha de costa e rodovias extraídos do OSM e empacotados no app (`src/data/costa-osm.geojson`, cerca de 13 KB). O botão "Mapa de reserva" liga isso na mão.
+- O botão **Satélite** troca as ruas pelas imagens de satélite da Esri (com os nomes dos lugares por cima). Essas imagens também ficam em cache por 30 dias depois de vistas.
+- Se os tiles não carregarem, o mapa mostra sozinho a **costa de reserva**: mar, linha de costa e rodovias extraídos do OSM e empacotados no app (`src/data/costa-osm.geojson`, cerca de 13 KB).
 - Último recurso: o mapa ilustrado do v1 em `/ilustrado/`.
 
 ## Esquema de dados

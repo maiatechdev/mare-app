@@ -192,7 +192,7 @@ Paleta de praia sinalizada: um azul de placa, areia e papel quentes, um céu e u
 - **Céu Alto** (ceu-1) e **Céu de Areia** (ceu-2): o degradê vertical do céu da cena, que se dissolve na areia.
 - **Sol** (sol): o disco do sol na cena, com halo. É um amarelo pálido e quente, separado da bandeira amarela.
 - **Mar 1, 2, 3** (mar-1, mar-2, mar-3): as três faixas de onda da cena, do raso ao fundo; mar-1 também tinge o ícone de onda no chip de maré.
-- **Mar** (mar): a água nos mapas (Leaflet, mapa de reserva, mapa do contrato) e o lavado azul no topo do cartão da nota.
+- **Mar** (mar): a água nos mapas (costa salva no app, mapa do contrato) e o lavado azul no topo do cartão da nota.
 
 ### Neutral
 - **Tinta** (tinta): texto, contornos de 2 e 3 px, botão primário, cabeçalho do celular.
@@ -241,7 +241,7 @@ Coluna única no celular, com margem lateral de 14px e conteúdo limitado a 1180
 
 A 720px o contrato vira duas colunas (1.2fr e 1fr) e a folha Sobre deixa de encostar no pé da tela. Abaixo de 720px o histórico do gestor deixa de ser tabela e vira cartões empilhados (data e nota na primeira linha, relato inteiro, medidas com rótulo), mostrando os 4 mais recentes e um botão "Ver histórico completo". A 960px as abas sobem para baixo da placa como faixa horizontal de 52px, o chip de maré aparece na barra, o pescador vira grade de celular (360 a 430px) mais coluna lateral fixa, o gestor vira 380px de lista mais detalhe e a empresa vira duas colunas. Abaixo de 380px o subtítulo da barra some e os filtros quebram em 2 colunas.
 
-O mapa não tem cena: ocupa a largura toda, com altura calculada a partir da viewport e uma borda de 3px em tinta no pé; a placa do título fica sobreposta no canto superior esquerdo, alinhada à coluna de 1180px, com uma etiqueta de lugar logo abaixo. Os tiles são dessaturados (`saturate(.62) brightness(1.03)`) para que as bandeiras e a linha do contrato liderem.
+O mapa não tem cena: ocupa a largura toda, com altura calculada a partir da viewport e uma borda de 3px em tinta no pé; a placa do título fica sobreposta no canto superior esquerdo, alinhada à coluna de 1180px, com uma etiqueta de lugar logo abaixo. Os tiles de ruas são dessaturados (`saturate(.62) brightness(1.03)`) para que as bandeiras e a linha do contrato liderem; o botão Satélite troca para as imagens da Esri, sem filtro.
 
 ## Elevation & Depth
 
