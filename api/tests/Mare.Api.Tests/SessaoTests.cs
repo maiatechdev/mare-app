@@ -212,3 +212,16 @@ public class LimiteDeTentativasTests(FabricaLimiteBaixo fabrica)
         Assert.Null(Cookies.Linha(bloqueada, "mare.sessao"));
     }
 }
+
+[Collection(ColecaoLimite.Nome)]
+public class LimiteDaDemonstracaoTests(FabricaLimiteBaixo fabrica)
+{
+    [Fact]
+    public async Task Entrada_da_demonstracao_tem_limite_proprio_mais_folgado_que_o_login()
+    {
+        // Uma plateia inteira pode sair pelo mesmo IP: a demo não esbarra no limite do login.
+        using var cliente = fabrica.NovoCliente();
+        for (var i = 0; i < FabricaLimiteBaixo.Limite + 2; i++)
+            Estado.Esperado(HttpStatusCode.OK, await cliente.EntrarNaDemonstracaoAsync(i % 2 == 0 ? "gestor" : "empresa"));
+    }
+}

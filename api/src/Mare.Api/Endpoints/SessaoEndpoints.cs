@@ -68,7 +68,7 @@ public static class SessaoEndpoints
 
             await EntrarAsync(usuario, demonstracao: true, entrada, contexto);
             return Results.Ok(await DadosAsync(db, usuario.Id, demonstracao: true, ct));
-        }).AllowAnonymous().RequireRateLimiting(LimiteDeTentativas.PoliticaLogin);
+        }).AllowAnonymous().RequireRateLimiting(LimiteDeTentativas.PoliticaDemonstracao);
 
         app.MapGet("/api/sessao", async (ClaimsPrincipal principal, MareDbContext db, CancellationToken ct) =>
         {
