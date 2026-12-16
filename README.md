@@ -62,7 +62,7 @@ Banco no Supabase, API na Render (Docker) e front na Vercel. A Vercel encaminha 
 
 **Supabase.** Crie o projeto e copie a string de conexão do **pooler em modo sessão (porta 5432)**; não use a porta 6543 (modo transação), que quebra as migrations. Acrescente `SSL Mode=Require`. As tabelas têm RLS ligado sem políticas, então a API pública do Supabase não lê nada delas.
 
-**Render.** Web Service a partir do repositório, ambiente Docker, `Dockerfile Path` = `api/Dockerfile`, `Docker Build Context` = `.` (raiz), health check em `/saude`. Variáveis de ambiente, digitadas no painel:
+**Render.** Pelo Blueprint (`render.yaml`): New, Blueprint, escolha este repositório. O arquivo já define o serviço `mare-api` (Docker, `api/Dockerfile`, contexto na raiz, health check em `/saude`, região Virginia, a mais perto do Supabase de São Paulo) e os valores fixos. Só duas variáveis são digitadas no painel: `ConnectionStrings__Mare` e `Banco__SenhaDemonstracao`. Todas as variáveis:
 
 | Variável | Valor |
 |---|---|
@@ -70,10 +70,12 @@ Banco no Supabase, API na Render (Docker) e front na Vercel. A Vercel encaminha 
 | `Banco__SeedDemonstracao` | `true` (carrega os dados de exemplo uma vez e cria as contas) |
 | `Banco__SenhaDemonstracao` | senha das contas, 8 ou mais caracteres |
 | `Proxy__Saltos` | `2` (Vercel e Render) |
+| `Login__TentativasPorMinuto` | `20` (na apresentação a mesma pessoa troca de conta várias vezes) |
+| `PORT` | `8080` |
 
 A imagem roda com `ASPNETCORE_ENVIRONMENT=Demonstracao`. A entrada automática da demonstração fica desligada. No plano gratuito a API dorme depois de 15 minutos sem uso e leva cerca de 1 minuto para acordar: abra o site alguns minutos antes de apresentar.
 
-**Vercel.** Importe o repositório; o `vercel.json` já define o build e o rewrite. Se o serviço da Render tiver outro endereço, troque `mare-api.onrender.com` no `vercel.json`. Gere o QR code da URL de produção, não da URL de preview.
+**Vercel.** Importe o repositório; o `vercel.json` já define o build e o rewrite. A Render costuma acrescentar um sufixo ao endereço (por exemplo `mare-api-xxxx.onrender.com`): troque `mare-api.onrender.com` no `vercel.json` pelo endereço real. Gere o QR code da URL de produção, não da URL de preview.
 
 **URL reserva (plano B).** Um segundo projeto na Vercel com o mesmo repositório e `Build Command` = `npm run build:simulada` publica o app sem depender da API. Deixe esse link no último slide.
 

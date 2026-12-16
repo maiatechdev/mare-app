@@ -1,0 +1,37 @@
+# API da M.A.R.E na Render (Blueprint), ambiente de demonstração.
+# Os valores com `sync: false` são digitados no painel da Render, nunca aqui.
+services:
+  - type: web
+    name: mare-api
+    runtime: docker
+    plan: free
+    region: virginia # a região da Render mais perto do Supabase (São Paulo)
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./api/Dockerfile
+    # Contexto na raiz: a API embute os JSON de src/data (seed da demonstração).
+    dockerContext: .
+    buildFilter:
+      paths:
+        - api/src/**
+        - api/Dockerfile
+        - api/Directory.Build.props
+        - src/data/**
+    healthCheckPath: /saude
+    envVars:
+      - key: PORT
+        value: "8080"
+      # Migrations e seed na subida (só nos ambientes Development e Demonstracao).
+      - key: Banco__SeedDemonstracao
+        value: "true"
+      # Navegador → Vercel → borda da Render → API: dois proxies.
+      - key: Proxy__Saltos
+        value: "2"
+      # Na apresentação, a mesma pessoa entra e sai das contas várias vezes em poucos minutos.
+      - key: Login__TentativasPorMinuto
+        value: "20"
+      # Pooler do Supabase em modo sessão (porta 5432), com SSL Mode=Require.
+      - key: ConnectionStrings__Mare
+        sync: false
+      - key: Banco__SenhaDemonstracao
+        sync: false

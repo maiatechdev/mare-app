@@ -47,6 +47,7 @@ Objetivo: a M.A.R.E passa a ter backend em **C# e ASP.NET Core (.NET 10)**, com 
 | Log de comandos SQL do EF Core em `Warning` no `appsettings.json` | Em produção cada consulta virava uma linha de log; os logs não registram senha nem cookie (conferido no container) | 16/12/2026 |
 | Front na Vercel com `nosniff`, `frame-ancestors 'none'` e `Referrer-Policy`; sem CSP completa | Uma CSP completa precisaria liberar os tiles, a Esri, o script e o estilo da abertura; fica para depois da entrega | 16/12/2026 |
 | CI com três jobs: testes da API, os dois builds do front (com a checagem de que o build com API não leva os JSON do plano B) e a imagem Docker | Pega quebra no Dockerfile antes da Render | 16/12/2026 |
+| Deploy da API pelo Blueprint `render.yaml`, como no Rotta: região Virginia, `PORT=8080`, `Login__TentativasPorMinuto=20`, e só a string de conexão e a senha das contas digitadas no painel | Mesmo caminho já usado e testado em outro projeto do dono; os segredos nunca entram no repositório | 16/12/2026 |
 
 ## Estrutura
 
