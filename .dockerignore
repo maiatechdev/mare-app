@@ -1,0 +1,14 @@
+# O build da API (api/Dockerfile) só precisa de api/ e src/data/.
+.git
+.vercel
+node_modules
+dist
+public
+.env
+.env.*
+api/**/bin
+api/**/obj
+api/**/TestResults
+api/tests
+**/*.user
+.vs
