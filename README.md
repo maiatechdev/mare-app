@@ -75,7 +75,7 @@ Banco no Supabase, API na Render (Docker) e front na Vercel. A Vercel encaminha 
 
 A imagem roda com `ASPNETCORE_ENVIRONMENT=Demonstracao`. A entrada automática da demonstração fica desligada. No plano gratuito a API dorme depois de 15 minutos sem uso e leva cerca de 1 minuto para acordar: abra o site alguns minutos antes de apresentar.
 
-**Vercel.** Importe o repositório; o `vercel.json` já define o build e o rewrite. A Render costuma acrescentar um sufixo ao endereço (por exemplo `mare-api-xxxx.onrender.com`): troque `mare-api.onrender.com` no `vercel.json` pelo endereço real. Gere o QR code da URL de produção, não da URL de preview.
+**Vercel.** Importe o repositório; o `vercel.json` já define o build e o rewrite. A API publicada fica em `https://mare-api-01q8.onrender.com`; se o serviço for recriado com outro endereço, troque no `vercel.json`. Gere o QR code da URL de produção, não da URL de preview.
 
 **URL reserva (plano B).** Um segundo projeto na Vercel com o mesmo repositório e `Build Command` = `npm run build:simulada` publica o app sem depender da API. Deixe esse link no último slide.
 

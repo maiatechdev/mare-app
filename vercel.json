@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:caminho*", "destination": "https://mare-api.onrender.com/api/:caminho*" }
+    { "source": "/api/:caminho*", "destination": "https://mare-api-01q8.onrender.com/api/:caminho*" }
   ],
   "headers": [
     { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
