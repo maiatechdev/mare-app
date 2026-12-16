@@ -37,6 +37,8 @@ Objetivo: a M.A.R.E passa a ter backend em **C# e ASP.NET Core (.NET 10)**, com 
 | A entrada da demo tem limite próprio (`Demonstracao:EntradasPorMinuto`, padrão 120 por IP) | Os celulares da banca costumam sair pelo mesmo IP; o limite de 5 do login barraria a demo | 16/12/2026 |
 | O botão "acionar equipe" do alerta do gestor continua só no navegador | Faz parte da encenação da demo; `POST /api/gestor/avisos` fica pronto para o uso real | 16/12/2026 |
 | Em desenvolvimento, o Vite encaminha `/api` para a API em HTTPS (`https://localhost:7280`) | Os cookies da sessão e do antiforgery são `Secure`; pelo celular na rede local (`--host`, HTTP) o login não funciona, use o plano B ou o deploy | 16/12/2026 |
+| Tela Entrar como cartão centrado sobre uma cena de praia de tela cheia (céu, sol, mar e areia), com a placa azul no topo do cartão | Pedido do dono: login centralizado e com fundo do site; usa os tokens e a chapa da placa do DESIGN.md | 16/12/2026 |
+| Nomes das contas e organizações de exemplo sem "(demonstração)" e sem prefixo na faixa da sessão; o aviso de que são exemplo fica só na folha Sobre esta versão | Regra do DESIGN.md: nenhuma etiqueta de exemplo na tela, o que é exemplo é dito uma vez na folha Sobre | 16/12/2026 |
 
 ## Estrutura
 

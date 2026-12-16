@@ -323,6 +323,9 @@ Moldura de celular (2px tinta, 18px, aro duplo de aparelho) com cabeçalho em de
 ### Folha Sobre esta versão
 `<dialog>` que sobe do pé da tela no celular (centrado a partir de 720px), até 520px, papel com 2px de tinta, cantos de 12px, Sombra Alta, fundo escurecido a 55% em tinta. Lista o que é real, encenado, exemplo e proposta, com divisores em chão-2 e um botão primário "Entendi".
 
+### Entrar (Gestor e Empresa)
+Palco da altura da tela visível, entre a barra e as abas, com uma praia vista da areia: céu em degradê, sol com halo, mar em três faixas do fundo (mar-3, no horizonte) ao raso (mar-1), linha de espuma e areia molhada, e por baixo a areia da página. No centro, um cartão de papel de até 400px (420px no desktop) com 2px de tinta, cantos de 8px e Sombra Alta. O topo do cartão é a chapa da placa (degradê, rebites, borda inferior de 3px em tinta) com o rótulo "Área restrita" em azul-gelo e o título da área em headline. Campos de 48px, botão de mostrar a senha dentro do campo, botão primário largo e um rodapé em chão com o escudo em azul placa. Sem etiqueta de exemplo e sem dica de demo.
+
 ### Barra da demo
 Painel tinta flutuante com Sombra Alta, cinco segmentos de progresso que enchem em amarelo, título amarelo em condensada caixa-alta e botões quadrados de 44px translúcidos. Só existe enquanto o apresentador roda a demo.
 
