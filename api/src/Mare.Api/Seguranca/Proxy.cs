@@ -16,6 +16,13 @@ namespace Mare.Api.Seguranca;
 /// </summary>
 public static class Proxy
 {
+    /// <summary>
+    /// Cabeçalho com o IP que se conectou à borda (na Render, <c>CF-Connecting-IP</c>). A borda
+    /// sobrescreve esse cabeçalho, então quem chama não consegue inventá-lo.
+    /// </summary>
+    public static string? CabecalhoBorda(IConfiguration configuracao) =>
+        configuracao["Proxy:CabecalhoBorda"] is { Length: > 0 } nome ? nome : null;
+
     public static int? Saltos(IConfiguration configuracao) =>
         int.TryParse(configuracao["Proxy:Saltos"], out var saltos) && saltos > 0 ? saltos : null;
 
@@ -26,6 +33,9 @@ public static class Proxy
         {
             opcoes.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
             opcoes.ForwardLimit = saltos;
+            // A Render manda um X-Forwarded-Proto só, mas um X-Forwarded-For com um IP por salto.
+            // Exigindo a mesma quantidade nos dois, o middleware desistia e todo mundo virava ::1.
+            opcoes.RequireHeaderSymmetry = false;
             // Os IPs dos proxies da Render e da Vercel mudam e não são publicados: a confiança vem
             // de a API só ser alcançável pela borda da Render, que sobrescreve o que chega de fora.
             opcoes.KnownIPNetworks.Clear();

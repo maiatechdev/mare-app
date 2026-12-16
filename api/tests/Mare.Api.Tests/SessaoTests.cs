@@ -225,3 +225,37 @@ public class LimiteDaDemonstracaoTests(FabricaLimiteBaixo fabrica)
             Estado.Esperado(HttpStatusCode.OK, await cliente.EntrarNaDemonstracaoAsync(i % 2 == 0 ? "gestor" : "empresa"));
     }
 }
+
+[Collection(ColecaoAtrasDeProxy.Nome)]
+public class LimiteAtrasDeProxyTests(FabricaAtrasDeProxy fabrica)
+{
+    private const string SaidaVercel = "54.20.205.177";
+
+    [Fact]
+    public async Task Pela_Vercel_o_limite_conta_por_pessoa_e_nao_pelo_ip_da_Vercel()
+    {
+        using var ana = fabrica.ClientePelaVercel("198.51.100.10", SaidaVercel);
+        using var bia = fabrica.ClientePelaVercel("198.51.100.20", SaidaVercel);
+
+        for (var i = 0; i < FabricaAtrasDeProxy.Limite; i++)
+            Estado.Esperado(HttpStatusCode.Unauthorized, await ana.EntrarAsync(ContasDemonstracao.EmailGestor, "senha-errada-123"));
+        Estado.Esperado(HttpStatusCode.TooManyRequests, await ana.EntrarAsync(ContasDemonstracao.EmailGestor, "senha-errada-123"));
+
+        // Outra pessoa, mesma saída da Vercel: ainda pode tentar.
+        Estado.Esperado(HttpStatusCode.OK, await bia.EntrarComoGestorAsync());
+    }
+
+    [Fact]
+    public async Task Quem_inventa_um_ip_novo_a_cada_tentativa_esbarra_no_limite_da_borda()
+    {
+        const string ipReal = "203.0.113.50";
+        for (var i = 0; i < FabricaAtrasDeProxy.LimiteBorda; i++)
+        {
+            using var c = fabrica.ClienteDiretoInventando(ipReal, $"192.0.2.{i + 1}");
+            Estado.Esperado(HttpStatusCode.Unauthorized, await c.EntrarAsync(ContasDemonstracao.EmailEmpresa, "senha-errada-123"));
+        }
+
+        using var ultima = fabrica.ClienteDiretoInventando(ipReal, "192.0.2.200");
+        Estado.Esperado(HttpStatusCode.TooManyRequests, await ultima.EntrarAsync(ContasDemonstracao.EmailEmpresa, FabricaComBanco.SenhaDemo));
+    }
+}

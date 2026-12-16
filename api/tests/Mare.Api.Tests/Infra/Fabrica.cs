@@ -32,7 +32,11 @@ public class FabricaComBanco : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Banco:SenhaDemonstracao", SenhaDemo);
         builder.UseSetting("Demonstracao:EntradaAutomatica", EntradaAutomatica ? "true" : "false");
         builder.UseSetting("Login:TentativasPorMinuto", TentativasPorMinuto.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        Configurar(builder);
     }
+
+    /// <summary>Ajustes extras das fábricas derivadas.</summary>
+    protected virtual void Configurar(IWebHostBuilder builder) { }
 
     /// <summary>Senha das contas de demonstração nos testes (nunca a da hospedagem).</summary>
     public const string SenhaDemo = "senha-dos-testes-2026";
@@ -88,6 +92,47 @@ public sealed class FabricaLimiteBaixo : FabricaComBanco
 public sealed class ColecaoLimite : ICollectionFixture<FabricaLimiteBaixo>
 {
     public const string Nome = "api com limite baixo";
+}
+
+/// <summary>
+/// API atrás da Vercel e da Render como na hospedagem: quatro saltos no X-Forwarded-For (cliente,
+/// saída da Vercel, Cloudflare, balanceador) e o IP que chegou à borda em CF-Connecting-IP.
+/// </summary>
+public sealed class FabricaAtrasDeProxy : FabricaComBanco
+{
+    public const int Limite = 3;
+    public const int LimiteBorda = 7;
+    protected override int TentativasPorMinuto => Limite;
+
+    protected override void Configurar(IWebHostBuilder builder)
+    {
+        builder.UseSetting("Proxy:Saltos", "4");
+        builder.UseSetting("Proxy:CabecalhoBorda", "CF-Connecting-IP");
+        builder.UseSetting("Login:TentativasPorBorda", LimiteBorda.ToString(System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    /// <summary>Pela Vercel: ela sobrescreve o X-Forwarded-For com o IP de quem abriu o site.</summary>
+    public ClienteMare ClientePelaVercel(string ipCliente, string ipSaidaVercel) =>
+        Cliente($"{ipCliente},{ipSaidaVercel}, 104.22.10.4, 10.27.158.13", ipSaidaVercel);
+
+    /// <summary>Direto na Render, com um IP inventado no começo do X-Forwarded-For.</summary>
+    public ClienteMare ClienteDiretoInventando(string ipReal, string ipInventado) =>
+        Cliente($"{ipInventado},{ipReal}, 104.22.10.4, 10.27.158.13", ipReal);
+
+    private ClienteMare Cliente(string xff, string ipBorda)
+    {
+        var cliente = NovoCliente();
+        cliente.Http.DefaultRequestHeaders.Add("X-Forwarded-For", xff);
+        cliente.Http.DefaultRequestHeaders.Add("X-Forwarded-Proto", "https");
+        cliente.Http.DefaultRequestHeaders.Add("CF-Connecting-IP", ipBorda);
+        return cliente;
+    }
+}
+
+[CollectionDefinition(Nome)]
+public sealed class ColecaoAtrasDeProxy : ICollectionFixture<FabricaAtrasDeProxy>
+{
+    public const string Nome = "api atrás de proxy";
 }
 
 /// <summary>Entrada automática da demonstração desligada, como em produção.</summary>

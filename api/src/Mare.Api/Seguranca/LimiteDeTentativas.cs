@@ -10,6 +10,10 @@ namespace Mare.Api.Seguranca;
 /// <list type="bullet">
 /// <item>Login: <c>Login:TentativasPorMinuto</c> (padrão 5). A mensagem é a mesma para qualquer
 /// e-mail, para não revelar quais existem.</item>
+/// <item>Login por borda: <c>Login:TentativasPorBorda</c> (padrão 60), contado pelo IP que se
+/// conectou à borda (<c>Proxy:CabecalhoBorda</c>). Quem chama a API direto, sem a Vercel, pode
+/// inventar o primeiro IP do X-Forwarded-For e trocar de IP a cada tentativa; o IP da borda ele
+/// não inventa. Pela Vercel, esse IP é o de saída da Vercel, por isso o limite é folgado.</item>
 /// <item>Entrada da demonstração: <c>Demonstracao:EntradasPorMinuto</c> (padrão 120). Não tem senha
 /// para adivinhar, e os celulares de uma plateia costumam sair pelo mesmo IP (Wi-Fi do evento,
 /// 4G com NAT): o limite do login barraria a demo.</item>
@@ -23,6 +27,8 @@ public static class LimiteDeTentativas
     public static IServiceCollection AddLimiteDeTentativas(this IServiceCollection services, IConfiguration configuracao)
     {
         var porMinuto = int.TryParse(configuracao["Login:TentativasPorMinuto"], CultureInfo.InvariantCulture, out var valor) ? valor : 5;
+        var porBorda = int.TryParse(configuracao["Login:TentativasPorBorda"], CultureInfo.InvariantCulture, out var borda) ? borda : 60;
+        var cabecalhoBorda = Proxy.CabecalhoBorda(configuracao);
         var demoPorMinuto = int.TryParse(configuracao["Demonstracao:EntradasPorMinuto"], CultureInfo.InvariantCulture, out var demo) ? demo : 120;
 
         return services.AddRateLimiter(opcoes =>
@@ -46,6 +52,21 @@ public static class LimiteDeTentativas
                         Window = TimeSpan.FromMinutes(1),
                         QueueLimit = 0,
                     }));
+
+            if (cabecalhoBorda is not null)
+                opcoes.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(contexto =>
+                {
+                    var politica = contexto.GetEndpoint()?.Metadata.GetMetadata<EnableRateLimitingAttribute>()?.PolicyName;
+                    var ipBorda = contexto.Request.Headers[cabecalhoBorda].ToString();
+                    if (politica != PoliticaLogin || ipBorda.Length == 0)
+                        return RateLimitPartition.GetNoLimiter("livre");
+                    return RateLimitPartition.GetFixedWindowLimiter("borda:" + ipBorda, _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = porBorda,
+                        Window = TimeSpan.FromMinutes(1),
+                        QueueLimit = 0,
+                    });
+                });
 
             opcoes.OnRejected = async (rejeicao, _) =>
             {

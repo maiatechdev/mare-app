@@ -24,9 +24,12 @@ services:
       # Migrations e seed na subida (só nos ambientes Development e Demonstracao).
       - key: Banco__SeedDemonstracao
         value: "true"
-      # Navegador → Vercel → borda da Render → API: dois proxies.
+      # X-Forwarded-For na API: cliente, saída da Vercel, Cloudflare, balanceador da Render.
       - key: Proxy__Saltos
-        value: "2"
+        value: "4"
+      # IP que chegou à borda, posto pela Cloudflare: segundo limite do login, que ninguém inventa.
+      - key: Proxy__CabecalhoBorda
+        value: CF-Connecting-IP
       # Na apresentação, a mesma pessoa entra e sai das contas várias vezes em poucos minutos.
       - key: Login__TentativasPorMinuto
         value: "20"

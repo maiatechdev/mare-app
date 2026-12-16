@@ -37,21 +37,6 @@ await PreparacaoBanco.PrepararAsync(app.Services);
 
 // Primeiro de tudo: o esquema e o IP do cliente vêm dos proxies confiáveis (Proxy:Saltos).
 var atrasDeProxy = Proxy.Saltos(app.Configuration) is not null;
-// Diagnóstico temporário: devolve a quem chama os cabeçalhos de encaminhamento que chegaram.
-app.Use(async (contexto, proximo) =>
-{
-    if (contexto.Request.Path != "/saude/proxy" && contexto.Request.Path != "/api/diagnostico-proxy") { await proximo(contexto); return; }
-    var h = contexto.Request.Headers;
-    await contexto.Response.WriteAsJsonAsync(new
-    {
-        xff = h["X-Forwarded-For"].ToString(),
-        xfp = h["X-Forwarded-Proto"].ToString(),
-        real = h["X-Real-IP"].ToString(),
-        cf = h["CF-Connecting-IP"].ToString(),
-        tci = h["True-Client-IP"].ToString(),
-        remoto = contexto.Connection.RemoteIpAddress?.ToString(),
-    });
-});
 if (atrasDeProxy) app.UseForwardedHeaders();
 
 app.UseExceptionHandler();

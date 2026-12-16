@@ -69,7 +69,8 @@ Banco no Supabase, API na Render (Docker) e front na Vercel. A Vercel encaminha 
 | `ConnectionStrings__Mare` | string do pooler do Supabase, porta 5432, com `SSL Mode=Require` |
 | `Banco__SeedDemonstracao` | `true` (carrega os dados de exemplo uma vez e cria as contas) |
 | `Banco__SenhaDemonstracao` | senha das contas, 8 ou mais caracteres |
-| `Proxy__Saltos` | `2` (Vercel e Render) |
+| `Proxy__Saltos` | `4` (cliente, saída da Vercel, Cloudflare e balanceador da Render) |
+| `Proxy__CabecalhoBorda` | `CF-Connecting-IP` (segundo limite do login, pelo IP que chegou à borda) |
 | `Login__TentativasPorMinuto` | `20` (na apresentação a mesma pessoa troca de conta várias vezes) |
 | `PORT` | `8080` |
 
