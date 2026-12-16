@@ -40,7 +40,7 @@ var atrasDeProxy = Proxy.Saltos(app.Configuration) is not null;
 // Diagnóstico temporário: devolve a quem chama os cabeçalhos de encaminhamento que chegaram.
 app.Use(async (contexto, proximo) =>
 {
-    if (contexto.Request.Path != "/saude/proxy") { await proximo(contexto); return; }
+    if (contexto.Request.Path != "/saude/proxy" && contexto.Request.Path != "/api/diagnostico-proxy") { await proximo(contexto); return; }
     var h = contexto.Request.Headers;
     await contexto.Response.WriteAsJsonAsync(new
     {
