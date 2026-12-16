@@ -683,7 +683,7 @@ tr.novo-relato td { background: #EEF4FD; }
 .falha-carga p { max-width: 52ch; }
 
 /* ---------- faixa da sessão (Gestor e Empresa) ---------- */
-.sessao-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 0; }
+.sessao-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; padding-inline: 18px; }
 .sessao-barra p { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .sessao-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
   background: linear-gradient(180deg, #2A6BCC, var(--placa) 60%, #1B56AE); color: #fff; border: 2px solid var(--tinta);

@@ -31,9 +31,10 @@ const PRAIA = `<svg class="entrar-mar" viewBox="0 0 1440 240" preserveAspectRati
   <path d="M90 40 C170 37 230 42 310 40 M880 30 C960 27 1030 32 1110 30 M420 100 C500 97 560 102 640 100 M1130 92 C1200 89 1260 94 1330 92 M240 160 C320 157 380 162 450 160 M900 168 C980 165 1040 170 1120 168" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/>
 </svg>`;
 
-// Faixa com quem está na sessão e o botão Sair.
-export function barraSessao(el) {
-  const s = sessao.atual;
+// Faixa com quem está na sessão e o botão Sair. Só aparece na aba do papel da conta: na outra aba,
+// a tela Entrar já explica que a área é de outro papel.
+export function barraSessao(el, papel) {
+  const s = sessao.atual && sessao.atual.papel === papel ? sessao.atual : null;
   el.hidden = !s;
   if (!s) { el.innerHTML = ''; return; }
   el.innerHTML = `<div class="envolve sessao-barra">

@@ -66,7 +66,7 @@ function atualizarAcesso() {
       p.entrar.innerHTML = '';
     }
     p.secao.setAttribute('aria-labelledby', liberada ? `titulo-${papel}` : `titulo-entrar-${papel}`);
-    if (!SIMULADA) barraSessao(p.barra);
+    if (!SIMULADA) barraSessao(p.barra, papel);
   });
 }
 
