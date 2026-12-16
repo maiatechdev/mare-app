@@ -96,7 +96,7 @@ export async function iniciarDemo() {
 
   try {
     if (preparar) {
-      el.texto.innerHTML = '<b>Preparando a apresentação</b>Entrando com as contas de demonstração do gestor e da empresa.';
+      el.texto.innerHTML = '<b>Preparando a apresentação</b>Abrindo as áreas do gestor e da empresa.';
       [...el.passos.children].forEach((b) => { b.className = ''; });
       const r = await preparar();
       if (meu !== token) return;
