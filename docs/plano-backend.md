@@ -13,6 +13,16 @@ Objetivo: a M.A.R.E passa a ter backend em **C# e ASP.NET Core (.NET 10)**, com 
 | A demo guiada entra sozinha com contas de demonstração | A banca não digita nada e os 40 segundos continuam iguais | 15/12/2026 |
 | Os passos encenados da demo (relato do Seu Jorge, recuo novo, alerta) continuam só no navegador | O agente de WhatsApp não existe; gravar a encenação no banco sujaria os dados a cada apresentação | 15/12/2026 |
 | Pescador e Mapa continuam públicos, sem login | Quem relata não tem conta; o mapa é público por definição | 15/12/2026 |
+| A entidade `Mare` se chama `MareGrande` no C# (tabela `mares`) | Uma classe `Mare` colidiria com o namespace `Mare` | 15/12/2026 |
+| Os JSON de `src/data` usados no seed ficam embutidos na DLL do `Mare.Infra` | O seed não depende de caminho de pasta, nem no contêiner nem nos testes; o build do Docker usa a raiz do repositório como contexto | 15/12/2026 |
+| `GET /api/publico` devolve `{ pontos, relatos, mares, territorios }`, cada bloco no formato do arquivo de mesmo nome | O front troca os `import` dos JSON pela API sem mudar as telas | 15/12/2026 |
+| Ficam fora da API: `curva_demo`, `preco_mensal_por_trecho` e `extensao_padrao_km` (nenhuma tela usa), `proximos` e `medicoes_tecnicas` (texto editorial, sem dado monitorado), e de `rede-segura.json` o nome da colônia, a regra e o `repasse_demo` | O front continua lendo esses trechos de um arquivo estático, sem contrato nem valores; o `repasse_demo` é encenação | 15/12/2026 |
+| A nota do relato não é gravada: é sempre a soma dos cinco fatores | Uma fonte só; o seed recusa um relato cuja nota não bata com a soma | 15/12/2026 |
+| O índice do território arredonda meio para cima, como o `Math.round` do navegador | O `Math.Round` do .NET daria 66 onde a tela mostra 67 (demo: 66,5) | 15/12/2026 |
+| Organização de gestão do seed: "Gestão pública (demonstração)" | Não usar o nome de um órgão real numa conta fictícia, para não sugerir parceria | 15/12/2026 |
+| Migrations aplicadas na inicialização da API (`Banco:AplicarMigracoes=false` desliga) | Uma instância só, sem etapa de deploy separada | 15/12/2026 |
+| RLS ligado em todas as tabelas, sem política | No Supabase, o schema `public` também sai pela API REST automática dele | 15/12/2026 |
+| PostgreSQL local `mare-postgres` na porta 5433, imagem `postgres:17-alpine` (a mesma dos testes) | A 5432 fica livre para outros projetos; senha no `.env`, fora do git | 15/12/2026 |
 
 ## Estrutura
 
