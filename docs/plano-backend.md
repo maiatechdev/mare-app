@@ -29,6 +29,14 @@ Objetivo: a M.A.R.E passa a ter backend em **C# e ASP.NET Core (.NET 10)**, com 
 | Login e logout devolvem um `XSRF-TOKEN` novo | O token é ligado ao usuário; o front não precisa buscar outro depois de entrar ou sair | 15/12/2026 |
 | Chaves do Data Protection no Postgres sem cifra própria (o aviso "No XML encryptor" é esperado) | Ficam protegidas pelo acesso ao banco e pelo RLS, como na Rotta | 15/12/2026 |
 | Endereço inexistente responde 404 para todos | Sem isso, a exigência de sessão por padrão responderia 401 | 15/12/2026 |
+| Conteúdo editorial (próximos territórios, medição da Defesa Civil, nome da colônia, regra e repasse encenado) passa para `src/data/conteudo.json` | O build com a API não empacota contrato, valores, repasses nem avisos; só o build do plano B traz os JSON | 16/12/2026 |
+| `main.js` carrega os dados e só então importa `app.js` (o antigo `main.js`) | `modelo.js` e as telas leem os dados ao importar; sem top-level await por causa do `es2019` | 16/12/2026 |
+| Plano B por modo do Vite: `npm run dev:simulada` e `npm run build:simulada` (`.env.simulada`) | Funciona igual no Windows e na Vercel, sem variável de ambiente na linha de comando | 16/12/2026 |
+| A tela da empresa mostra o território contratado pela empresa da sessão, não mais o T1 fixo; empresa sem contrato vê um aviso no lugar do painel | Prepara para mais de um cliente sem mudar o visual | 16/12/2026 |
+| Num POST ou DELETE que volta 400, o front busca um token antiforgery novo e tenta uma vez mais | Cookie não separa por porta: um `XSRF-TOKEN` de outro app em `localhost`, ou um token velho, travaria o login | 16/12/2026 |
+| A entrada da demo tem limite próprio (`Demonstracao:EntradasPorMinuto`, padrão 120 por IP) | Os celulares da banca costumam sair pelo mesmo IP; o limite de 5 do login barraria a demo | 16/12/2026 |
+| O botão "acionar equipe" do alerta do gestor continua só no navegador | Faz parte da encenação da demo; `POST /api/gestor/avisos` fica pronto para o uso real | 16/12/2026 |
+| Em desenvolvimento, o Vite encaminha `/api` para a API em HTTPS (`https://localhost:7280`) | Os cookies da sessão e do antiforgery são `Secure`; pelo celular na rede local (`--host`, HTTP) o login não funciona, use o plano B ou o deploy | 16/12/2026 |
 
 ## Estrutura
 
