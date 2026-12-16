@@ -41,6 +41,7 @@ Objetivo: a M.A.R.E passa a ter backend em **C# e ASP.NET Core (.NET 10)**, com 
 | Nomes das contas e organizações de exemplo sem "(demonstração)" e sem prefixo na faixa da sessão; o aviso de que são exemplo fica só na folha Sobre esta versão | Regra do DESIGN.md: nenhuma etiqueta de exemplo na tela, o que é exemplo é dito uma vez na folha Sobre | 16/12/2026 |
 | Sai a demo guiada de 40 s e a entrada automática no front; fica o botão "Simular relato", que toca só a conversa do pescador e manda o relato para o mapa, o gestor e a empresa sem trocar de tela | Pedido do dono: na apresentação ele navega pelas telas e entra com as contas. A simulação fica guardada no store e sobrevive a entrar e sair. A rota `POST /api/sessao/demonstracao` fica na API, desligada fora do ambiente de demonstração; no dia 19 o deploy a deixa desligada | 16/12/2026 |
 | O botão "Mapa de reserva" vira "Satélite" (imagens da Esri com nomes de lugares); a costa salva no app continua por baixo, só para quando não há internet | Pedido do dono: o mapa de reserva deixava tudo cinza. As imagens da Esri já eram usadas nos recortes, com crédito e cache no service worker | 16/12/2026 |
+| Abertura animada no index.html, uma vez por sessão (marca em `sessionStorage`, sem dado pessoal), e que espera os dados chegarem | Pedido do dono. Ficar no HTML faz a cena pintar antes do JS; servir de tela de carga evita a tela "Carregando" | 16/12/2026 |
 
 ## Estrutura
 

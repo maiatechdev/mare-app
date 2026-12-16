@@ -28,7 +28,7 @@ npm run build     # gera dist/
 npm run preview   # serve dist/ como em produção (com service worker)
 ```
 
-Atalhos de URL: `/#pescador`, `/#mapa`, `/#gestor`, `/#empresa`.
+Atalhos de URL: `/#pescador`, `/#mapa`, `/#gestor`, `/#empresa`. A abertura animada aparece uma vez por sessão do navegador; para ver de novo, abra o site numa aba nova (ou rode `sessionStorage.clear()` no console e recarregue).
 
 ## Como publicar (Vercel do Arthur)
 
