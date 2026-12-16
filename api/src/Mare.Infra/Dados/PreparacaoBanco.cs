@@ -1,4 +1,6 @@
 using Mare.Infra.Dados.Semente;
+using Mare.Infra.Identidade;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -37,7 +39,19 @@ public static class PreparacaoBanco
         var log = escopo.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(PreparacaoBanco));
 
         await db.Database.MigrateAsync(ct);
-        if (seed && await SementeDemonstracao.AplicarAsync(db, ct))
+        if (!seed) return;
+
+        if (await SementeDemonstracao.AplicarAsync(db, ct))
             log.LogInformation("Seed de demonstração aplicado no ambiente {Ambiente}.", ambiente.EnvironmentName);
+
+        var senha = configuracao["Banco:SenhaDemonstracao"];
+        if (string.IsNullOrWhiteSpace(senha))
+        {
+            log.LogWarning("Banco:SenhaDemonstracao não definida: as contas da demonstração não foram criadas.");
+            return;
+        }
+        var contas = escopo.ServiceProvider.GetRequiredService<UserManager<Usuario>>();
+        var criadas = await ContasDemonstracao.CriarAsync(db, contas, senha, ct);
+        if (criadas > 0) log.LogInformation("{Total} contas da demonstração criadas.", criadas);
     }
 }

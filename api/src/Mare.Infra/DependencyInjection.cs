@@ -1,5 +1,8 @@
 using Mare.Dominio.Abstracoes;
 using Mare.Infra.Dados;
+using Mare.Infra.Identidade;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,6 +26,27 @@ public static class DependencyInjection
             .UseNpgsql(StringDeConexao(configuracao.GetConnectionString("Mare")),
                 npgsql => npgsql.MigrationsHistoryTable("__ef_migracoes"))
             .UseSnakeCaseNamingConvention());
+
+        // Chaves que cifram o cookie de sessão e o token antiforgery, guardadas no PostgreSQL. O nome
+        // fixo faz as chaves valerem entre versões publicadas da API.
+        services.AddDataProtection()
+            .SetApplicationName("mare")
+            .PersistKeysToDbContext<MareDbContext>();
+
+        // Contas do ASP.NET Core Identity. O cookie de sessão é configurado em Mare.Api.
+        services
+            .AddIdentityCore<Usuario>(opcoes =>
+            {
+                opcoes.User.RequireUniqueEmail = true;
+                // Comprimento acima de complexidade (NIST SP 800-63B).
+                opcoes.Password.RequiredLength = 8;
+                opcoes.Password.RequireDigit = false;
+                opcoes.Password.RequireLowercase = false;
+                opcoes.Password.RequireUppercase = false;
+                opcoes.Password.RequireNonAlphanumeric = false;
+            })
+            .AddEntityFrameworkStores<MareDbContext>()
+            .AddSignInManager();
 
         return services;
     }

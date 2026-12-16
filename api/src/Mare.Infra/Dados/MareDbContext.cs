@@ -1,11 +1,15 @@
 using Mare.Dominio.Abstracoes;
 using Mare.Dominio.Entidades;
+using Mare.Infra.Identidade;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Mare.Infra.Dados;
 
 /// <summary>
-/// Banco da M.A.R.E.
+/// Banco da M.A.R.E. Herda as tabelas de conta do ASP.NET Core Identity (sem papéis do
+/// Identity: o papel fica na conta, ao lado da organização).
 ///
 /// <para><b>Isolamento.</b> O que cada organização enxerga fica num lugar só: os filtros globais
 /// abaixo, aplicados em toda consulta a partir do <see cref="IContextoUsuario"/> lido da sessão.
@@ -19,7 +23,8 @@ namespace Mare.Infra.Dados;
 /// Quem não enxerga um contrato recebe "não encontrado" (404), nunca 403.
 /// Consultas internas que precisam ver tudo (seed) usam <c>IgnoreQueryFilters()</c> de propósito.
 /// </summary>
-public class MareDbContext(DbContextOptions<MareDbContext> opcoes, IContextoUsuario contexto) : DbContext(opcoes)
+public class MareDbContext(DbContextOptions<MareDbContext> opcoes, IContextoUsuario contexto)
+    : IdentityUserContext<Usuario>(opcoes), IDataProtectionKeyContext
 {
     public DbSet<MareGrande> Mares => Set<MareGrande>();
     public DbSet<Ponto> Pontos => Set<Ponto>();
@@ -30,6 +35,12 @@ public class MareDbContext(DbContextOptions<MareDbContext> opcoes, IContextoUsua
     public DbSet<Repasse> Repasses => Set<Repasse>();
     public DbSet<Relato> Relatos => Set<Relato>();
     public DbSet<Aviso> Avisos => Set<Aviso>();
+
+    /// <summary>
+    /// Chaves do Data Protection, que cifram o cookie de sessão e o token antiforgery. No banco, e
+    /// não no disco do contêiner, as sessões sobrevivem quando a hospedagem reinicia a API.
+    /// </summary>
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     // Lidos a cada consulta: o EF parametriza membros do contexto dentro dos filtros.
     private string? OrganizacaoAtual => contexto.Autenticado ? contexto.OrganizacaoId : null;
