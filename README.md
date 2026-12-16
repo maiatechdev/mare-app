@@ -1,6 +1,6 @@
-# M.A.R.E · Protótipo v2
+# M.A.R.E
 
-Protótipo da M.A.R.E (Monitoramento de Alertas e Registros de Erosões), da equipe L'acqua by LAMIT, para o Demoday do Salvador LAB 2026.
+M.A.R.E (Monitoramento de Alertas e Registros de Erosões), da equipe L'acqua by LAMIT, para o Demoday do Salvador LAB 2026. Front em Vite e JavaScript puro; API em C# e ASP.NET Core (.NET 10) com PostgreSQL e login para o gestor e a empresa.
 
 Ele mostra a solução inteira: o relato do pescador no WhatsApp, a nota de confiança, o ponto no mapa real, o alerta para o gestor público e o indicador da empresa que paga.
 
@@ -19,25 +19,63 @@ O protótipo v1 do Arthur continua intacto em `/ilustrado/` (o arquivo `public/i
 
 ## Como rodar
 
-Precisa do Node 20 ou mais novo.
+Precisa do Node 22, do .NET 10 SDK e do Docker.
+
+**1. Banco (PostgreSQL 17 no Docker, porta 5433).** Copie `.env.exemplo` para `.env`, troque a senha e suba:
+
+```bash
+docker compose up -d          # container mare-postgres
+```
+
+**2. API (https://localhost:7280).** Os segredos ficam nos user secrets, nunca no repositório:
+
+```bash
+cd api
+dotnet user-secrets set "ConnectionStrings:Mare" "Host=localhost;Port=5433;Database=mare;Username=mare;Password=<a senha do .env>" --project src/Mare.Api
+dotnet user-secrets set "Banco:SenhaDemonstracao" "<senha das contas, 8 ou mais caracteres>" --project src/Mare.Api
+dotnet run --project src/Mare.Api --launch-profile https
+```
+
+Na primeira subida, a API aplica as migrations, carrega os dados de exemplo de `src/data/` e cria as contas `gestor@mare.example`, `empresa@mare.example` e `outra.empresa@mare.example` com a senha de `Banco:SenhaDemonstracao`. As contas só são criadas quando não existem: para trocar a senha, apague as contas e suba a API de novo.
+
+**3. Front (http://localhost:5173).** O Vite encaminha `/api` para a API local (`MARE_API_URL` muda o endereço):
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173, também acessível pelo celular na mesma rede
-npm run build     # gera dist/
-npm run preview   # serve dist/ como em produção (com service worker)
+npm run dev
+```
+
+**Plano B, sem API e sem internet:** `npm run dev:simulada` ou `npm run build:simulada` usam os JSON empacotados, com as abas Gestor e Empresa abertas.
+
+**Testes:**
+
+```bash
+cd api && dotnet test         # domínio e API; os testes da API sobem um Postgres com Testcontainers
+npm run build                 # o build do front também é verificado no CI
 ```
 
 Atalhos de URL: `/#pescador`, `/#mapa`, `/#gestor`, `/#empresa`. A abertura animada aparece uma vez por sessão do navegador; para ver de novo, abra o site numa aba nova (ou rode `sessionStorage.clear()` no console e recarregue).
 
-## Como publicar (Vercel do Arthur)
+## Como publicar
 
-O projeto já tem `vercel.json` (Vite, saída em `dist/`).
+Banco no Supabase, API na Render (Docker) e front na Vercel. A Vercel encaminha `/api/*` para a Render (`vercel.json`), então o navegador fala com um só domínio: sem CORS, e o cookie da sessão continua `SameSite=Strict`.
 
-1. Envie a branch: `git push origin v2-demo`. Com o repositório ligado à Vercel, sai uma URL de preview da branch.
-2. Para virar a URL principal, faça merge da `v2-demo` na `main` ou promova o deploy no painel da Vercel.
-3. Ou, pela linha de comando, na pasta do projeto: `vercel` (preview) e `vercel --prod` (produção).
-4. Gere o QR code da URL **de produção**, não da URL de preview, que muda a cada deploy. Teste o QR em pelo menos dois celulares diferentes.
+**Supabase.** Crie o projeto e copie a string de conexão do **pooler em modo sessão (porta 5432)**; não use a porta 6543 (modo transação), que quebra as migrations. Acrescente `SSL Mode=Require`. As tabelas têm RLS ligado sem políticas, então a API pública do Supabase não lê nada delas.
+
+**Render.** Web Service a partir do repositório, ambiente Docker, `Dockerfile Path` = `api/Dockerfile`, `Docker Build Context` = `.` (raiz), health check em `/saude`. Variáveis de ambiente, digitadas no painel:
+
+| Variável | Valor |
+|---|---|
+| `ConnectionStrings__Mare` | string do pooler do Supabase, porta 5432, com `SSL Mode=Require` |
+| `Banco__SeedDemonstracao` | `true` (carrega os dados de exemplo uma vez e cria as contas) |
+| `Banco__SenhaDemonstracao` | senha das contas, 8 ou mais caracteres |
+| `Proxy__Saltos` | `2` (Vercel e Render) |
+
+A imagem roda com `ASPNETCORE_ENVIRONMENT=Demonstracao`. A entrada automática da demonstração fica desligada. No plano gratuito a API dorme depois de 15 minutos sem uso e leva cerca de 1 minuto para acordar: abra o site alguns minutos antes de apresentar.
+
+**Vercel.** Importe o repositório; o `vercel.json` já define o build e o rewrite. Se o serviço da Render tiver outro endereço, troque `mare-api.onrender.com` no `vercel.json`. Gere o QR code da URL de produção, não da URL de preview.
+
+**URL reserva (plano B).** Um segundo projeto na Vercel com o mesmo repositório e `Build Command` = `npm run build:simulada` publica o app sem depender da API. Deixe esse link no último slide.
 
 ## Funcionamento sem internet
 
@@ -49,7 +87,7 @@ O projeto já tem `vercel.json` (Vite, saída em `dist/`).
 
 ## Esquema de dados
 
-Todos os arquivos estão em `src/data/` e entram por `src/data/index.js`. Esse é o único arquivo a trocar quando houver backend: basta substituir os `import` por chamadas à API que devolvam o mesmo formato. Cada arquivo traz um campo `_exemplo` explicando o que é real e o que é exemplo.
+Os dados chegam pela API em snake_case, no mesmo formato dos JSON de `src/data/`. Os JSON são a fonte do seed do banco (a API os embute) e do plano B. `GET /api/publico` devolve `{ pontos, relatos, mares, territorios }` sem contratos nem repasses; `GET /api/gestor` e `GET /api/empresa` devolvem o resto, cada um só para o seu papel, e a empresa só vê o próprio território. Cada arquivo traz um campo `_exemplo` explicando o que é real e o que é exemplo.
 
 ### `pontos.json`
 ```jsonc
@@ -86,16 +124,19 @@ Nenhum relato guarda o nome de quem relatou.
 `mares_grandes` (id, data, preamar, altura_m), `proxima` (a próxima maré grande) e `curva_demo`. As datas seguem as luas nova e cheia de 2026. Alturas e horários são exemplos: na versão real vêm da tábua de marés da Marinha.
 
 ### `territorios.json`
-`preco_mensal_por_trecho` (7.500), `territorios[]` (id, nome, descricao, extensao_km, status `contratado` ou `disponivel`, `contrato` com cliente, início, mensal e `rede_segura_percentual`, e `linha` com as coordenadas da costa) (três trechos de 5 km na orla de Salvador: Pituba contratado, Rio Vermelho e Barra disponíveis), `medicoes_tecnicas` (a medição de 4 praias da Barra pela Defesa Civil desde out/2026, mostrada como ação dela, sem parceria) e `proximos` (Ilhéus, 2ª etapa, e o resto da costa baiana, 3ª etapa, marcados como proposta, sem dados).
+`preco_mensal_por_trecho` (7.500), `extensao_padrao_km`, `territorios[]` (id, nome, descricao, extensao_km, status `contratado` ou `disponivel`, `contrato` com cliente, início, mensal e `rede_segura_percentual`, e `linha` com as coordenadas da costa) (três trechos de 5 km na orla de Salvador: Pituba contratado, Rio Vermelho e Barra disponíveis).
 
 ### `rede-segura.json`
-`colonia` (única fonte do nome da colônia no app; "Colônia de Pescadores de Salvador" é provisório até a confirmação), `regra`, `repasses[]` (data, territorio, motivo, valor, status) e `repasse_demo` (o repasse proposto que aparece depois do relato da demo).
+`repasses[]` (data, territorio, motivo, valor, status). Só a empresa recebe, pela API.
+
+### `conteudo.json`
+Conteúdo editorial, igual para todos e sem dado monitorado; fica no front, fora da API: `proximos` (Ilhéus, 2ª etapa, e o resto da costa baiana, 3ª etapa, marcados como proposta, sem dados), `medicoes_tecnicas` (a medição de 4 praias da Barra pela Defesa Civil desde out/2026, mostrada como ação dela, sem parceria) e `rede_segura` (`colonia`, a única fonte do nome da colônia no app, provisório até a confirmação; `regra`; `inicio_fundo`; `repasse_demo`, o repasse proposto que aparece depois da simulação do relato).
 
 ### `avisos.json`
 Avisos enviados à comunidade (data, texto).
 
 ### `demo.json`
-Roteiro do relato do Seu Jorge: transcrição, confirmação, vizinhos que confirmam, novo recuo e texto do alerta.
+Roteiro da simulação do relato do Seu Jorge: transcrição, confirmação, vizinhos que confirmam, novo recuo e texto do alerta.
 
 ### `costa-osm.geojson`
 Mar (polígono) e linha de costa da orla atlântica de Salvador, da Barra a Itapuã. © OpenStreetMap contributors, licença ODbL, extraído em 11/12/2026.
@@ -145,7 +186,7 @@ A tela não muda sozinha. No fim, o relato entra no mapa, o alerta do Trecho Pit
 | Imagens de satélite (Esri, Maxar, Earthstar Geographics) nos recortes do gestor e da empresa | A linha da maré desenhada sobre o satélite segue os recuos de exemplo |
 | | Ilhéus e o resto da costa baiana: apenas proposta, sem relatos e sem parceria |
 
-## Riscos para 15/12 e plano B
+## Riscos da apresentação e plano B
 
 | Risco | Plano B |
 |---|---|
@@ -155,27 +196,36 @@ A tela não muda sozinha. No fim, o relato entra no mapa, o alerta do Trecho Pit
 | Celular antigo ou navegador incomum da banca | Build em ES2019, sem framework, cerca de 70 KB de JS comprimido. Testado em 375 px e no desktop. Se travar, o vídeo de reserva cobre. |
 | A banca toca numa aba no meio da simulação | A conversa continua e, no fim, o relato chega às outras telas. O botão "Simular relato" recomeça do zero. |
 | Pergunta "isso já funciona?" | Resposta honesta, a mesma da folha "Sobre esta versão": o fluxo é encenado, as coordenadas e o mapa são reais, e o próximo passo é o piloto com a colônia de pescadores de Salvador. |
+| A API na Render está dormindo (plano gratuito) | Abrir o site alguns minutos antes; a abertura espera os dados chegarem. Se demorar, usar a URL reserva com o build do plano B. |
+| A API ou o banco caem | A URL reserva (`npm run build:simulada`) não depende da API e mostra as quatro telas com os mesmos dados de exemplo. |
 | Bloqueio de tiles do OSM por excesso de uso | O tráfego da banca é pequeno e fica em cache. Se acontecer, a costa de reserva assume. |
 
 ## Estrutura
 
 ```
-index.html            casca do app (placa e abas)
-src/main.js           navegação entre telas
-src/simulacao.js      simulação da conversa do pescador
-src/lib/store.js      modelo de dados único (as telas escutam mudanças)
-src/lib/modelo.js     regras: status, nota, índice, formatação
-src/lib/graficos.js   gráficos em SVG
-src/lib/relatorio.js  relatórios imprimíveis e CSV
-src/screens/*.js      as quatro telas
-src/data/             dados de exemplo e costa do OSM
-public/fonts/         Barlow e Barlow Condensed (servidas pelo próprio app)
-public/ilustrado/     protótipo v1 do Arthur, intacto
+index.html              casca do app (placa, abas e a abertura animada)
+src/main.js             carrega os dados (API ou plano B) e só então importa o app
+src/app.js              navegação entre telas e acesso às abas Gestor e Empresa
+src/simulacao.js        simulação da conversa do pescador
+src/lib/api.js          chamadas à API com o token antiforgery
+src/lib/sessao.js       entrar, sair e dados do papel da sessão
+src/lib/store.js        modelo de dados único (as telas escutam mudanças)
+src/lib/modelo.js       regras: status, nota, índice, formatação
+src/lib/abertura.js     fecha a abertura quando os dados chegam
+src/screens/*.js        as quatro telas e a tela Entrar
+src/data/               dados de exemplo (seed da API e plano B) e costa do OSM
+public/fonts/           Barlow e Barlow Condensed (servidas pelo próprio app)
+public/ilustrado/       protótipo v1 do Arthur, intacto
+api/src/Mare.Dominio/   regras da nota, do recuo e do índice, sem dependências
+api/src/Mare.Infra/     EF Core, PostgreSQL, Identity, migrations e seed
+api/src/Mare.Api/       rotas, sessão em cookie, antiforgery, limites e cabeçalhos
+api/tests/              testes do domínio e da API (Testcontainers)
+api/Dockerfile          imagem da API (contexto: a raiz do repositório)
+docs/plano-backend.md   plano do backend e tabela de decisões técnicas
 ```
 
 ## Próximos passos para produção
 
 1. Agente no WhatsApp (API oficial do WhatsApp Business) gravando relatos num banco (por exemplo Postgres ou Supabase), no mesmo formato de `relatos.json`.
 2. Integrar a tábua de marés da Marinha e o Copernicus Marine para preencher `mare_altura_m` e `onda_m` de verdade.
-3. Trocar `src/data/index.js` por chamadas à API. As telas não mudam.
-4. Autenticação separada para o painel do gestor e o da empresa.
+3. Gravar os relatos do agente pela API (hoje a API só lê os relatos de exemplo) e abrir cadastro de contas para cada órgão e empresa.

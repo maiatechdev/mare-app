@@ -42,6 +42,11 @@ Objetivo: a M.A.R.E passa a ter backend em **C# e ASP.NET Core (.NET 10)**, com 
 | Sai a demo guiada de 40 s e a entrada automática no front; fica o botão "Simular relato", que toca só a conversa do pescador e manda o relato para o mapa, o gestor e a empresa sem trocar de tela | Pedido do dono: na apresentação ele navega pelas telas e entra com as contas. A simulação fica guardada no store e sobrevive a entrar e sair. A rota `POST /api/sessao/demonstracao` fica na API, desligada fora do ambiente de demonstração; no dia 19 o deploy a deixa desligada | 16/12/2026 |
 | O botão "Mapa de reserva" vira "Satélite" (imagens da Esri com nomes de lugares); a costa salva no app continua por baixo, só para quando não há internet | Pedido do dono: o mapa de reserva deixava tudo cinza. As imagens da Esri já eram usadas nos recortes, com crédito e cache no service worker | 16/12/2026 |
 | Abertura animada no index.html, uma vez por sessão (marca em `sessionStorage`, sem dado pessoal), e que espera os dados chegarem | Pedido do dono. Ficar no HTML faz a cena pintar antes do JS; servir de tela de carga evita a tela "Carregando" | 16/12/2026 |
+| A imagem Docker roda com `ASPNETCORE_ENVIRONMENT=Demonstracao` e a porta de `PORT` | O seed dos dados de exemplo só roda em Development ou Demonstracao; a Render informa a porta em `PORT` | 16/12/2026 |
+| Na Render, `Proxy__Saltos=2` (Vercel e Render) | Testado com a imagem local: o limite de login conta por pessoa e um IP inventado no começo do `X-Forwarded-For` não é usado. Conferir no deploy que o limite não junta todo mundo no IP da Vercel | 16/12/2026 |
+| Log de comandos SQL do EF Core em `Warning` no `appsettings.json` | Em produção cada consulta virava uma linha de log; os logs não registram senha nem cookie (conferido no container) | 16/12/2026 |
+| Front na Vercel com `nosniff`, `frame-ancestors 'none'` e `Referrer-Policy`; sem CSP completa | Uma CSP completa precisaria liberar os tiles, a Esri, o script e o estilo da abertura; fica para depois da entrega | 16/12/2026 |
+| CI com três jobs: testes da API, os dois builds do front (com a checagem de que o build com API não leva os JSON do plano B) e a imagem Docker | Pega quebra no Dockerfile antes da Render | 16/12/2026 |
 
 ## Estrutura
 
