@@ -23,6 +23,12 @@ Objetivo: a M.A.R.E passa a ter backend em **C# e ASP.NET Core (.NET 10)**, com 
 | Migrations aplicadas na inicialização da API (`Banco:AplicarMigracoes=false` desliga) | Uma instância só, sem etapa de deploy separada | 15/12/2026 |
 | RLS ligado em todas as tabelas, sem política | No Supabase, o schema `public` também sai pela API REST automática dele | 15/12/2026 |
 | PostgreSQL local `mare-postgres` na porta 5433, imagem `postgres:17-alpine` (a mesma dos testes) | A 5432 fica livre para outros projetos; senha no `.env`, fora do git | 15/12/2026 |
+| A demo entra por `POST /api/sessao/demonstracao` (`{ "papel": "gestor" }` ou `"empresa"`), sem senha, só em Development e Demonstracao com `Demonstracao:EntradaAutomatica=true` | Entrar com e-mail e senha poria a senha das contas no JavaScript publicado | 15/12/2026 |
+| A sessão aberta pela entrada da demo é só de leitura: `POST /api/gestor/avisos` responde 403 | Quem abrir a demo pública não grava avisos no banco; a encenação já é só do navegador | 15/12/2026 |
+| Contas de demonstração: `gestor@`, `empresa@` e `outra.empresa@mare.example`, com a senha de `Banco:SenhaDemonstracao` | Domínio reservado `.example`, que não existe; senha só em user secrets ou variável de ambiente | 15/12/2026 |
+| Login e logout devolvem um `XSRF-TOKEN` novo | O token é ligado ao usuário; o front não precisa buscar outro depois de entrar ou sair | 15/12/2026 |
+| Chaves do Data Protection no Postgres sem cifra própria (o aviso "No XML encryptor" é esperado) | Ficam protegidas pelo acesso ao banco e pelo RLS, como na Rotta | 15/12/2026 |
+| Endereço inexistente responde 404 para todos | Sem isso, a exigência de sessão por padrão responderia 401 | 15/12/2026 |
 
 ## Estrutura
 
