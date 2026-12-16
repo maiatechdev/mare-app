@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mare.Dominio\Mare.Dominio.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+  </ItemGroup>
+
+  <!--
+    Dados de demonstração do front (src/data) embutidos na DLL: o seed não depende de
+    caminho de pasta, nem no contêiner da hospedagem nem nos testes.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\src\data\pontos.json;..\..\..\src\data\relatos.json;..\..\..\src\data\mares.json;..\..\..\src\data\territorios.json;..\..\..\src\data\rede-segura.json;..\..\..\src\data\avisos.json"
+                      LogicalName="Mare.Dados.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

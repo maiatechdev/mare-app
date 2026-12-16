@@ -1,0 +1,24 @@
+# PostgreSQL local da M.A.R.E, na porta 5433 (a 5432 fica livre para outros projetos).
+# A senha vem do arquivo .env, que não vai para o repositório (copie de .env.exemplo).
+name: mare
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: mare-postgres
+    environment:
+      POSTGRES_DB: mare
+      POSTGRES_USER: mare
+      POSTGRES_PASSWORD: ${MARE_PG_SENHA:?Defina MARE_PG_SENHA no arquivo .env (veja .env.exemplo)}
+    ports:
+      - "5433:5432"
+    volumes:
+      - mare-dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mare -d mare"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mare-dados:

@@ -1,3 +1,15 @@
 .vercel
 node_modules/
 dist/
+
+# Segredos locais
+.env
+.env.*
+!.env.exemplo
+
+# .NET
+api/**/bin/
+api/**/obj/
+api/**/TestResults/
+*.user
+.vs/
