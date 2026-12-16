@@ -1,4 +1,5 @@
-// Tela 2: mapa público real (Leaflet + OpenStreetMap) com mapa de reserva offline.
+// Tela 2: mapa público real (Leaflet), com ruas do OpenStreetMap ou imagens de satélite da Esri.
+// Sem internet, aparece sozinha a costa salva no app (mar, costa e rodovias do OSM).
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { store } from '../lib/store.js';
@@ -8,11 +9,11 @@ import { leitura, diasAteProxima } from '../lib/projecao.js';
 import { graficoProjecao, sparkline } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 
-let raiz, mapa, camadaPontos, tiles, camadaProximos;
+let raiz, mapa, camadaPontos, ruas, satelite, camadaProximos;
 const T_CONTRATADO = territorios.territorios.find((t) => t.status === 'contratado');
 const T_DISPONIVEIS = territorios.territorios.filter((t) => t.status !== 'contratado');
 const marcadores = new Map();
-let errosTile = 0, tilesOk = 0, modoReserva = false;
+let errosTile = 0, tilesOk = 0, modoSatelite = false;
 let selecionado = null; // ponto mostrado no cartão do painel
 const NOME_TRECHO = Object.fromEntries(territorios.territorios.map((t) => [t.id, t.nome]));
 const nomesLista = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}` : xs[0];
@@ -28,9 +29,9 @@ export function montarMapa(el) {
         <p class="mapa-onde">Orla de Salvador · nenhum relator é identificado</p>
       </div>
       <div id="mapaLeaflet" role="region" aria-label="Mapa da orla atlântica de Salvador com os pontos monitorados"></div>
-      <p class="faixa-offline" id="faixaOffline" hidden>Sem internet no momento. Mostrando o mapa de reserva com a costa do OpenStreetMap salva no app.</p>
+      <p class="faixa-offline" id="faixaOffline" hidden>Sem internet no momento. Mostrando a costa salva no app.</p>
       <div class="mapa-ferr">
-        <button type="button" id="btReserva" aria-pressed="false">${ic.camadas}<span>Mapa de reserva</span></button>
+        <button type="button" id="btSatelite" aria-pressed="false">${ic.camadas}<span>Satélite</span></button>
         <button type="button" id="btProximos" aria-pressed="false">${ic.bandeira}<span>Próximos territórios</span></button>
       </div>
     </div>
@@ -63,7 +64,7 @@ export function montarMapa(el) {
           ${territorios.medicoes_tecnicas.map((m) => `<li><span class="leg-medicao" aria-hidden="true"></span><span><b>Medição técnica</b> ${esc(m.texto)}</span></li>`).join('')}
           <li><span class="leg-pulso"></span><span>Relato novo, chegou agora</span></li>
         </ul>
-        <p class="mp-fonte">Mapa © OpenStreetMap. Pontos nas coordenadas reais da costa; relatos sem o nome de quem enviou.</p>
+        <p class="mp-fonte">Mapa © OpenStreetMap; satélite © Esri, Maxar, Earthstar Geographics. Pontos nas coordenadas reais da costa; relatos sem o nome de quem enviou.</p>
       </section>
     </aside>
     </div>`;
@@ -73,10 +74,10 @@ export function montarMapa(el) {
     escolherNaLista(+b.dataset.id);
   });
 
-  raiz.querySelector('#btReserva').addEventListener('click', (e) => {
+  raiz.querySelector('#btSatelite').addEventListener('click', (e) => {
     const ativo = e.currentTarget.getAttribute('aria-pressed') !== 'true';
     e.currentTarget.setAttribute('aria-pressed', String(ativo));
-    usarReserva(ativo);
+    usarSatelite(ativo);
   });
   raiz.querySelector('#btProximos').addEventListener('click', (e) => {
     const ativo = e.currentTarget.getAttribute('aria-pressed') !== 'true';
@@ -112,7 +113,7 @@ function iniciar() {
   enquadrar();
   mapa.createPane('reserva').style.zIndex = 150;
 
-  // Mapa de reserva: mar, costa e rodovias extraídos do OSM e empacotados no app.
+  // Costa salva no app (mar, costa e rodovias do OSM): fica por baixo e só aparece sem internet.
   L.geoJSON(costaOsm, {
     pane: 'reserva', interactive: false,
     style: (f) => f.properties.tipo === 'mar'
@@ -122,14 +123,27 @@ function iniciar() {
   }).addTo(mapa);
   mapa.getPane('reserva').style.background = '#ECE8DC';
 
-  tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  ruas = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    crossOrigin: true,
+    crossOrigin: true, className: 'tiles-ruas',
   });
-  tiles.on('tileerror', () => { errosTile++; if (errosTile >= 3 && tilesOk === 0) avisarOffline(true); });
-  tiles.on('tileload', () => { tilesOk++; avisarOffline(false); });
-  tiles.addTo(mapa);
-  mapa.attributionControl.addAttribution('Costa de reserva © OpenStreetMap');
+  // Satélite: imagens da Esri com os nomes de bairros e lugares por cima.
+  const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services';
+  satelite = L.layerGroup([
+    L.tileLayer(`${esri}/World_Imagery/MapServer/tile/{z}/{y}/{x}`, {
+      maxZoom: 19, maxNativeZoom: 18, crossOrigin: true,
+      attribution: 'Imagem © Esri, Maxar, Earthstar Geographics',
+    }),
+    L.tileLayer(`${esri}/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}`, {
+      maxZoom: 19, maxNativeZoom: 18, crossOrigin: true,
+    }),
+  ]);
+  [ruas, ...satelite.getLayers()].forEach((c) => {
+    c.on('tileerror', () => { errosTile++; if (errosTile >= 3 && tilesOk === 0) avisarOffline(true); });
+    c.on('tileload', () => { tilesOk++; avisarOffline(false); });
+  });
+  (modoSatelite ? satelite : ruas).addTo(mapa);
+  mapa.attributionControl.addAttribution('Costa salva no app © OpenStreetMap');
 
   // Territórios: trecho contratado e trecho disponível.
   territorios.territorios.forEach((t) => {
@@ -173,14 +187,15 @@ function enquadrar() {
 
 function avisarOffline(sim) {
   const f = raiz.querySelector('#faixaOffline');
-  if (f) f.hidden = !sim || modoReserva;
+  if (f) f.hidden = !sim;
 }
 
-function usarReserva(ativo) {
-  modoReserva = ativo;
+function usarSatelite(ativo) {
+  modoSatelite = ativo;
   if (!mapa) return;
-  if (ativo) mapa.removeLayer(tiles); else tiles.addTo(mapa);
-  avisarOffline(false);
+  errosTile = 0; tilesOk = 0;
+  mapa.removeLayer(ativo ? ruas : satelite);
+  (ativo ? satelite : ruas).addTo(mapa);
 }
 
 // Escala fixa: o tamanho da bandeira cresce com a nota do último relato.

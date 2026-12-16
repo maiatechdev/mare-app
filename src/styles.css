@@ -295,7 +295,7 @@ main { padding-bottom: calc(var(--abas-h) + var(--seguro-b) + 16px); outline: no
 .mapa-placa .placa-titulo { padding: 6px 14px 7px; }
 .mapa-placa .titulo-tela { font-size: 24px; }
 .mapa-onde { margin-top: 6px; display: inline-block; padding: 3px 9px; border-radius: 3px; background: rgba(255,254,251,.92); font-size: 12.5px; font-weight: 600; color: var(--tinta-2); box-shadow: var(--sombra); }
-.leaflet-tile-pane { filter: saturate(.62) brightness(1.03); }
+.tiles-ruas { filter: saturate(.62) brightness(1.03); }
 #mapaLeaflet { position: absolute; inset: 0; }
 /* painel do mapa: situação, pontos e legenda */
 .mapa-painel { color: var(--tinta); }
