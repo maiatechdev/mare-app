@@ -715,3 +715,25 @@ body.demo-pausada .demo-passos i.atual::after { animation-play-state: paused; }
   .tabela tr.novo-relato { background: #EEF4FD; margin: 0 -6px; padding: 10px 8px; border-radius: var(--raio); }
   .tabela tr.novo-relato td { background: none; }
 }
+
+/* Entrar (abas Gestor e Empresa) e faixa da sessão */
+.carregando { padding: 48px 16px; text-align: center; color: var(--tinta-2); font-weight: 600; }
+.falha-carga { margin-top: 24px; display: grid; gap: 12px; justify-items: start; }
+.falha-carga p { max-width: 52ch; }
+.sessao-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 0; }
+.sessao-barra p { font-size: 13.5px; color: var(--tinta-2); min-width: 0; }
+.sessao-barra p b { color: var(--tinta); }
+.sessao-barra .bt { min-height: 40px; padding: 0 14px; font-size: 14px; flex: none; }
+.entrar { max-width: 440px; }
+.entrar .sub-tela { margin: 0 0 14px; }
+.entrar-form { display: grid; gap: 12px; }
+.entrar-form label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--tinta-2); }
+.entrar-form input {
+  min-height: 48px; padding: 0 12px; border: 2px solid var(--tinta); border-radius: var(--raio);
+  background: var(--papel); font-size: 16px; font-weight: 500; color: var(--tinta); width: 100%;
+}
+.entrar-form input:focus-visible { outline-offset: 1px; }
+.entrar-form .bt { width: 100%; margin-top: 2px; }
+.entrar-erro { background: var(--crit-fundo); color: var(--crit-texto); border-radius: var(--raio); padding: 10px 12px; font-size: 14px; font-weight: 600; }
+.entrar-dica { margin-top: 14px; font-size: 13px; color: var(--tinta-3); }
+.entrar-aviso { font-size: 15px; color: var(--tinta-2); max-width: 52ch; }

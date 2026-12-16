@@ -1,0 +1,41 @@
+{
+  "_exemplo": "Conteúdo editorial do app, igual para todos e sem dado monitorado: próximos territórios (proposta), a medição técnica da Defesa Civil (ação dela, sem parceria), o nome provisório da colônia, a regra da Rede Segura e o repasse encenado na demo.",
+  "proximos": {
+    "_aviso": "Proposta de expansão. Sem relatos, sem dados e sem parceria.",
+    "locais": [
+      {
+        "nome": "Ilhéus",
+        "detalhe": "zona norte",
+        "etapa": "2ª etapa",
+        "lat": -14.7,
+        "lon": -39.06
+      },
+      {
+        "nome": "Bahia",
+        "detalhe": "outros municípios da costa baiana",
+        "etapa": "3ª etapa"
+      }
+    ]
+  },
+  "medicoes_tecnicas": [
+    {
+      "nome": "Barra",
+      "texto": "A Defesa Civil mede 4 praias da Barra desde outubro de 2026.",
+      "lat": -13.00996,
+      "lon": -38.53148
+    }
+  ],
+  "rede_segura": {
+    "_colonia": "Nome provisório até a colônia confirmar a parceria. É a única fonte do nome da colônia no app.",
+    "colonia": "Colônia de Pescadores de Salvador",
+    "regra": "10% da mensalidade de cada território vai para um fundo de apoio às colônias do trecho.",
+    "inicio_fundo": "2026-07-01",
+    "repasse_demo": {
+      "data": "2026-12-09",
+      "territorio": "T1",
+      "motivo": "Reforço da rampa dos barcos após o relato validado de 09/12",
+      "valor": 900,
+      "status": "proposto à colônia"
+    }
+  }
+}

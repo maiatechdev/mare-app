@@ -1373,30 +1373,5 @@
         ]
       ]
     }
-  ],
-  "proximos": {
-    "_aviso": "Proposta de expansão. Sem relatos, sem dados e sem parceria.",
-    "locais": [
-      {
-        "nome": "Ilhéus",
-        "detalhe": "zona norte",
-        "etapa": "2ª etapa",
-        "lat": -14.7,
-        "lon": -39.06
-      },
-      {
-        "nome": "Bahia",
-        "detalhe": "outros municípios da costa baiana",
-        "etapa": "3ª etapa"
-      }
-    ]
-  },
-  "medicoes_tecnicas": [
-    {
-      "nome": "Barra",
-      "texto": "A Defesa Civil mede 4 praias da Barra desde outubro de 2026.",
-      "lat": -13.00996,
-      "lon": -38.53148
-    }
   ]
 }

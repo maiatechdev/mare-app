@@ -21,10 +21,13 @@ const DURACAO = [11500, 11500, 5600, 5800, 6200];
 
 let token = 0, pausado = false, rodando = false;
 let irPara;
+let preparar = null;
 const el = {};
 
-export function prepararDemo(navegar) {
+// preparar: com a API, entra com as contas de demonstração e carrega os dados antes dos 40 s.
+export function prepararDemo(navegar, opcoes = {}) {
   irPara = navegar;
+  preparar = opcoes.preparar || null;
   el.barra = document.getElementById('demoBarra');
   el.passos = document.getElementById('demoPassos');
   el.texto = document.getElementById('demoTexto');
@@ -92,6 +95,13 @@ export async function iniciarDemo() {
   el.botao.querySelector('.botao-demo-ic').innerHTML = ic.fechar;
 
   try {
+    if (preparar) {
+      el.texto.innerHTML = '<b>Preparando a apresentação</b>Entrando com as contas de demonstração do gestor e da empresa.';
+      [...el.passos.children].forEach((b) => { b.className = ''; });
+      const r = await preparar();
+      if (meu !== token) return;
+      if (!r.ok) { naoComecou(r.mensagem); return; }
+    }
     store.reiniciar();
     irPara('pescador', { daDemo: true });
     topo();
@@ -189,6 +199,14 @@ function fim() {
   [...el.passos.children].forEach((b) => { b.className = 'feito'; });
   el.texto.innerHTML = `<span class="fim-demo"><span><b>Do relato ao repasse</b>Um relato do WhatsApp virou ponto no mapa, alerta para o gestor e apoio para a colônia.</span>
     <span class="bts"><button type="button" class="bt" data-fim="repetir">${ic.repetir} Repetir</button><button type="button" class="bt sec" data-fim="explorar">Explorar</button></span></span>`;
+  restaurarBotao();
+}
+
+function naoComecou(mensagem) {
+  rodando = false;
+  el.pausa.hidden = true;
+  el.texto.innerHTML = `<span class="fim-demo"><span><b>Não deu para começar</b>${mensagem}</span>
+    <span class="bts"><button type="button" class="bt" data-fim="repetir">${ic.repetir} Tentar de novo</button></span></span>`;
   restaurarBotao();
 }
 

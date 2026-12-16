@@ -1,8 +1,8 @@
 // Tela 4: empresa contratante. Prova o modelo de negócio: território,
 // indicador auditável e repasses da Rede Segura.
 import { store } from '../lib/store.js';
-import { territorios, redeSegura } from '../data/index.js';
-import { MARES, T1, indiceTerritorio, statusPonto, metros, reais, dataLonga, dataCurta, faixaNota, esc } from '../lib/modelo.js';
+import { territorios, redeSegura, carregado } from '../data/index.js';
+import { MARES, indiceTerritorio, statusPonto, metros, reais, dataLonga, dataCurta, faixaNota, esc } from '../lib/modelo.js';
 import { graficoIndice, mastro, recorteTrecho } from '../lib/graficos.js';
 import { bandeiraSVG, ic } from '../lib/icones.js';
 import { imprimirRelatorioAuditavel, baixarCSV } from '../lib/relatorio.js';
@@ -11,19 +11,22 @@ import { cena } from '../lib/cena.js';
 let raiz;
 let indiceAnterior = null;
 
+// Território contratado pela empresa da sessão (na demo, o Trecho Pituba).
+const T = () => territorios.territorios.find((t) => t.id === carregado.territoriosDaEmpresa[0]);
+
 export function montarEmpresa(el) {
   raiz = el;
   raiz.addEventListener('click', (e) => {
     const b = e.target.closest('[data-acao]');
     if (!b) return;
-    if (b.dataset.acao === 'pdf') imprimirRelatorioAuditavel(T1, indiceAtual());
-    if (b.dataset.acao === 'csv') baixarCSV(T1);
+    if (b.dataset.acao === 'pdf') imprimirRelatorioAuditavel(T(), indiceAtual());
+    if (b.dataset.acao === 'csv') baixarCSV(T());
   });
   store.ouvir((_, motivo) => render(motivo));
   render();
 }
 
-const pontosT1 = () => store.estado.pontos.filter((p) => p.trecho === T1.id);
+const pontosT1 = () => store.estado.pontos.filter((p) => p.trecho === T().id);
 const indiceAtual = () => indiceTerritorio(pontosT1());
 
 function serieIndice() {
@@ -33,8 +36,9 @@ function serieIndice() {
 }
 
 function render(motivo) {
-  if (!raiz) return;
-  const c = T1.contrato;
+  // Sem o contrato na memória (a sessão saiu), a aba mostra a tela Entrar: nada a desenhar.
+  if (!raiz || !T()?.contrato) return;
+  const c = T().contrato;
   const serie = serieIndice();
   const atual = serie[serie.length - 1];
   const anterior = serie[serie.length - 2];
@@ -57,7 +61,7 @@ function render(motivo) {
         <div class="coluna">
         <section class="bloco indicador o1" aria-labelledby="eInd">
           <div class="indicador-placa">
-            <h2 class="titulo-bloco" id="eInd">Índice de estabilidade · ${esc(T1.nome)}</h2>
+            <h2 class="titulo-bloco" id="eInd">Índice de estabilidade · ${esc(T().nome)}</h2>
             <div class="indicador-topo">
               ${mastro(atual, atual >= 75 ? 'var(--bandeira-est)' : atual >= 50 ? 'var(--bandeira-aten)' : 'var(--bandeira-crit)', 'Índice de estabilidade')}
               <div>
@@ -88,12 +92,12 @@ function render(motivo) {
         </div>
         <div class="coluna">
         <section class="bloco o2" aria-labelledby="eTerr">
-          <h2 class="titulo-bloco" id="eTerr">Território contratado · ${esc(T1.nome)}</h2>
+          <h2 class="titulo-bloco" id="eTerr">Território contratado · ${esc(T().nome)}</h2>
           <div class="contrato contrato-empilhado">
-            <figure class="contrato-mapa">${recorteTrecho(T1, pontosT1(), statusPonto)}<figcaption>Imagem de satélite © Esri, Maxar, Earthstar Geographics · costa © OpenStreetMap</figcaption></figure>
+            <figure class="contrato-mapa">${recorteTrecho(T(), pontosT1(), statusPonto)}<figcaption>Imagem de satélite © Esri, Maxar, Earthstar Geographics · costa © OpenStreetMap</figcaption></figure>
             <div class="contrato-dados">
-              <div><span>Trecho</span><b>${esc(T1.descricao)}</b></div>
-              <div><span>Extensão</span><b>${String(T1.extensao_km).replace('.', ',')} km de costa</b></div>
+              <div><span>Trecho</span><b>${esc(T().descricao)}</b></div>
+              <div><span>Extensão</span><b>${String(T().extensao_km).replace('.', ',')} km de costa</b></div>
               <div><span>Assinatura</span><b>${reais(c.mensal)} por mês</b></div>
               <div><span>Desde</span><b>${dataLonga(c.inicio)}</b></div>
               <div><span>Pontos fixos</span><b>${pontosT1().length} com série histórica</b></div>

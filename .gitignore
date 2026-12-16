@@ -6,6 +6,7 @@ dist/
 .env
 .env.*
 !.env.exemplo
+!.env.simulada
 
 # .NET
 api/**/bin/

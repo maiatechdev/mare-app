@@ -1,7 +1,5 @@
 {
   "_exemplo": "Simulação. Nenhum repasse real foi feito.",
-  "_colonia": "Nome provisório até a colônia confirmar a parceria. É a única fonte do nome da colônia no app.",
-  "colonia": "Colônia de Pescadores de Salvador",
   "repasses": [
     {
       "data": "2026-11-12",
@@ -24,14 +22,5 @@
       "valor": 900,
       "status": "pago"
     }
-  ],
-  "regra": "10% da mensalidade de cada território vai para um fundo de apoio às colônias do trecho.",
-  "inicio_fundo": "2026-07-01",
-  "repasse_demo": {
-    "data": "2026-12-09",
-    "territorio": "T1",
-    "motivo": "Reforço da rampa dos barcos após o relato validado de 09/12",
-    "valor": 900,
-    "status": "proposto à colônia"
-  }
+  ]
 }

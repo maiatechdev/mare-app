@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
+    "dev:simulada": "vite --host --mode simulada",
     "build": "vite build",
+    "build:simulada": "vite build --mode simulada",
     "preview": "vite preview --host"
   },
   "devDependencies": {
