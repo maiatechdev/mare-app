@@ -74,11 +74,11 @@ Banco no Supabase, API na Render (Docker) e front na Vercel. A Vercel encaminha 
 | `Login__TentativasPorMinuto` | `20` (na apresentação a mesma pessoa troca de conta várias vezes) |
 | `PORT` | `8080` |
 
-A imagem roda com `ASPNETCORE_ENVIRONMENT=Demonstracao`. A entrada automática da demonstração fica desligada. No plano gratuito a API dorme depois de 15 minutos sem uso e leva cerca de 1 minuto para acordar: abra o site alguns minutos antes de apresentar.
+A imagem roda com `ASPNETCORE_ENVIRONMENT=Demonstracao`. A entrada automática da demonstração fica desligada. No plano gratuito a API dorme depois de 15 minutos sem uso e leva cerca de 1 minuto para acordar. Enquanto isso, o front avisa "Ligando o servidor" e tenta de novo por até 100 segundos. Mesmo assim, abra o site alguns minutos antes de apresentar.
 
-**Vercel.** Importe o repositório; o `vercel.json` já define o build e o rewrite. A API publicada fica em `https://mare-api-01q6.onrender.com`; se o serviço for recriado com outro endereço, troque no `vercel.json`. Gere o QR code da URL de produção, não da URL de preview.
+**Vercel.** Importe o repositório; o `vercel.json` já define o build e o rewrite. Produção: `https://mare-app-drab.vercel.app`. A API publicada fica em `https://mare-api-01q6.onrender.com`; se o serviço for recriado com outro endereço, troque no `vercel.json`. Gere o QR code da URL de produção, não da URL de preview.
 
-**URL reserva (plano B).** Um segundo projeto na Vercel com o mesmo repositório e `Build Command` = `npm run build:simulada` publica o app sem depender da API. Deixe esse link no último slide.
+**URL reserva (plano B).** Um segundo projeto na Vercel com o mesmo repositório e `Build Command` = `npm run build:simulada` publica o app sem depender da API: `https://mare-reserva.vercel.app`. Deixe esse link no último slide. Os dois projetos publicam de novo a cada push no `main`.
 
 ## Funcionamento sem internet
 
@@ -193,15 +193,26 @@ A tela não muda sozinha. No fim, o relato entra no mapa, o alerta do Trecho Pit
 
 | Risco | Plano B |
 |---|---|
-| Internet do auditório cai ou o 4G da banca está fraco | O app fica em cache depois da primeira visita. A costa de reserva aparece sozinha quando os tiles falham. A equipe deixa os próprios celulares com o app já aberto e o mapa visitado. |
-| QR code aponta para a URL errada ou para um preview que expirou | Usar só a URL de produção. Imprimir a URL curta embaixo do QR. Testar o QR impresso e projetado no dia 14. |
-| A Vercel fica fora do ar ou o deploy quebra | Ter um segundo deploy (GitHub Pages ou outro projeto na Vercel) com o mesmo build e, no último slide, um link reserva. Gravar um vídeo da navegação para rodar no telão. |
+| Internet do auditório cai ou o 4G da banca está fraco | O app fica em cache depois da primeira visita, mas os dados vêm da API. Sem internet, o mapa mostra a costa salva no app. A equipe deixa os próprios celulares com o app já aberto e as telas visitadas, ou com a URL reserva, que traz os dados no próprio app. |
+| QR code aponta para a URL errada ou para um preview que expirou | Usar só a URL de produção (`mare-app-drab.vercel.app`). Imprimir a URL curta embaixo do QR. Testar o QR impresso e projetado antes da banca. |
+| A Vercel fica fora do ar ou o deploy quebra | Um deploy quebrado não substitui o que está no ar: a Vercel só troca a produção quando o build passa. Gravar um vídeo da navegação para rodar no telão. |
 | Celular antigo ou navegador incomum da banca | Build em ES2019, sem framework, cerca de 70 KB de JS comprimido. Testado em 375 px e no desktop. Se travar, o vídeo de reserva cobre. |
 | A banca toca numa aba no meio da simulação | A conversa continua e, no fim, o relato chega às outras telas. O botão "Simular relato" recomeça do zero. |
 | Pergunta "isso já funciona?" | Resposta honesta, a mesma da folha "Sobre esta versão": o fluxo é encenado, as coordenadas e o mapa são reais, e o próximo passo é o piloto com a colônia de pescadores de Salvador. |
-| A API na Render está dormindo (plano gratuito) | Abrir o site alguns minutos antes; a abertura espera os dados chegarem. Se demorar, usar a URL reserva com o build do plano B. |
-| A API ou o banco caem | A URL reserva (`npm run build:simulada`) não depende da API e mostra as quatro telas com os mesmos dados de exemplo. |
+| A API na Render está dormindo (plano gratuito) | Abrir o site alguns minutos antes. Se ela estiver dormindo, a tela avisa "Ligando o servidor" e tenta de novo sozinha por até 100 segundos. Se passar disso, usar a URL reserva. |
+| Login barrado depois de muitas tentativas | O limite é de 20 tentativas por minuto por pessoa. A mensagem pede para esperar um minuto. |
+| A API ou o banco caem | A URL reserva (`https://mare-reserva.vercel.app`, build `npm run build:simulada`) não depende da API e mostra as quatro telas com os mesmos dados de exemplo, sem tela de login. |
 | Bloqueio de tiles do OSM por excesso de uso | O tráfego da banca é pequeno e fica em cache. Se acontecer, a costa de reserva assume. |
+
+## Antes de apresentar
+
+1. **30 minutos antes:** abrir `https://mare-app-drab.vercel.app` no notebook do telão e esperar o Pescador carregar. Isso acorda a API, que volta a dormir depois de 15 minutos sem uso. Se a apresentação atrasar, recarregar a página a cada 10 minutos.
+2. Entrar como gestor (`gestor@mare.example`) e como empresa (`empresa@mare.example`) e sair, para confirmar a senha. A senha não fica no repositório.
+3. Abrir `https://mare-reserva.vercel.app` numa segunda aba, já carregada.
+4. Nos celulares da equipe: abrir o site, visitar as quatro abas e o mapa, e deixar aberto.
+5. Testar o QR code projetado com um celular que nunca abriu o site.
+6. Na apresentação: Pescador, **Simular relato**, Mapa (ponto novo e botão Satélite), Gestor (entrar, alerta do Trecho Pituba) e Empresa (sair do gestor, entrar como empresa, índice de 69 para 67 e Rede Segura).
+7. Se perguntarem se já funciona: o fluxo do WhatsApp é encenado, as coordenadas e o mapa são reais, e as contas e os dados de exemplo estão descritos em **Sobre esta versão**.
 
 ## Estrutura
 
