@@ -100,7 +100,7 @@ export function montarMapa(el) {
       const r = store.estado.relatos.find((x) => x.id === store.estado.novoRelatoId);
       if (r) selecionado = r.ponto;
     }
-    if (mapa && ['relato', 'relato-atualizado', 'recuo', 'reiniciar'].includes(motivo)) desenharPontos();
+    if (mapa && ['relato', 'relato-atualizado', 'recuo', 'reiniciar', 'recarregar'].includes(motivo)) desenharPontos();
     resumo();
   });
   resumo();

@@ -1,15 +1,15 @@
 // O app depois que os dados chegaram: navegação entre as telas, acesso às abas Gestor e
-// Empresa e a demo guiada. Importado pelo main.js.
+// Empresa e a simulação do relato. Importado pelo main.js.
 import { ic } from './lib/icones.js';
 import { store } from './lib/store.js';
 import { SIMULADA, carregado } from './data/index.js';
-import { definirSessaoInicial, ouvirSessao, entrarNaDemonstracao, sessao } from './lib/sessao.js';
+import { definirSessaoInicial, ouvirSessao, sessao } from './lib/sessao.js';
 import { montarPescador } from './screens/pescador.js';
 import { montarMapa, mostrarMapa, focarPonto } from './screens/mapa.js';
 import { montarGestor, selecionarPonto } from './screens/gestor.js';
 import { montarEmpresa } from './screens/empresa.js';
 import { telaEntrar, barraSessao } from './screens/entrar.js';
-import { prepararDemo, iniciarDemo, demoRodando, encerrar } from './demo.js';
+import { prepararSimulacao, simular } from './simulacao.js';
 import { PROXIMA, dataCurta } from './lib/modelo.js';
 
 const TELAS = ['pescador', 'mapa', 'gestor', 'empresa'];
@@ -24,9 +24,8 @@ const RESTRITAS = {
 };
 const partes = {};
 
-function irPara(tela, { daDemo = false } = {}) {
+function irPara(tela) {
   if (!TELAS.includes(tela)) tela = 'pescador';
-  if (!daDemo && demoRodando()) encerrar();
   atual = tela;
   TELAS.forEach((t) => { document.getElementById(`tela-${t}`).hidden = t !== tela; });
   abas.forEach((a) => {
@@ -75,16 +74,14 @@ export function iniciar(sessaoInicial) {
   definirSessaoInicial(sessaoInicial);
   abas.forEach((a) => { a.querySelector('.abas-ic').innerHTML = ICONES[a.dataset.tela]; });
 
-  montarPescador(document.getElementById('tela-pescador'), { aoIniciarDemo: () => iniciarDemo() });
+  montarPescador(document.getElementById('tela-pescador'), { aoSimular: () => simular() });
   montarMapa(document.getElementById('tela-mapa'));
   prepararRestritas();
   atualizarAcesso();
   ouvirSessao(() => atualizarAcesso());
 
-  // Apresentar: com a API, entra antes com as contas de demonstração do gestor e da empresa.
-  prepararDemo(irPara, {
-    preparar: SIMULADA ? null : () => entrarNaDemonstracao().then((r) => { atualizarAcesso(); return r; }),
-  });
+  // Simular relato: toca a conversa do pescador; quem apresenta navega pelas abas.
+  prepararSimulacao(irPara);
 
   abas.forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
@@ -103,7 +100,7 @@ export function iniciar(sessaoInicial) {
     window.scrollTo({ top: 0 });
   });
 
-  // Ponto vermelho nas abas que mudaram durante a demo e ainda não foram vistas.
+  // Ponto vermelho nas abas que a simulação mudou e que ainda não foram vistas.
   store.ouvir((_, motivo) => {
     const marcar = { alerta: ['gestor'], recuo: ['mapa', 'empresa'] }[motivo] || [];
     marcar.forEach((t) => {
@@ -118,10 +115,9 @@ export function iniciar(sessaoInicial) {
   const sobre = document.getElementById('sobre');
   document.getElementById('botaoSobre').innerHTML = ic.info;
   document.getElementById('sobreFechar').innerHTML = ic.fechar;
-  document.getElementById('botaoSobre').addEventListener('click', () => { if (demoRodando()) encerrar(); sobre.showModal(); });
+  document.getElementById('botaoSobre').addEventListener('click', () => sobre.showModal());
   ['sobreFechar', 'sobreOk'].forEach((id) => document.getElementById(id).addEventListener('click', () => sobre.close()));
   sobre.addEventListener('click', (e) => { if (e.target === sobre) sobre.close(); });
 
   irPara(location.hash.slice(1) || 'pescador');
-  if (new URLSearchParams(location.search).has('demo')) iniciarDemo();
 }

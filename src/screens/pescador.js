@@ -20,7 +20,7 @@ const PASSOS = [
   ['Alerta', 'Aviso do próprio trecho e da próxima maré grande.'],
 ];
 
-export function montarPescador(el, { aoIniciarDemo }) {
+export function montarPescador(el, { aoSimular }) {
   raiz = el;
   raiz.innerHTML = `
     ${cena('pescador', 'Relato pelo WhatsApp', 'O pescador manda áudio, foto e localização. O agente confirma, calcula a nota de confiança e devolve o alerta do trecho.')}
@@ -50,7 +50,7 @@ export function montarPescador(el, { aoIniciarDemo }) {
     </div>`;
   conversa = raiz.querySelector('#conversa');
   passosEl = raiz.querySelector('#passos');
-  conversa.addEventListener('click', (e) => { if (e.target.closest('[data-iniciar]')) aoIniciarDemo(); });
+  conversa.addEventListener('click', (e) => { if (e.target.closest('[data-iniciar]')) aoSimular(); });
   conversaInicial();
 }
 
