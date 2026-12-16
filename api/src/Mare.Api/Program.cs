@@ -1,6 +1,8 @@
 using System.Text.Json;
 using Mare.Api.Endpoints;
 using Mare.Api.Http;
+using Mare.Api.Seguranca;
+using Mare.Dominio.Abstracoes;
 using Mare.Infra;
 using Mare.Infra.Dados;
 
@@ -17,7 +19,15 @@ builder.Services.AddProblemDetails(opcoes =>
 builder.Services.ConfigureHttpJsonOptions(opcoes =>
     opcoes.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower);
 
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddHttpContextAccessor();
+// Antes do AddInfra: o contexto do usuário vem do cookie de sessão, não do padrão "sem usuário".
+builder.Services.AddScoped<IContextoUsuario, ContextoUsuarioHttp>();
 builder.Services.AddInfra(builder.Configuration);
+builder.Services.AddSessaoEmCookie();
+builder.Services.AddAntiforgeryMare();
+builder.Services.AddLimiteDeTentativas(builder.Configuration);
+builder.Services.AddProxyConfiavel(builder.Configuration);
 
 var app = builder.Build();
 
@@ -25,16 +35,38 @@ var app = builder.Build();
 // com Banco:SeedDemonstracao=true.
 await PreparacaoBanco.PrepararAsync(app.Services);
 
+// Primeiro de tudo: o esquema e o IP do cliente vêm dos proxies confiáveis (Proxy:Saltos).
+var atrasDeProxy = Proxy.Saltos(app.Configuration) is not null;
+if (atrasDeProxy) app.UseForwardedHeaders();
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
-if (!app.Environment.IsDevelopment()) app.UseHsts();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+    // Atrás da Render, a borda já redireciona HTTP para HTTPS; redirecionar aqui também
+    // quebraria a verificação de saúde, que chega por HTTP dentro da rede da Render.
+    if (!atrasDeProxy) app.UseHttpsRedirection();
+}
 
 app.UseCabecalhosSeguranca();
+app.UseRouting();
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAntiforgeryGlobal();
+app.UseAuthorization();
 
 // Verificação de saúde para a hospedagem. Fora de /api: não faz parte do contrato do front.
-app.MapGet("/saude", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/saude", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 app.MapPublico();
+app.MapSessao();
+app.MapGestor();
+app.MapEmpresa();
+
+// Endereço que não existe: 404 para todo mundo. Sem esta rota, a exigência de sessão por padrão
+// responderia 401 e daria a entender que o endereço existe.
+app.MapFallback(() => Problemas.Com(StatusCodes.Status404NotFound)).AllowAnonymous();
 
 await app.RunAsync();
 

@@ -14,7 +14,7 @@ public class PublicoTests(FabricaComBanco fabrica)
     private async Task<(HttpResponseMessage Resposta, string Corpo, JsonNode Json)> PublicoAsync()
     {
         using var cliente = fabrica.NovoCliente();
-        var resposta = await cliente.GetAsync("/api/publico");
+        var resposta = await cliente.Http.GetAsync("/api/publico");
         var corpo = await resposta.Content.ReadAsStringAsync();
         return (resposta, corpo, JsonNode.Parse(corpo)!);
     }
@@ -100,7 +100,8 @@ public class PublicoTests(FabricaComBanco fabrica)
     public async Task Rota_inexistente_responde_404_com_mensagem()
     {
         using var cliente = fabrica.NovoCliente();
-        var resposta = await cliente.GetAsync("/api/nao-existe");
+        var resposta = await cliente.Http.GetAsync("/api/nao-existe");
+        Assert.Equal(HttpStatusCode.NotFound, (await cliente.Http.GetAsync("/")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, resposta.StatusCode);
         Assert.Equal("application/problem+json", resposta.Content.Headers.ContentType?.MediaType);
         var json = JsonNode.Parse(await resposta.Content.ReadAsStringAsync())!;

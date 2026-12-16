@@ -29,7 +29,18 @@ public class FabricaComBanco : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseEnvironment("Development");
         builder.UseSetting("ConnectionStrings:Mare", _postgres.GetConnectionString());
         builder.UseSetting("Banco:SeedDemonstracao", "true");
+        builder.UseSetting("Banco:SenhaDemonstracao", SenhaDemo);
+        builder.UseSetting("Demonstracao:EntradaAutomatica", EntradaAutomatica ? "true" : "false");
+        builder.UseSetting("Login:TentativasPorMinuto", TentativasPorMinuto.ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
+
+    /// <summary>Senha das contas de demonstração nos testes (nunca a da hospedagem).</summary>
+    public const string SenhaDemo = "senha-dos-testes-2026";
+
+    /// <summary>Alto por padrão, para os testes de login não esbarrarem no limite.</summary>
+    protected virtual int TentativasPorMinuto => 1000;
+
+    protected virtual bool EntradaAutomatica => true;
 
     /// <summary>Contexto do banco "como" uma conta, com os filtros de visibilidade reais.</summary>
     public MareDbContext Contexto(IContextoUsuario contexto) =>
@@ -40,8 +51,8 @@ public class FabricaComBanco : WebApplicationFactory<Program>, IAsyncLifetime
             contexto);
 
     /// <summary>Cliente em HTTPS (os cookies da sessão serão Secure), guardando os cookies entre chamadas.</summary>
-    public HttpClient NovoCliente() =>
-        CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), HandleCookies = true });
+    public ClienteMare NovoCliente() =>
+        new(CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), HandleCookies = true }));
 
     public new async Task DisposeAsync()
     {
@@ -50,10 +61,45 @@ public class FabricaComBanco : WebApplicationFactory<Program>, IAsyncLifetime
     }
 }
 
+/// <summary>Testes que só leem: compartilham um banco com o seed intacto.</summary>
 [CollectionDefinition(Nome)]
 public sealed class ColecaoApi : ICollectionFixture<FabricaComBanco>
 {
     public const string Nome = "api com banco";
+}
+
+/// <summary>Banco próprio para os testes que gravam, para não mexer no seed dos outros.</summary>
+public sealed class FabricaEscrita : FabricaComBanco;
+
+[CollectionDefinition(Nome)]
+public sealed class ColecaoEscrita : ICollectionFixture<FabricaEscrita>
+{
+    public const string Nome = "api com banco que grava";
+}
+
+/// <summary>Limite de login baixo, para provar o 429.</summary>
+public sealed class FabricaLimiteBaixo : FabricaComBanco
+{
+    public const int Limite = 3;
+    protected override int TentativasPorMinuto => Limite;
+}
+
+[CollectionDefinition(Nome)]
+public sealed class ColecaoLimite : ICollectionFixture<FabricaLimiteBaixo>
+{
+    public const string Nome = "api com limite baixo";
+}
+
+/// <summary>Entrada automática da demonstração desligada, como em produção.</summary>
+public sealed class FabricaSemEntradaAutomatica : FabricaComBanco
+{
+    protected override bool EntradaAutomatica => false;
+}
+
+[CollectionDefinition(Nome)]
+public sealed class ColecaoSemEntradaAutomatica : ICollectionFixture<FabricaSemEntradaAutomatica>
+{
+    public const string Nome = "api sem entrada automática";
 }
 
 /// <summary>Contexto de usuário fixo, para os testes que falam direto com o banco.</summary>
