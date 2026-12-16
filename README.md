@@ -2,7 +2,7 @@
 
 Protótipo da M.A.R.E (Monitoramento de Alertas e Registros de Erosões), da equipe L'acqua by LAMIT, para o Demoday do Salvador LAB 2026.
 
-Ele conta a solução inteira numa demo guiada de cerca de 40 segundos: o relato do pescador no WhatsApp, a nota de confiança, o ponto no mapa real, o alerta para o gestor público e o indicador da empresa que paga.
+Ele mostra a solução inteira: o relato do pescador no WhatsApp, a nota de confiança, o ponto no mapa real, o alerta para o gestor público e o indicador da empresa que paga.
 
 > **A interface se apresenta como produto final, mas é uma versão de apresentação.** O agente de WhatsApp ainda não está em produção e nenhum relato é real. As telas não levam rótulos de exemplo: o que é real, encenado, de exemplo ou proposta está na folha **Sobre esta versão** (ícone (i) no topo) e na tabela [O que é real e o que é simulado](#o-que-é-real-e-o-que-é-simulado).
 
@@ -28,7 +28,7 @@ npm run build     # gera dist/
 npm run preview   # serve dist/ como em produção (com service worker)
 ```
 
-Atalhos de URL: `/#pescador`, `/#mapa`, `/#gestor`, `/#empresa`. Para abrir já rodando a demo, use `/?demo`.
+Atalhos de URL: `/#pescador`, `/#mapa`, `/#gestor`, `/#empresa`.
 
 ## Como publicar (Vercel do Arthur)
 
@@ -117,19 +117,15 @@ Faixas: 75 ou mais, confiança alta (entra no indicador); de 50 a 74, média; ab
 
 **Índice de estabilidade do território:** 100 menos 10 pontos por metro médio de recuo nos pontos fixos do trecho.
 
-## Roteiro da demo (cerca de 40 segundos)
+## Simulação do relato
 
-A banca abre pelo QR code e toca em **Apresentar**, no topo, ou no chip **Relato desta madrugada**, dentro da conversa. Com `?demo` no fim da URL a demo começa sozinha. Não é preciso digitar nada. Uma legenda no rodapé explica cada passo, com botões para pausar e encerrar.
+Quem apresenta navega pelas abas. O botão **Simular relato**, no topo, ou o chip **Relato desta madrugada**, dentro da conversa, toca só a conversa do pescador, em cerca de 20 segundos:
 
-| Tempo | Passo | O que aparece |
-|---|---|---|
-| 0 a 11 s | 1. Relato | Seu Jorge (personagem) manda áudio, foto e localização. O agente transcreve e pergunta se entendeu certo. Ele confirma. |
-| 11 a 22 s | 2. Nota de confiança | O cartão da nota surge e a bandeira sobe no mastro fator por fator: localização, maré, onda, histórico e dois vizinhos confirmando. Chega a 88/100. O agente registra o relato e manda o alerta do trecho. |
-| 22 a 28 s | 3. Mapa público | O mapa voa até a Pituba e a bandeira nova é cravada no calçadão, sem o nome do relator. |
-| 28 a 34 s | 4. Gestor | Faixa de alerta: Trecho Pituba crítico, recuo de 7,8 m, aviso enviado a 23 pessoas. |
-| 34 a 40 s | 5. Empresa | O índice do território (placa azul) desce de 69 para 67 e a tela rola até a Rede Segura: o repasse de R$ 900 proposto à colônia entra em destaque. |
+1. Seu Jorge (personagem) manda áudio, foto e localização. O agente transcreve e pergunta se entendeu certo. Ele confirma.
+2. O cartão da nota surge e a bandeira sobe no mastro fator por fator: localização, maré, onda, histórico e dois vizinhos confirmando. Chega a 88/100.
+3. O agente registra o relato e manda o alerta do trecho.
 
-No fim aparece "Do relato ao repasse" com **Repetir** e **Explorar**. Tocar numa aba durante a demo encerra a demo.
+A tela não muda sozinha. No fim, o relato entra no mapa, o alerta do Trecho Pituba chega ao painel do gestor e o índice da empresa desce de 69 para 67, com o repasse proposto à colônia na Rede Segura. As abas que mudaram ganham um ponto vermelho. Entrar ou sair com uma conta não desfaz a simulação. Tocar em **Parar** durante a conversa volta tudo ao começo.
 
 **Fala sugerida para o pitch (30 s):** "O Seu Jorge vê a maré passar do calçadão da Pituba e manda um áudio. O agente confirma o que entendeu, cruza com a maré da Marinha, as ondas do Copernicus e os vizinhos, e dá nota 88. O ponto entra no mapa sem o nome dele. A prefeitura recebe o alerta antes da próxima maré grande, e a empresa que paga pelo trecho vê o indicador mudar, com parte do valor voltando para a colônia. Escaneiem o QR e vejam no celular de vocês."
 
@@ -154,18 +150,18 @@ No fim aparece "Do relato ao repasse" com **Repetir** e **Explorar**. Tocar numa
 |---|---|
 | Internet do auditório cai ou o 4G da banca está fraco | O app fica em cache depois da primeira visita. A costa de reserva aparece sozinha quando os tiles falham. A equipe deixa os próprios celulares com o app já aberto e o mapa visitado. |
 | QR code aponta para a URL errada ou para um preview que expirou | Usar só a URL de produção. Imprimir a URL curta embaixo do QR. Testar o QR impresso e projetado no dia 14. |
-| A Vercel fica fora do ar ou o deploy quebra | Ter um segundo deploy (GitHub Pages ou outro projeto na Vercel) com o mesmo build e, no último slide, um link reserva. Gravar um vídeo de 40 s da demo para rodar no telão. |
+| A Vercel fica fora do ar ou o deploy quebra | Ter um segundo deploy (GitHub Pages ou outro projeto na Vercel) com o mesmo build e, no último slide, um link reserva. Gravar um vídeo da navegação para rodar no telão. |
 | Celular antigo ou navegador incomum da banca | Build em ES2019, sem framework, cerca de 70 KB de JS comprimido. Testado em 375 px e no desktop. Se travar, o vídeo de reserva cobre. |
-| A banca toca numa aba no meio da demo | A demo encerra sem erro e as telas continuam navegáveis. O botão "Apresentar" recomeça do zero. |
+| A banca toca numa aba no meio da simulação | A conversa continua e, no fim, o relato chega às outras telas. O botão "Simular relato" recomeça do zero. |
 | Pergunta "isso já funciona?" | Resposta honesta, a mesma da folha "Sobre esta versão": o fluxo é encenado, as coordenadas e o mapa são reais, e o próximo passo é o piloto com a colônia de pescadores de Salvador. |
 | Bloqueio de tiles do OSM por excesso de uso | O tráfego da banca é pequeno e fica em cache. Se acontecer, a costa de reserva assume. |
 
 ## Estrutura
 
 ```
-index.html            casca do app (placa, abas, barra da demo)
+index.html            casca do app (placa e abas)
 src/main.js           navegação entre telas
-src/demo.js           roteiro do modo demo
+src/simulacao.js      simulação da conversa do pescador
 src/lib/store.js      modelo de dados único (as telas escutam mudanças)
 src/lib/modelo.js     regras: status, nota, índice, formatação
 src/lib/graficos.js   gráficos em SVG

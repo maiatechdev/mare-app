@@ -39,6 +39,7 @@ Objetivo: a M.A.R.E passa a ter backend em **C# e ASP.NET Core (.NET 10)**, com 
 | Em desenvolvimento, o Vite encaminha `/api` para a API em HTTPS (`https://localhost:7280`) | Os cookies da sessão e do antiforgery são `Secure`; pelo celular na rede local (`--host`, HTTP) o login não funciona, use o plano B ou o deploy | 16/12/2026 |
 | Tela Entrar como cartão centrado sobre uma cena de praia de tela cheia (céu, sol, mar e areia), com a placa azul no topo do cartão | Pedido do dono: login centralizado e com fundo do site; usa os tokens e a chapa da placa do DESIGN.md | 16/12/2026 |
 | Nomes das contas e organizações de exemplo sem "(demonstração)" e sem prefixo na faixa da sessão; o aviso de que são exemplo fica só na folha Sobre esta versão | Regra do DESIGN.md: nenhuma etiqueta de exemplo na tela, o que é exemplo é dito uma vez na folha Sobre | 16/12/2026 |
+| Sai a demo guiada de 40 s e a entrada automática no front; fica o botão "Simular relato", que toca só a conversa do pescador e manda o relato para o mapa, o gestor e a empresa sem trocar de tela | Pedido do dono: na apresentação ele navega pelas telas e entra com as contas. A simulação fica guardada no store e sobrevive a entrar e sair. A rota `POST /api/sessao/demonstracao` fica na API, desligada fora do ambiente de demonstração; no dia 19 o deploy a deixa desligada | 16/12/2026 |
 
 ## Estrutura
 
@@ -107,7 +108,7 @@ Erros em ProblemDetails com um campo `mensagem` em português. `401` sem sessão
 - `src/data/index.js` passa a carregar `/api/publico` antes de montar as telas. O formato dos dados não muda.
 - Com `VITE_API_SIMULADA=true`, continua lendo os JSON empacotados: é o plano B sem internet.
 - Tela **Entrar**. As abas Gestor e Empresa pedem sessão; `401` leva para Entrar.
-- Demo: ao tocar em **Apresentar**, entra com a conta de demonstração do gestor, carrega os dados, entra com a da empresa, carrega os dados, e só então roda os 40 segundos.
+- **Simular relato**: toca a conversa do pescador; quem apresenta entra com as contas e navega pelas abas.
 - O service worker não guarda nada de `/api`.
 
 ## Cronograma
@@ -122,4 +123,4 @@ Erros em ProblemDetails com um campo `mensagem` em português. `401` sem sessão
 | 20/12 | Ensaio e entrega |
 
 **Se o prazo apertar, corte nesta ordem:** o envio de aviso pelo gestor; o CI; a rota de um território específico.
-**Não corte:** login, isolamento e o teste dele, a demo de 40 segundos.
+**Não corte:** login, isolamento e o teste dele, a simulação do relato.

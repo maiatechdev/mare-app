@@ -95,7 +95,7 @@ components:
     textColor: "{colors.est-texto}"
     rounded: "{rounded.placa}"
     height: "44px"
-  botao-apresentar:
+  botao-simular:
     textColor: "{colors.papel}"
     rounded: "{rounded.placa}"
     padding: "0 12px 0 10px"
@@ -161,7 +161,7 @@ A interface se comporta como a sinalização de uma praia guarnecida, vista em p
 
 A densidade é de ficha técnica legível no celular: 375 px é o alvo, blocos empilhados com 14 px de respiro, números grandes em Barlow Condensed com algarismos tabulares, rótulos curtos em Barlow. A luz tem direção: vem do alto à esquerda, e toda sombra cai quente, difusa, para baixo e para a direita. O contorno de 2 px em tinta continua dando a forma das peças que importam; a sombra só diz que algo está sob o sol. Cor de status é sinal, não decoração.
 
-A interface é a do produto, não a de um protótipo: nenhuma etiqueta de exemplo ou simulação aparece na tela. O que é real, encenado, exemplo ou proposta é dito uma vez, na folha "Sobre esta versão" e no README. A demo guiada é um atalho de apresentador, discreto no topo.
+A interface é a do produto, não a de um protótipo: nenhuma etiqueta de exemplo ou simulação aparece na tela. O que é real, encenado, exemplo ou proposta é dito uma vez, na folha "Sobre esta versão" e no README. A simulação do relato é um atalho de apresentador, discreto no topo: toca a conversa do pescador e quem apresenta navega pelas abas.
 
 Recusa explícita: o painel azul-petróleo com cartões de KPI genéricos e pinos de mapa padrão.
 
@@ -184,7 +184,7 @@ Paleta de praia sinalizada: um azul de placa, areia e papel quentes, um céu e u
 
 ### Secondary
 - **Bandeira Vermelha** (bandeira-crit): status crítico, marcador de local, pulso de relato novo, ícone e fita listrada da faixa de alerta, queda do índice, ponto de novidade nas abas.
-- **Bandeira Amarela** (bandeira-aten): status de atenção, faixa de modo offline, progresso e título da barra da demo.
+- **Bandeira Amarela** (bandeira-aten): status de atenção e faixa de modo offline.
 - **Bandeira Verde** (bandeira-est): status estável, repasse que acabou de entrar.
 - **Fundos e textos de status** (crit-fundo, aten-fundo, est-fundo; crit-texto, aten-texto, est-texto): pares fundo claro mais texto escuro do mesmo matiz, usados em selos, pílulas de nota e no botão "feito"; o texto nunca usa a bandeira pura sobre fundo claro.
 
@@ -195,7 +195,7 @@ Paleta de praia sinalizada: um azul de placa, areia e papel quentes, um céu e u
 - **Mar** (mar): a água nos mapas (Leaflet, mapa de reserva, mapa do contrato) e o lavado azul no topo do cartão da nota.
 
 ### Neutral
-- **Tinta** (tinta): texto, contornos de 2 e 3 px, botão primário, barra da demo, cabeçalho do celular.
+- **Tinta** (tinta): texto, contornos de 2 e 3 px, botão primário, cabeçalho do celular.
 - **Tinta 2** (tinta-2): texto secundário, subtítulos, legendas.
 - **Tinta 3** (tinta-3): texto terciário, escala do mastro, abas inativas.
 - **Areia** (areia): fundo da página, sempre com o grão (`--grao`, feTurbulence a 16% num tom terra).
@@ -207,7 +207,7 @@ Paleta de praia sinalizada: um azul de placa, areia e papel quentes, um céu e u
 - **Realce Novo** (realce-novo): fundo da linha do histórico ou do aviso que acabou de chegar.
 
 ### Named Rules
-**The Bandeira Só Para Status Rule.** Vermelho, amarelo e verde existem para dizer crítico, atenção e estável. Não usar como acento decorativo. A única exceção construída é o amarelo na barra da demo (progresso e título), que é ferramenta do apresentador, não interface do produto. O sol da cena usa o seu próprio amarelo pálido (sol), nunca a bandeira.
+**The Bandeira Só Para Status Rule.** Vermelho, amarelo e verde existem para dizer crítico, atenção e estável. Não usar como acento decorativo. O sol da cena usa o seu próprio amarelo pálido (sol), nunca a bandeira.
 
 **The Par Fundo e Texto Rule.** Status sobre fundo claro usa sempre o par *-fundo com *-texto, nunca a bandeira pura como cor de texto.
 
@@ -224,7 +224,7 @@ Paleta de praia sinalizada: um azul de placa, areia e papel quentes, um céu e u
 ### Hierarchy
 - **Display** (700, 84px, 0.82, -0.02em): o número da nota ao lado do mastro. O índice da empresa sobe a 104px (0.8) dentro do painel azul; números de apoio em 30px (recuo do detalhe), 22 a 26px (resumos, saldos) e 18px (listas, contagens).
 - **Headline** (700, 30px, 1, 0.03em, caixa-alta): o título de tela pintado na placa; 36px a partir de 960px; no mapa, 24px no celular e 30px no desktop. Cabeçalho de detalhe em 24px, título da folha Sobre em 22px, marca na barra em 24px com 0.06em.
-- **Title** (700, 18px, 1.15, caixa-alta, 0.03em): título de bloco e de popup; faixa de alerta em 19px, passos em 17px, título da demo em 16px.
+- **Title** (700, 18px, 1.15, caixa-alta, 0.03em): título de bloco e de popup; faixa de alerta em 19px, passos em 17px.
 - **Body** (500, 15px, 1.45, tnum): texto geral; 15.5px a partir de 960px. Texto secundário em 13.5 a 14.5px; linhas limitadas a 60 a 70ch.
 - **Label** (600, 12.5px): abas, legendas, metadados, chip de maré (13px). Cabeçalhos de tabela em 12px 700 caixa-alta 0.03em; rótulo de medida nos cartões do histórico em 11px 600 caixa-alta 0.04em.
 
@@ -237,9 +237,9 @@ Paleta de praia sinalizada: um azul de placa, areia e papel quentes, um céu e u
 
 ## Layout
 
-Coluna única no celular, com margem lateral de 14px e conteúdo limitado a 1180px no desktop. Cada tela abre com a cena em largura total (título a 16px do topo, 40px de mar por baixo; 22 e 46px a partir de 960px), seguida do subtítulo e do conteúdo. Blocos se empilham com 14px entre si; dentro deles, padding de 16px. A barra de placa (56px) fica fixa no topo e, abaixo de 960px, as quatro abas ficam numa barra inferior fixa de 62px mais a área segura; o conteúdo reserva esse espaço e mais 112px quando a barra da demo está aberta.
+Coluna única no celular, com margem lateral de 14px e conteúdo limitado a 1180px no desktop. Cada tela abre com a cena em largura total (título a 16px do topo, 40px de mar por baixo; 22 e 46px a partir de 960px), seguida do subtítulo e do conteúdo. Blocos se empilham com 14px entre si; dentro deles, padding de 16px. A barra de placa (56px) fica fixa no topo e, abaixo de 960px, as quatro abas ficam numa barra inferior fixa de 62px mais a área segura; o conteúdo reserva esse espaço.
 
-A 720px o contrato vira duas colunas (1.2fr e 1fr), a barra da demo centraliza em 640px e a folha Sobre deixa de encostar no pé da tela. Abaixo de 720px o histórico do gestor deixa de ser tabela e vira cartões empilhados (data e nota na primeira linha, relato inteiro, medidas com rótulo), mostrando os 4 mais recentes e um botão "Ver histórico completo". A 960px as abas sobem para baixo da placa como faixa horizontal de 52px, o chip de maré aparece na barra, o pescador vira grade de celular (360 a 430px) mais coluna lateral fixa, o gestor vira 380px de lista mais detalhe e a empresa vira duas colunas. Abaixo de 380px o subtítulo da barra some e os filtros quebram em 2 colunas.
+A 720px o contrato vira duas colunas (1.2fr e 1fr) e a folha Sobre deixa de encostar no pé da tela. Abaixo de 720px o histórico do gestor deixa de ser tabela e vira cartões empilhados (data e nota na primeira linha, relato inteiro, medidas com rótulo), mostrando os 4 mais recentes e um botão "Ver histórico completo". A 960px as abas sobem para baixo da placa como faixa horizontal de 52px, o chip de maré aparece na barra, o pescador vira grade de celular (360 a 430px) mais coluna lateral fixa, o gestor vira 380px de lista mais detalhe e a empresa vira duas colunas. Abaixo de 380px o subtítulo da barra some e os filtros quebram em 2 colunas.
 
 O mapa não tem cena: ocupa a largura toda, com altura calculada a partir da viewport e uma borda de 3px em tinta no pé; a placa do título fica sobreposta no canto superior esquerdo, alinhada à coluna de 1180px, com uma etiqueta de lugar logo abaixo. Os tiles são dessaturados (`saturate(.62) brightness(1.03)`) para que as bandeiras e a linha do contrato liderem.
 
@@ -249,7 +249,7 @@ Profundidade de luz de sol: um sol alto à esquerda projeta sombras quentes (ter
 
 ### Shadow Vocabulary
 - **Sombra** (`box-shadow: 0 1px 0 rgba(84,62,24,.07), 4px 8px 20px -10px rgba(84,62,24,.34)`): blocos, figuras das pranchas, botões e controles do mapa, etiqueta de lugar no mapa.
-- **Sombra Alta** (`box-shadow: 0 2px 0 rgba(84,62,24,.08), 10px 18px 36px -16px rgba(64,46,16,.5)`): placa do título, cartão da nota, faixa de alerta, moldura do celular, popup do mapa, barra da demo, folha Sobre.
+- **Sombra Alta** (`box-shadow: 0 2px 0 rgba(84,62,24,.08), 10px 18px 36px -16px rgba(64,46,16,.5)`): placa do título, cartão da nota, faixa de alerta, moldura do celular, popup do mapa, folha Sobre.
 - **Chapa Pintada** (`box-shadow: inset 0 2px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.12)`): brilho e escurecimento internos da placa do título, somados à Sombra Alta.
 - **Sombra de Balão** (`box-shadow: 0 1px 1px rgba(20,25,28,.12)`): mensagens e campo da conversa.
 - **Sombra de Pano** (`filter: drop-shadow(3px 4px 3px rgba(20,25,28,.3))`): a bandeira do mastro; o marcador do mapa usa `drop-shadow(0 1px 1px rgba(20,25,28,.35))`.
@@ -261,7 +261,7 @@ Profundidade de luz de sol: um sol alto à esquerda projeta sombras quentes (ter
 
 ## Shapes
 
-Cantos de placa: 4px em botões, campos e controles; 6px na placa pintada do título; 8px nos blocos, popups, faixa de alerta e barra da demo; 12px na folha Sobre; 3px em selos, pílulas e etiquetas; 18px só na moldura do celular, que tem aro duplo escuro de aparelho. Pílulas totalmente arredondadas ficam no mundo do celular e da barra (chip de maré, campo e microfone do compositor, chip "Relato desta madrugada"). Balões de conversa com 10px e um canto de 3px do lado de quem fala.
+Cantos de placa: 4px em botões, campos e controles; 6px na placa pintada do título; 8px nos blocos, popups, e faixa de alerta; 12px na folha Sobre; 3px em selos, pílulas e etiquetas; 18px só na moldura do celular, que tem aro duplo escuro de aparelho. Pílulas totalmente arredondadas ficam no mundo do celular e da barra (chip de maré, campo e microfone do compositor, chip "Relato desta madrugada"). Balões de conversa com 10px e um canto de 3px do lado de quem fala.
 
 A forma assinatura é a bandeira recortada (`clip-path: polygon(0 0, 100% 0, 72% 50%, 100% 100%, 0 100%)`; 78% no entalhe da bandeira do mastro), que aparece no selo de status, no mastro e no marcador do mapa. A placa pintada tem quatro rebites desenhados nos cantos (anel azul-escuro, miolo claro) e, dentro da cena, dois postes de madeira de 7px que descem 34px até a areia. O mar da cena é um SVG de três ondas sobrepostas terminando numa linha de espuma branca. Bordas tracejadas marcam limite ou proposta: a linha de 75 no mastro, o rótulo de território proposto no mapa, a lista de próximos territórios, a separação da transcrição.
 
@@ -274,7 +274,7 @@ Botões de placa: retos, contornados, de toque largo.
 - **Hover / Focus:** sobe 1px e clareia para #2A3236; ao pressionar desce 1px. Foco com anel de 3px azul placa a 2px de distância. Desabilitado a 45% de opacidade.
 - **Secondary:** fundo papel com texto tinta e a mesma borda; hover vai para chão.
 - **Feito:** depois de uma ação concluída (equipe avisada), o botão vira o par estável (est-fundo, texto e borda est-texto) e para de responder.
-- **Apresentar (demo):** na barra azul, contorno de 1.5px branco a 55%, fundo transparente, Barlow Condensed 700 15px caixa-alta com 0.06em e ícone de 13px; hover ganha véu branco de 12% e borda cheia. Rodando, inverte para fundo branco com ícone vermelho. É o elemento mais quieto da barra.
+- **Simular relato:** na barra azul, contorno de 1.5px branco a 55%, fundo transparente, Barlow Condensed 700 15px caixa-alta com 0.06em e ícone de 13px; hover ganha véu branco de 12% e borda cheia. Rodando, inverte para fundo branco com ícone vermelho. É o elemento mais quieto da barra.
 - **Sobre esta versão:** botão-ícone (i) de 44px sem fundo na barra, em azul-gelo, com véu branco no hover; abre a folha Sobre.
 
 ### Chips (selos de status)
@@ -297,7 +297,7 @@ Botões de placa: retos, contornados, de toque largo.
 - **Celular:** barra inferior fixa em papel com borda superior de 2px em tinta, 4 colunas, ícone de 22px sobre rótulo de 12.5px 600 em tinta-3. Ativa: texto azul placa escuro e régua de 4px azul placa no topo.
 - **Desktop (960px ou mais):** faixa horizontal sob a placa, borda inferior de 1px em linha, ícone ao lado do rótulo em 15px, régua ativa embaixo.
 - **Novidade:** ponto vermelho de 9px com aro branco.
-- **Barra de placa:** marca (bandeira branca e nome condensado), subtítulo em azul-gelo, depois chip de maré, botão Sobre e botão Apresentar.
+- **Barra de placa:** marca (bandeira branca e nome condensado), subtítulo em azul-gelo, depois chip de maré, botão Sobre e botão Simular relato.
 
 ### Cena de abertura (assinatura)
 Cabeçalho de toda tela exceto o mapa: céu em degradê vertical (ceu-1 para ceu-2, dissolvendo em transparente), sol de 58px a 13% da direita com halo largo, mar em SVG de 50px (58px no desktop) com três ondas mar-1, mar-2 e mar-3 e linha de espuma, e a placa do título à esquerda. O subtítulo da tela vem logo abaixo, já sobre a areia, em 14px tinta-2 até 60ch.
@@ -318,16 +318,13 @@ Cada ponto do mapa é uma bandeira em SVG; um relato novo entra caindo e cravand
 Bloco de 2px em tinta sobre crit-fundo, com Sombra Alta e uma fita de obra de 7px no topo (listras a -45° em bandeira vermelha e tinta). Ícone branco em quadrado vermelho de 40px, título em condensada caixa-alta 19px, contagem regressiva até a próxima maré grande numa pílula de papel translúcido com ícone de onda azul, e a ação "Avisar equipe do trecho" que vira o botão Feito.
 
 ### Conversa (celular)
-Moldura de celular (2px tinta, 18px, aro duplo de aparelho) com cabeçalho em degradê de tinta, fundo pontilhado em retícula de 14px, balões de 10px, mensagem de alerta com borda de 2px tinta sobre amarelo claro. No pé, um compositor no estilo do WhatsApp: campo-pílula de 40px em papel com ícone de câmera e microfone redondo azul placa. Antes da demo, um chip-pílula de 52px "Relato desta madrugada" com botão de play azul e um anel que pulsa convida a tocar.
+Moldura de celular (2px tinta, 18px, aro duplo de aparelho) com cabeçalho em degradê de tinta, fundo pontilhado em retícula de 14px, balões de 10px, mensagem de alerta com borda de 2px tinta sobre amarelo claro. No pé, um compositor no estilo do WhatsApp: campo-pílula de 40px em papel com ícone de câmera e microfone redondo azul placa. Antes da simulação, um chip-pílula de 52px "Relato desta madrugada" com botão de play azul e um anel que pulsa convida a tocar.
 
 ### Folha Sobre esta versão
 `<dialog>` que sobe do pé da tela no celular (centrado a partir de 720px), até 520px, papel com 2px de tinta, cantos de 12px, Sombra Alta, fundo escurecido a 55% em tinta. Lista o que é real, encenado, exemplo e proposta, com divisores em chão-2 e um botão primário "Entendi".
 
 ### Entrar (Gestor e Empresa)
-Palco da altura da tela visível, entre a barra e as abas, com uma praia vista da areia: céu em degradê, sol com halo, mar em três faixas do fundo (mar-3, no horizonte) ao raso (mar-1), linha de espuma e areia molhada, e por baixo a areia da página. No centro, um cartão de papel de até 400px (420px no desktop) com 2px de tinta, cantos de 8px e Sombra Alta. O topo do cartão é a chapa da placa (degradê, rebites, borda inferior de 3px em tinta) com o rótulo "Área restrita" em azul-gelo e o título da área em headline. Campos de 48px, botão de mostrar a senha dentro do campo, botão primário largo e um rodapé em chão com o escudo em azul placa. Sem etiqueta de exemplo e sem dica de demo.
-
-### Barra da demo
-Painel tinta flutuante com Sombra Alta, cinco segmentos de progresso que enchem em amarelo, título amarelo em condensada caixa-alta e botões quadrados de 44px translúcidos. Só existe enquanto o apresentador roda a demo.
+Palco da altura da tela visível, entre a barra e as abas, com uma praia vista da areia: céu em degradê, sol com halo, mar em três faixas do fundo (mar-3, no horizonte) ao raso (mar-1), linha de espuma e areia molhada, e por baixo a areia da página. No centro, um cartão de papel de até 400px (420px no desktop) com 2px de tinta, cantos de 8px e Sombra Alta. O topo do cartão é a chapa da placa (degradê, rebites, borda inferior de 3px em tinta) com o rótulo "Área restrita" em azul-gelo e o título da área em headline. Campos de 48px, botão de mostrar a senha dentro do campo, botão primário largo e um rodapé em chão com o escudo em azul placa. Sem etiqueta de exemplo e sem dica de atalho.
 
 ## Do's and Don'ts
 
@@ -344,13 +341,13 @@ Painel tinta flutuante com Sombra Alta, cinco segmentos de progresso que enchem 
 
 ### Don't:
 - **Don't** pôr etiquetas de exemplo, simulação ou protótipo na tela (selos, faixas, rótulos tracejados), nem afirmar em qualquer tela que o agente já está em produção.
-- **Don't** usar vermelho, amarelo ou verde fora de status (exceção: progresso e título da barra da demo).
+- **Don't** usar vermelho, amarelo ou verde fora de status.
 - **Don't** pôr a bandeira pura como cor de texto sobre fundo claro; use o par *-texto.
 - **Don't** voltar ao chão cinza frio ou ao branco puro; o chão é areia com grão e a superfície é papel quente.
 - **Don't** montar painel azul-petróleo com cartões de KPI soltos nem pinos genéricos no mapa.
 - **Don't** usar sombra dura deslocada nem sombra cinza neutra; a profundidade vem do contorno e da sombra de sol.
 - **Don't** usar Barlow Condensed em texto corrido ou em caixa baixa.
-- **Don't** dar destaque visual à demo: o botão Apresentar é contorno discreto, nunca o elemento mais forte da barra.
+- **Don't** dar destaque visual à simulação: o botão Simular relato é contorno discreto, nunca o elemento mais forte da barra.
 
 ## Known Drift
 
