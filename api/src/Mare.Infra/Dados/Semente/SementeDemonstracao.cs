@@ -10,14 +10,14 @@ namespace Mare.Infra.Dados.Semente;
 public static class OrganizacoesDemonstracao
 {
     public const string GestaoId = "gestao-demonstracao";
-    public const string GestaoNome = "Gestão pública (demonstração)";
+    public const string GestaoNome = "Gestão pública da orla";
 
     /// <summary>Empresa do contrato do Trecho Pituba (o cliente do T1 em territorios.json).</summary>
     public const string EmpresaT1Id = "empresa-t1";
 
     /// <summary>Segunda empresa, sem contrato nenhum: prova o isolamento entre empresas.</summary>
     public const string EmpresaSemContratoId = "empresa-sem-contrato";
-    public const string EmpresaSemContratoNome = "Outra empresa (demonstração, sem contrato)";
+    public const string EmpresaSemContratoNome = "Empresa sem contrato";
 }
 
 /// <summary>

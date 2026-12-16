@@ -19,9 +19,9 @@ public static class ContasDemonstracao
 
     public static readonly IReadOnlyList<Conta> Todas =
     [
-        new(EmailGestor, "Gestor (demonstração)", OrganizacoesDemonstracao.GestaoId, Papel.Gestor),
-        new(EmailEmpresa, "Empresa do Trecho Pituba (demonstração)", OrganizacoesDemonstracao.EmpresaT1Id, Papel.Empresa),
-        new(EmailEmpresaSemContrato, "Outra empresa (demonstração)", OrganizacoesDemonstracao.EmpresaSemContratoId, Papel.Empresa),
+        new(EmailGestor, "Equipe de monitoramento costeiro", OrganizacoesDemonstracao.GestaoId, Papel.Gestor),
+        new(EmailEmpresa, "Responsável ambiental", OrganizacoesDemonstracao.EmpresaT1Id, Papel.Empresa),
+        new(EmailEmpresaSemContrato, "Responsável ambiental", OrganizacoesDemonstracao.EmpresaSemContratoId, Papel.Empresa),
     ];
 
     /// <summary>A conta que a entrada automática da demo usa para cada papel.</summary>
