@@ -12,8 +12,99 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F5FBF'/%3E%3Cpath d='M10 6v21' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M11 7h12l-3.4 4.4L23 16H11z' fill='%23D8281E' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
   <link rel="preload" href="/fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Abertura uma vez por sessão; sem ela, a página abre direto.
+    try { if (sessionStorage.getItem('mare.abertura')) document.documentElement.classList.add('sem-abertura'); else document.documentElement.classList.add('abrindo'); } catch (e) { document.documentElement.classList.add('abrindo'); }
+  </script>
+  <style>
+    /* Abertura: a maré traz a placa. Fica aqui para pintar antes do CSS do app. */
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/barlow-condensed-700-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Barlow"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/barlow-600-latin.woff2") format("woff2"); }
+    html.abrindo, html.abrindo body { overflow: hidden; }
+    .sem-abertura .abertura, .sem-abertura .ab-mare { display: none; }
+    .abertura { position: fixed; inset: 0; z-index: 1000; overflow: hidden; cursor: pointer;
+      background: linear-gradient(180deg, #CFE1F4 0%, #E3ECF3 30%, #F3EEE2 47%, #F1E9D8 48%);
+      animation: ab-falha .4s 9s forwards; }
+    .ab-sol { position: absolute; right: 15%; top: 17%; width: clamp(64px, 11vmin, 110px); aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, #FFF3CC 0 34%, #F9D77E 35% 58%, rgba(249,215,126,0) 59%), radial-gradient(circle, rgba(249,215,126,.55), rgba(249,215,126,0) 70%);
+      box-shadow: 0 0 90px 40px rgba(249,215,126,.35); animation: ab-sol 1.3s cubic-bezier(.16,1,.3,1) both; }
+    .ab-mar { position: absolute; left: 0; right: 0; top: 45%; height: 30%; width: 100%; display: block; overflow: visible; }
+    .ab-mar .f { animation: ab-onda .8s cubic-bezier(.16,1,.3,1) both, ab-balanco 3.2s ease-in-out infinite alternate; }
+    .ab-mar .f3 { animation-delay: .05s, .9s; }
+    .ab-mar .f2 { animation-delay: .2s, 1.1s; }
+    .ab-mar .f1 { animation-delay: .35s, 1.3s; }
+    .ab-espuma { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: ab-traco 1s .55s cubic-bezier(.16,1,.3,1) forwards; }
+    .ab-placa { position: absolute; left: 50%; bottom: 17%; display: flex; flex-direction: column; align-items: center;
+      transform: translateX(-50%); animation: ab-finca .75s .55s cubic-bezier(.34,1.45,.64,1) both; }
+    .ab-chapa { position: relative; display: flex; align-items: center; gap: clamp(10px, 2vmin, 18px); padding: clamp(12px, 2.2vmin, 20px) clamp(20px, 4vmin, 36px);
+      background: linear-gradient(180deg, #2A6BCC, #1F5FBF 60%, #1B56AE); color: #fff; border: 3px solid #14191C; border-radius: 6px;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.12), 0 2px 0 rgba(84,62,24,.08), 14px 24px 44px -18px rgba(64,46,16,.55); }
+    .ab-chapa::before { content: ""; position: absolute; inset: 6px; pointer-events: none; background:
+      radial-gradient(circle at 3px 3px, #E9EEF5 0 2px, #0E3A7A 2.6px, transparent 3.2px) left top / 7px 7px no-repeat,
+      radial-gradient(circle at 3px 3px, #E9EEF5 0 2px, #0E3A7A 2.6px, transparent 3.2px) right top / 7px 7px no-repeat,
+      radial-gradient(circle at 3px 3px, #E9EEF5 0 2px, #0E3A7A 2.6px, transparent 3.2px) left bottom / 7px 7px no-repeat,
+      radial-gradient(circle at 3px 3px, #E9EEF5 0 2px, #0E3A7A 2.6px, transparent 3.2px) right bottom / 7px 7px no-repeat; }
+    .ab-logo { width: clamp(36px, 7.5vmin, 64px); height: auto; overflow: visible; filter: drop-shadow(0 2px 0 rgba(10,30,70,.35)); }
+    .ab-pano { transform-box: fill-box; transform-origin: left center; animation: ab-ice .6s 1.1s cubic-bezier(.16,1,.3,1) both, ab-tremula 1.4s 1.7s ease-in-out 1; }
+    .ab-nome { display: flex; font: 700 clamp(50px, 11vmin, 96px)/.9 "Barlow Condensed", "Barlow", system-ui, sans-serif; letter-spacing: .05em; text-shadow: 0 3px 0 rgba(10,30,70,.35); }
+    .ab-nome span { display: inline-block; animation: ab-letra .5s cubic-bezier(.16,1,.3,1) both; }
+    .ab-postes { display: flex; justify-content: space-between; width: 62%; height: clamp(90px, 24vh, 230px); margin-top: -3px; position: relative; z-index: -1; }
+    .ab-postes i { width: 9px; height: 100%; border-radius: 0 0 2px 2px; background: linear-gradient(90deg, #3B2A16, #6E5233 45%, #3B2A16); box-shadow: 5px 6px 10px -5px rgba(64,46,16,.5); }
+    .ab-postes::after { content: ""; position: absolute; left: -12%; right: -12%; bottom: -8px; height: 16px; border-radius: 50%; background: radial-gradient(ellipse, rgba(84,62,24,.28), rgba(84,62,24,0) 70%); }
+    .ab-sub { position: absolute; left: 0; right: 0; bottom: 6%; padding: 0 20px; text-align: center; color: #4A5459;
+      font: 600 clamp(13px, 2vmin, 16px)/1.35 "Barlow", system-ui, sans-serif; letter-spacing: .02em; animation: ab-letra .7s 1.6s cubic-bezier(.16,1,.3,1) both; }
+    .ab-sub b { display: block; color: #14191C; font: 700 clamp(15px, 2.4vmin, 19px)/1.2 "Barlow Condensed", "Barlow", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+    .abertura.saindo .ab-mar .f, .abertura.saindo .ab-pano { animation-play-state: paused; }
+    /* A maré sobe e lava a tela. */
+    .ab-mare { position: fixed; left: 0; right: 0; top: 0; height: 150vh; z-index: 1001; pointer-events: none; transform: translateY(calc(100vh + 90px));
+      background: linear-gradient(180deg, #A9CBEB 0, #5E97D0 30%, #2F6CA3 100%); }
+    .ab-mare svg { position: absolute; left: 0; width: 100%; height: 70px; display: block; }
+    .ab-mare .topo { bottom: 100%; margin-bottom: -1px; }
+    .ab-mare .pe { top: 100%; margin-top: -1px; }
+    .ab-mare.subindo { animation: ab-mare 1.15s cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes ab-sol { from { transform: translateY(70px); opacity: 0; } }
+    @keyframes ab-onda { from { transform: translateY(40px); opacity: 0; } }
+    @keyframes ab-balanco { to { transform: translateY(-5px); } }
+    @keyframes ab-traco { to { stroke-dashoffset: 0; } }
+    @keyframes ab-finca { from { transform: translateX(-50%) translateY(-70vh); } }
+    @keyframes ab-ice { from { transform: translateY(26px) scaleX(.2); opacity: 0; } }
+    @keyframes ab-tremula { 30% { transform: skewY(-6deg) scaleX(.94); } 60% { transform: skewY(4deg); } }
+    @keyframes ab-letra { from { transform: translateY(14px); opacity: 0; } }
+    @keyframes ab-mare { to { transform: translateY(-160vh); } }
+    @keyframes ab-falha { to { opacity: 0; visibility: hidden; } }
+    @media (min-width: 960px) { .ab-mar { top: 47%; height: 27%; } .ab-placa { bottom: 16%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .abertura *, .abertura *::before, .abertura *::after { animation: none !important; }
+      .ab-espuma { stroke-dashoffset: 0; }
+      .abertura { transition: opacity .25s; }
+    }
+  </style>
 </head>
 <body>
+  <div class="abertura" id="abertura" aria-hidden="true">
+    <span class="ab-sol"></span>
+    <svg class="ab-mar" viewBox="0 0 1440 300" preserveAspectRatio="none">
+      <path class="f f3" d="M0 10 C360 4 1080 4 1440 10 V300 H0 Z" fill="#2F6CA3"/>
+      <path class="f f2" d="M0 86 C200 72 400 100 640 86 S1080 70 1280 90 S1410 92 1440 84 V300 H0 Z" fill="#5E97D0"/>
+      <path class="f f1" d="M0 168 C240 154 480 184 720 170 S1190 152 1440 174 V300 H0 Z" fill="#A9CBEB"/>
+      <path d="M0 262 C120 270 260 254 420 264 S760 280 940 266 S1260 252 1440 262 V300 H0 Z" fill="#F1E9D8"/>
+      <path d="M0 268 C120 276 260 260 420 270 S760 286 940 272 S1260 258 1440 268 V276 C1260 266 1100 280 940 280 S600 270 420 278 S120 284 0 276 Z" fill="#E6DAC0"/>
+      <path class="ab-espuma" d="M0 262 C120 270 260 254 420 264 S760 280 940 266 S1260 252 1440 262" stroke="#fff" stroke-width="3.5" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M90 50 C170 46 230 52 310 50 M880 40 C960 36 1030 42 1110 40 M420 130 C500 126 560 132 640 130 M1130 124 C1200 120 1260 126 1330 124 M240 214 C320 210 380 216 450 214 M900 222 C980 218 1040 224 1120 222" stroke="#fff" stroke-width="2" fill="none" opacity=".4" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="ab-placa">
+      <div class="ab-chapa">
+        <svg class="ab-logo" viewBox="0 0 28 36" aria-hidden="true"><path d="M5 2v32" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path class="ab-pano" d="M6.3 3h18l-4.6 6.2 4.6 6.2h-18z" fill="#fff"/></svg>
+        <p class="ab-nome"><span style="animation-delay:1.15s">M</span><span style="animation-delay:1.22s">.</span><span style="animation-delay:1.29s">A</span><span style="animation-delay:1.36s">.</span><span style="animation-delay:1.43s">R</span><span style="animation-delay:1.5s">.</span><span style="animation-delay:1.57s">E</span></p>
+      </div>
+      <div class="ab-postes"><i></i><i></i></div>
+    </div>
+    <p class="ab-sub"><b>Monitoramento de Alertas e Registros de Erosões</b>Do relato do pescador ao alerta da orla</p>
+  </div>
+  <div class="ab-mare" id="abMare" aria-hidden="true">
+    <svg class="topo" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 C180 20 360 56 560 38 S940 18 1140 40 S1380 52 1440 36 V70 H0 Z" fill="#A9CBEB"/><path d="M0 40 C180 20 360 56 560 38 S940 18 1140 40 S1380 52 1440 36" stroke="#fff" stroke-width="3" fill="none" opacity=".95" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="pe" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 0 H1440 V30 C1260 48 1080 18 880 34 S480 52 300 32 S80 26 0 36 Z" fill="#2F6CA3"/></svg>
+  </div>
   <a class="pular-link" href="#conteudo">Ir para o conteúdo</a>
 
   <header class="placa">

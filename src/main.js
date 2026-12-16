@@ -4,6 +4,7 @@
 import './styles.css';
 import { aplicarPublico, aplicarGestor, aplicarEmpresa } from './data/index.js';
 import { api } from './lib/api.js';
+import { fecharAbertura } from './lib/abertura.js';
 
 const pescador = document.getElementById('tela-pescador');
 pescador.innerHTML = '<p class="carregando" role="status">Carregando os dados da orla…</p>';
@@ -38,4 +39,5 @@ function falha(mensagem) {
 
 carregarDados()
   .then((sessao) => import('./app.js').then((app) => app.iniciar(sessao)))
-  .catch((e) => falha(e.message));
+  .catch((e) => falha(e.message))
+  .finally(fecharAbertura);
