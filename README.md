@@ -1,12 +1,42 @@
 # M.A.R.E
 
-M.A.R.E (Monitoramento de Alertas e Registros de Erosões), da equipe L'acqua by LAMIT, para o Demoday do Salvador LAB 2026. Front em Vite e JavaScript puro; API em C# e ASP.NET Core (.NET 10) com PostgreSQL e login para o gestor e a empresa.
+**Monitoramento de Alertas e Registros de Erosões**, da equipe L'acqua by LAMIT.
 
-Ele mostra a solução inteira: o relato do pescador no WhatsApp, a nota de confiança, o ponto no mapa real, o alerta para o gestor público e o indicador da empresa que paga.
+| | Endereço |
+|---|---|
+| Aplicação online | https://mare-app-drab.vercel.app |
+| API publicada | https://mare-api-01q6.onrender.com (saúde em `/saude`) |
+| URL reserva, sem API | https://mare-reserva.vercel.app |
 
 > **A interface se apresenta como produto final, mas é uma versão de apresentação.** O agente de WhatsApp ainda não está em produção e nenhum relato é real. As telas não levam rótulos de exemplo: o que é real, encenado, de exemplo ou proposta está na folha **Sobre esta versão** (ícone (i) no topo) e na tabela [O que é real e o que é simulado](#o-que-é-real-e-o-que-é-simulado).
 
-## Telas
+**Conteúdo:** [Descrição do projeto](#descrição-do-projeto) · [Documentação funcional](#documentação-funcional) · [Tecnologias utilizadas](#tecnologias-utilizadas) · [Instruções de execução](#instruções-de-execução) · [Endpoints da API](#endpoints-da-api) · [Testar a API no Postman](#testar-a-api-no-postman) · [Ambientes](#ambientes) · [Como publicar](#como-publicar) · [Estrutura](#estrutura)
+
+## Descrição do projeto
+
+A M.A.R.E é um sistema web de monitoramento participativo da erosão costeira. Pescadores e marisqueiras relatam o que veem na praia; o sistema dá a cada relato uma nota de confiança, cruzando o relato com a maré, a onda, os vizinhos e o histórico do ponto, e transforma o resultado em ponto no mapa público, em alerta para o gestor público e em indicador para a empresa que financia o monitoramento do trecho.
+
+O repositório tem duas partes:
+
+- **Front** (raiz do repositório): aplicativo web em Vite e JavaScript puro, mobile first, instalável e com cache para uso com sinal fraco.
+- **API** (`api/`): API REST em C# e ASP.NET Core (.NET 10) com PostgreSQL, login com sessão em cookie para o gestor e a empresa, e regras de visibilidade por organização aplicadas no banco.
+
+## Documentação funcional
+
+### Objetivo do sistema
+
+Quem vive na costa vê a erosão avançar a cada maré grande, mas esse saber não chega a quem decide onde conter a erosão ou onde não construir. O objetivo da M.A.R.E é fazer essa ponte: receber o relato de quem está na praia, medir o quanto ele é confiável, registrar o ponto sem expor quem relatou e avisar, a tempo, o poder público e a empresa responsável pelo trecho.
+
+### Perfis de usuário
+
+| Perfil | Precisa de conta? | O que pode fazer |
+|---|---|---|
+| Pescador | não | Relata pelo WhatsApp (nesta versão, conversa encenada) e recebe de volta o alerta do trecho |
+| Público | não | Vê o mapa, os pontos monitorados e os relatos, sem nomes, contratos ou valores |
+| Gestor público | sim (`gestor`) | Vê todos os territórios, alertas, recuos e relatos; publica avisos à comunidade; imprime relatório |
+| Empresa | sim (`empresa`) | Vê só o território que contratou: índice de estabilidade, relatório auditável e repasses da Rede Segura |
+
+### Funcionalidades principais
 
 | Tela | Para quem | O que mostra |
 |---|---|---|
@@ -14,10 +44,37 @@ Ele mostra a solução inteira: o relato do pescador no WhatsApp, a nota de conf
 | Mapa | público | Mapa Leaflet com tiles do OpenStreetMap, pontos fixos nas coordenadas reais, trechos monitorados, camada "Próximos territórios" |
 | Gestor | prefeituras, Estado e Defesa Civil | Alerta do trecho crítico, indicadores, filtros, recuo acumulado, recortes de satélite do ponto fixo maré a maré, histórico de relatos, relatório imprimível, avisos à comunidade |
 | Empresa | quem paga | Índice do território contratado, trecho de 5,5 km, relatório auditável (PDF e CSV), Rede Segura, próximos territórios |
+| Entrar | gestor e empresa | Login por e-mail e senha, sessão de 8 horas renovada com o uso, botão de sair |
+
+Além das telas: o botão **Simular relato** encena o fluxo completo do relato e mostra o efeito dele no mapa, no painel do gestor e no índice da empresa (ver [Simulação do relato](#simulação-do-relato)).
+
+### Regras de negócio
+
+1. **Nota de confiança.** Cada relato recebe uma nota de 0 a 100, soma de cinco fatores: localização (até 20), maré no horário (até 25), altura de onda (até 20), vizinhos que confirmaram (até 20) e histórico do ponto (até 15). Com 75 ou mais, a confiança é alta e o relato entra no indicador; de 50 a 74, média; abaixo de 50, o relato fica em revisão.
+2. **Status do ponto fixo.** Pelo recuo acumulado da linha da maré: crítico com 4 m ou mais, atenção de 2 a 4 m, estável abaixo de 2 m. O trecho com ponto crítico gera alerta para o gestor.
+3. **Índice de estabilidade do território.** 100 menos 10 pontos por metro médio de recuo nos pontos fixos do trecho. É o indicador que a empresa acompanha.
+4. **Anonimato.** Nenhum relato guarda o nome de quem relatou, nem no banco nem nas respostas da API.
+5. **Visibilidade.** O público não vê contratos, clientes nem repasses. O gestor vê todos os territórios. A empresa vê só o território que contratou; pedir o território de outra empresa responde 404, como se ele não existisse. A regra fica num filtro global do EF Core, num só lugar.
+6. **Avisos.** Só o gestor publica avisos à comunidade, com até 500 caracteres.
+7. **Rede Segura.** Uma parte da mensalidade do território (`rede_segura_percentual` do contrato) forma um fundo repassado à colônia de pescadores quando o mar leva rancho, rampa ou barraca. Só a empresa que paga vê os repasses.
+8. **Acesso.** O login aceita 20 tentativas por minuto por pessoa e a mensagem de erro não diz se o e-mail existe. A sessão dura 8 horas e se renova com o uso.
+
+As tabelas completas das regras ficam em [Regras do modelo](#regras-do-modelo-srclibmodelojs); o código está em `src/lib/modelo.js` (front) e em `api/src/Mare.Dominio` (API, com testes).
 
 O protótipo v1 do Arthur continua intacto em `/ilustrado/` (o arquivo `public/ilustrado/index.html` é o `index.html` original da branch `main`).
 
-## Como rodar
+## Tecnologias utilizadas
+
+| Camada | Tecnologias |
+|---|---|
+| Front | Vite 8, JavaScript (saída em ES2019) sem framework, Leaflet 1.9, vite-plugin-pwa (service worker e instalação), fontes Barlow servidas pelo próprio app |
+| API | C# e ASP.NET Core 10 (Minimal APIs), ASP.NET Core Identity (senhas com hash), sessão em cookie, antiforgery, rate limiting, ProblemDetails |
+| Dados | PostgreSQL 17, Entity Framework Core 10 com Npgsql, migrations, nomes em snake_case (EFCore.NamingConventions) |
+| Testes | xUnit e Testcontainers (sobe um PostgreSQL real em Docker para os testes da API) |
+| Infraestrutura | Docker e Docker Compose, GitHub Actions (CI), Supabase (PostgreSQL gerenciado), Render (API em contêiner), Vercel (front e encaminhamento de `/api`) |
+| Mapa | OpenStreetMap (tiles e linha de costa, licença ODbL) e imagens de satélite da Esri |
+
+## Instruções de execução
 
 Precisa do Node 22, do .NET 10 SDK e do Docker.
 
@@ -56,6 +113,55 @@ npm run build                 # o build do front também é verificado no CI
 
 Atalhos de URL: `/#pescador`, `/#mapa`, `/#gestor`, `/#empresa`. A abertura animada aparece uma vez por sessão do navegador; para ver de novo, abra o site numa aba nova (ou rode `sessionStorage.clear()` no console e recarregue).
 
+## Endpoints da API
+
+Endereço base: `https://localhost:7280` na máquina local; online, `https://mare-app-drab.vercel.app` (a Vercel encaminha `/api/*` para a Render, no mesmo domínio do front) ou direto `https://mare-api-01q6.onrender.com`. O JSON usa snake_case, no formato de [Esquema de dados](#esquema-de-dados).
+
+| Método | Rota | Quem acessa | O que faz | Respostas |
+|---|---|---|---|---|
+| GET | `/saude` | todos | Verificação de saúde para a hospedagem (fora de `/api`) | 200 `{ "status": "ok" }` |
+| GET | `/api/publico` | todos | Pontos, relatos, marés e territórios, sem contratos nem repasses | 200 |
+| GET | `/api/antiforgery` | todos | Entrega o cookie `XSRF-TOKEN`, que volta no cabeçalho `X-XSRF-TOKEN` em todo POST e DELETE | 204 |
+| POST | `/api/sessao` | todos | Login. Corpo: `{ "email": "...", "senha": "..." }`. Abre a sessão no cookie `mare.sessao` e devolve nome, e-mail, papel e organização | 200, 401, 422, 429 |
+| GET | `/api/sessao` | com sessão | Dados da sessão aberta | 200, 401 |
+| DELETE | `/api/sessao` | com sessão | Logout | 204, 401 |
+| GET | `/api/gestor` | gestor | Painel do gestor: pontos, relatos, avisos e todos os territórios com contrato | 200, 401, 403 |
+| POST | `/api/gestor/avisos` | gestor | Publica um aviso à comunidade. Corpo: `{ "texto": "..." }`, até 500 caracteres | 201, 401, 403, 422 |
+| GET | `/api/empresa` | empresa | Painel da empresa: só o território contratado e os repasses da Rede Segura | 200, 401, 403 |
+| GET | `/api/empresa/territorios/{id}` | empresa | Um território da empresa com os repasses. De outra empresa ou sem contrato: 404 | 200, 401, 403, 404 |
+
+Também existe `POST /api/sessao/demonstracao` (entrada sem senha), que só funciona em Development; online responde 404.
+
+**Regras comuns:**
+
+- Toda rota exige sessão, a menos que esteja marcada acima como "todos".
+- POST e DELETE sem o cabeçalho `X-XSRF-TOKEN` válido respondem 400, inclusive o login.
+- Os erros seguem o padrão ProblemDetails (RFC 9457) com o campo `mensagem` em português, por exemplo `{ "status": 401, "mensagem": "E-mail ou senha incorretos. Confira os dados e tente de novo." }`.
+- Endereço que não existe responde 404 para todos, com ou sem sessão.
+
+## Testar a API no Postman
+
+A coleção [`docs/postman/mare.postman_collection.json`](docs/postman/mare.postman_collection.json) percorre todas as rotas na ordem certa e confere o status de cada resposta.
+
+1. No Postman: **Import** e escolha o arquivo.
+2. Na aba **Variables** da coleção, preencha `senha` só na coluna **Current value**, que não é exportada nem sincronizada. A senha nunca vai para o repositório. `baseUrl` já aponta para a produção; para testar na máquina local, troque por `https://localhost:7280` e desligue **SSL certificate verification** nas configurações do Postman (o certificado local é de desenvolvimento).
+3. **Run collection**. O antiforgery é automático: a coleção guarda o cookie `XSRF-TOKEN` depois de cada resposta e o devolve no cabeçalho `X-XSRF-TOKEN` dos POST e DELETE.
+
+A pasta **Altera dados** publica um aviso de teste no banco. Ela fica desmarcada no Runner quando o teste é feito na produção antes de uma apresentação.
+
+## Ambientes
+
+| Ambiente | Onde roda | `ASPNETCORE_ENVIRONMENT` | Banco | Para quê |
+|---|---|---|---|---|
+| Desenvolvimento | máquina local (`dotnet run` e `npm run dev`) | `Development` | PostgreSQL 17 no Docker, porta 5433 | Programar e testar; a entrada sem senha da demonstração fica ligada |
+| Integração contínua | GitHub Actions, a cada push e pull request | `Development` nos testes | PostgreSQL descartável do Testcontainers | Rodar os testes do domínio e da API, os dois builds do front e o build da imagem Docker |
+| Homologação | previews da Vercel (um endereço por branch ou pull request) | (o front usa a API publicada) | o de produção | Conferir o front antes de ir para o `main` |
+| Produção | Vercel (front), Render (API em Docker) e Supabase (banco) | `Demonstracao` | PostgreSQL do Supabase, pooler em modo sessão com SSL | O sistema online; seed dos dados de exemplo e sem entrada sem senha |
+
+Não há banco separado de homologação: os previews leem a mesma API da produção, que só tem dados de exemplo. Os segredos (string de conexão e senha das contas) ficam nos user secrets na máquina local e nas variáveis de ambiente da Render, nunca no repositório.
+
+**Monitoramento.** A Render chama `/saude` para saber se a API está no ar e reinicia o contêiner quando ela para de responder. Os logs da API (sem senhas nem cookies) ficam no painel da Render; os do front e do encaminhamento de `/api`, no painel da Vercel; o uso e a saúde do banco, no painel do Supabase. A Render e a Vercel publicam a cada push no `main` sem esperar o CI, por isso os testes rodam antes do push. Na Vercel, um build quebrado não substitui o que está no ar.
+
 ## Como publicar
 
 Banco no Supabase, API na Render (Docker) e front na Vercel. A Vercel encaminha `/api/*` para a Render (`vercel.json`), então o navegador fala com um só domínio: sem CORS, e o cookie da sessão continua `SameSite=Strict`.
@@ -82,7 +188,8 @@ A imagem roda com `ASPNETCORE_ENVIRONMENT=Demonstracao`. A entrada automática d
 
 ## Funcionamento sem internet
 
-- O service worker (vite-plugin-pwa) guarda o app inteiro: JS, CSS, fontes e dados. Depois da primeira visita, o app abre mesmo sem rede.
+- O service worker (vite-plugin-pwa) guarda a casca do app: HTML, JS, CSS, fontes e a costa de reserva. Os dados e a sessão vêm sempre da API e nunca ficam em cache. Sem rede na abertura, o app mostra "Não foi possível carregar os dados" com o botão **Tentar de novo**; com o app já aberto, as telas continuam com os dados que já chegaram.
+- Para apresentar sem internet nenhuma, use a URL reserva (`npm run build:simulada`): ela traz os dados de exemplo dentro do próprio app e, depois da primeira visita, abre sem rede.
 - Os tiles do OpenStreetMap que o celular já viu ficam em cache por 14 dias. Abra o mapa e passe pelo Trecho Pituba antes do pitch.
 - O botão **Satélite** troca as ruas pelas imagens de satélite da Esri (com os nomes dos lugares por cima). Essas imagens também ficam em cache por 30 dias depois de vistas.
 - Se os tiles não carregarem, o mapa mostra sozinho a **costa de reserva**: mar, linha de costa e rodovias extraídos do OSM e empacotados no app (`src/data/costa-osm.geojson`, cerca de 13 KB).
@@ -236,6 +343,7 @@ api/src/Mare.Api/       rotas, sessão em cookie, antiforgery, limites e cabeça
 api/tests/              testes do domínio e da API (Testcontainers)
 api/Dockerfile          imagem da API (contexto: a raiz do repositório)
 docs/plano-backend.md   plano do backend e tabela de decisões técnicas
+docs/postman/           coleção do Postman para testar a API
 ```
 
 ## Próximos passos para produção
